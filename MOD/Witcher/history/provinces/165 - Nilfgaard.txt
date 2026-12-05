@@ -20,7 +20,7 @@ religion = solar
 
 #History
 1000.1.1 = {
-	build_wonder = wonder_palace # Imperial Palace
+	build_wonder = wonder_imperial_palace # Imperial Palace
 	set_wonder_stage = 2
 	build_wonder_upgrade = upgrade_royal_bedchamber
 	build_wonder_upgrade = upgrade_trap_door

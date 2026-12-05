@@ -17,6 +17,13 @@ culture = kaedweni
 religion = melitele
 
 #History
+# Great work (W_wonders.txt)
+1000.1.1 = {
+	build_wonder = wonder_ban_ard
+	set_wonder_stage = 2
+	build_wonder_upgrade = upgrade_arcane_library
+}
+
 1080.1.1 = { 
 	b_akademia = tp_ban_ard_academy
 }

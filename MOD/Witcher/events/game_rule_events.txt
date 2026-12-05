@@ -6761,6 +6761,9 @@ character_event = { # Generate 'Fake Family' for characters without any
 			government = order_government
 			trait = eunuch
 			trait = celibate
+			trait = witcher # Witchers are sterile and have no family (Witcher Kings)
+			trait = sorcerer # Sorcerers are sterile and have no family (Witcher Kings)
+			trait = source
 			has_nickname = nick_the_chaste
 		}
 		OR = {

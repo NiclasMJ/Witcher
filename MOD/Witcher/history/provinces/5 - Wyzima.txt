@@ -20,8 +20,8 @@ religion = melitele
 
 #History
 1273.1.1= {
-	build_wonder = wonder_palace
+	build_wonder = wonder_vizima_castle
 	set_wonder_stage = 2
-	build_wonder_upgrade = upgrade_stained_glass_window
+	build_wonder_upgrade = upgrade_throne_fancy
 }
 

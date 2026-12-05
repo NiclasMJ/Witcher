@@ -6,8 +6,8 @@ title = c_kaer_morhen
 # Settlements
 max_settlements = 3
 
-b_gwenllechbrod = castle
 b_kaer_morhen = castle
+b_gwenllechbrod = castle
 #b_ksniatin = temple
 
 # Misc
@@ -15,3 +15,15 @@ culture = kaedweni
 religion = melitele
 
 #History
+
+# Great work (W_wonders.txt)
+1000.1.1 = {
+	build_wonder = wonder_kaer_morhen
+	set_wonder_stage = 2
+	build_wonder_upgrade = upgrade_witcher_trial_chambers
+	build_wonder_upgrade = upgrade_witcher_training_grounds
+	build_wonder_upgrade = upgrade_witcher_laboratory
+}
+1150.1.1 = { # Sacked by fanatics
+	set_wonder_damaged = yes
+}

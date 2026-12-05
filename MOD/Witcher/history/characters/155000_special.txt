@@ -308,14 +308,14 @@
 	properties=ce0dhk0c000
 	dynasty=0
 	religion=melitele culture=witcher_culture
-	add_trait=canon add_trait=master_warrior add_trait=patient add_trait=scarred add_trait=human_race
+	add_trait=canon add_trait=master_warrior add_trait=patient add_trait=scarred add_trait=human_race add_trait=witcher_school_wolf
 	1210.1.1={ birth=yes effect={ dynasty=none } }
 	1240.1.1={ 
 		add_trait=witcher
 		immortal_age = 30
 	} 
 	1269.1.1={ 
-		employer=51025
+		employer=155101
 	} 
 	1315.1.1={ death=yes } 
 } 
@@ -323,17 +323,14 @@
 	name=Vezemir
 	dna=baicdobghbg
 	properties=cn0iai00000
-	dynasty=0
+	dynasty=30500
 	religion=melitele culture=witcher_culture
-	add_trait=canon add_trait=master_warrior add_trait=human_race
-	976.1.1={ birth=yes effect={ dynasty=none } }
+	add_trait=canon add_trait=master_warrior add_trait=human_race add_trait=witcher_school_wolf
+	976.1.1={ birth=yes }
 	1006.1.1={
 		add_trait=witcher
 		immortal_age = 30
-	} 
-	1269.1.1={ 
-		employer=46528
-	} 
+	}
 	1299.1.1={ death=yes } 
 } 
 155102={ 
@@ -342,14 +339,14 @@
 	properties=cm0chk00000
 	dynasty=0
 	religion=melitele culture=witcher_culture
-	add_trait=canon add_trait=skilled_warrior add_trait=human_race
+	add_trait=canon add_trait=skilled_warrior add_trait=human_race add_trait=witcher_school_wolf
 	1229.1.1={ birth=yes effect={ dynasty=none } }
-	1299.1.1={
+	1249.1.1={
 		add_trait=witcher
 		immortal_age = 30
 	}
 	1269.1.1={ 
-		employer=18422
+		employer=155101
 	} 
 	1373.1.1={ death=yes } 
 } 
@@ -360,7 +357,7 @@
 	dynasty=5054 # of Gulet
 	culture=witcher_culture religion=melitele
 	give_nickname=nick_kingslayer
-	add_trait=semi_canon add_trait=witcher add_trait=master_warrior add_trait=scarred add_trait=agile add_trait=strong add_trait=human_race
+	add_trait=semi_canon add_trait=witcher add_trait=master_warrior add_trait=scarred add_trait=agile add_trait=strong add_trait=human_race add_trait=witcher_school_viper
 	1219.1.1={ birth=yes } 
 	1274.1.1={
 		effect={
@@ -382,7 +379,7 @@
 	name=Egan #also known as Auckes
 	dynasty=0
 	culture=witcher_culture religion=melitele
-	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race
+	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race add_trait=witcher_school_viper
 	1224.1.1={ birth=yes effect={ dynasty=none } } 
 	1340.1.1={ death=yes } 
 } 
@@ -390,7 +387,7 @@
 	name=Serrit
 	dynasty=0
 	culture=witcher_culture religion=melitele
-	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race
+	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race add_trait=witcher_school_viper
 	1218.1.1={ birth=yes effect={ dynasty=none } } 
 	1300.1.1={ death=yes } 
 }
@@ -398,7 +395,7 @@
 	name = Gaetan
 	dynasty = 0
 	culture=witcher_culture religion=melitele
-	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race
+	add_trait=semi_canon add_trait=witcher add_trait=skilled_warrior add_trait=human_race add_trait=witcher_school_cat
 	1222.1.1={ birth=yes effect={ dynasty=none } } 
 	1335.1.1={ death=yes }
 }
@@ -666,3 +663,53 @@
 	1392.1.1 = { death = yes } 
 } 
 # 155450 - 155500
+
+## 155500 - 155599		Higher vampires (W_vampire_events.txt)
+155500={ # Emiel Regis Rohellec Terzieff-Godefroy - barber-surgeon, abstains from blood
+	name=Regis
+	dynasty=30501
+	religion=melitele culture=temerian
+	add_trait=canon add_trait=higher_vampire add_trait=patient add_trait=kind add_trait=scholar add_trait=temperate
+	learning=18
+	1229.1.1={ birth=yes } # Really born centuries ago - a human-looking age keeps the secret
+	1229.1.2={
+		immortal_age = 45
+		effect = {
+			set_character_flag = vampire_abstinent
+			set_character_flag = vampire_healer
+		}
+	}
+	1260.1.1={
+		employer=31427 # Angren, near Brokilon
+	}
+}
+155501={ # Dettlaff van der Eretein - a volatile vampire hiding in Toussaint
+	name=Dettlaff
+	dynasty=30502
+	religion=lebioda culture=toussaint
+	add_trait=higher_vampire add_trait=wroth add_trait=honest add_trait=shy add_trait=craftsman
+	1239.1.1={ birth=yes } # Really born centuries ago
+	1239.1.2={
+		immortal_age = 35
+		effect = {
+			set_character_flag = vampire_volatile
+		}
+	}
+	1260.1.1={
+		employer=120000 # Beauclair
+	}
+}
+155502={ # Orianna - a vampire noblewoman of Beauclair
+	name=Orianna
+	dynasty=30503
+	female=yes
+	religion=lebioda culture=toussaint
+	add_trait=higher_vampire add_trait=deceitful add_trait=charitable add_trait=gregarious
+	1244.1.1={ birth=yes } # Really born centuries ago
+	1244.1.2={
+		immortal_age = 30
+	}
+	1250.1.1={
+		employer=120000 # Beauclair
+	}
+}

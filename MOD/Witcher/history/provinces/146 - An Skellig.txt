@@ -20,7 +20,7 @@ religion = freya
 
 #History
 800.1.1 = {
-	build_wonder = wonder_fortress # Castle Tuirseach
+	build_wonder = wonder_castle_tuirseach # Castle Tuirseach
 	set_wonder_stage = 1
 }
 1080.1.1 = {

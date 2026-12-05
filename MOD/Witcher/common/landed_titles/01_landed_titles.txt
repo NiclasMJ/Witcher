@@ -1891,9 +1891,9 @@ k_kaedwen = {
 			color={ 54 175 21 }
 			color2={ 255 255 255 }
 			
-			b_gwenllechbrod = {
+			b_kaer_morhen = { # The keep - capital of the county
 			}
-			b_kaer_morhen = {
+			b_gwenllechbrod = {
 			}
 			b_ksniatin = {
 			}

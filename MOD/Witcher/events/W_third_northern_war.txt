@@ -208,6 +208,9 @@ long_character_event = {
 			imprison = ROOT
 		}
 		piety = 100
+		# Starts the witch hunt mechanics (W_sorcerer_politics_events)
+		add_character_modifier = { name = witch_hunts duration = -1 }
+		set_character_flag = proclaimed_witch_hunt
 		ai_chance = { factor = 3 }
 	}
 
@@ -233,6 +236,10 @@ long_character_event = {
 			add_trait=lunatic
 		}
 		piety = 200
+		# Starts the witch hunt mechanics (W_sorcerer_politics_events)
+		add_character_modifier = { name = witch_hunts duration = -1 }
+		set_character_flag = proclaimed_witch_hunt
+		set_character_flag = burned_a_sorcerer
 		ai_chance = { factor = 3 }
 	}
 

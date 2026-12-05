@@ -2,6 +2,56 @@
 v0.13.0 Next release
 ----------------------------------------------------------------------------------------------------------------
 
+This release is NOT save-compatible with previous releases.
+
+Feature:
+- Add witcher contracts
+  - Add "Post a Witcher Contract" decision
+  - Add monster tiers (minor, medium, major) setting bounty and danger
+  - Add payment options: bounty, double, trophy, haggle, refuse or Law of Surprise
+- Add new monsters: griffins, leshens, endregas, strigas, ghouls, basilisks, noonwraiths
+- Add witcher schools: Wolf, Cat, Griffin, Bear, Viper, Manticore
+- Add promotions in the Order of the Witchers (Veteran, Champion) through contracts
+- Add the Trial of the Grasses for witcher trainees
+- Add the Law of Surprise
+- Add alchemy
+  - Add "Work in the Laboratory" decision
+  - Add witcher potions, oils, decoctions and mutagens, used by witchers on contracts
+  - Add Elixir of Healing, Black Venom, Love Philter, Dancing Star bombs and fisstech
+- Add sorcerer societies: Brotherhood of Sorcerers (Chapter) and Lodge of Sorceresses (secret)
+- Add Chapter conclaves and edicts (neutrality, sanctions, academy donations)
+- Add witch hunts, with burning sorcerers and sorceresses' revenge
+- Add Lodge agendas at court and a Thanedd-style coup in the Chapter
+- Add Magocracy government: mage towers are playable (game rule)
+  - Add apprentices, commissions, pupils, war magic and magical research
+- Add Witcher School government: play as Vesemir in Kaer Morhen
+  - Add "Take a Contract" decision to hunt monsters yourself
+  - Add yearly cycle: witchers leave in spring and return in autumn with earnings
+  - Add "Seek Children for the Trials" decision
+- Add 38 per-culture flavour events
+- Add Witcher great works: Kaer Morhen, Stygga, Aretuza, Ban Ard, Temple of Melitele
+- Add buildable Witcher Keep and Academy of Magic, with witcher and arcane upgrades
+- Add Kingdom of the Valley of Flowers decision
+- Add decisions to restore Verden, Cidaris and Kerack
+- Add Nilfgaardian provinces decision, and restoring the northern crown
+- Add formable empires: Great Sea, Far North, Blue Mountains, Pontar, Free Concord of the South, Eternal Fire
+- Add the Elder Blood bloodline, the Wild Hunt and the Child of Destiny
+- Add higher vampires (Regis, Dettlaff, Orianna) with a secret trait
+
+History:
+- Make Vesemir ruler of Kaer Morhen, with Eskel and Lambert
+- Add canon witcher schools
+- Add the Elder Blood to Calanthe's line, and make Ciri a Source
+- Add Regis, Dettlaff and Orianna
+- Name the historical great works (Vizima, Oxenfurt, Beauclair, Temple of Freya, etc.)
+
+Bugfix:
+- Fix Lambert becoming a witcher only in 1299
+- Fix Christian stained glass upgrade in Vizima castle
+- Fix missing map position for the Thanedd great work
+- Fix sorcerers joining the Alchemist Guild instead of the sorcerer societies
+- Disable generated families for witchers and sorcerers
+
 ----------------------------------------------------------------------------------------------------------------
 v0.12.0 2026-10-03
 ----------------------------------------------------------------------------------------------------------------

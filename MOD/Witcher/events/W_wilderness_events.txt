@@ -164,6 +164,7 @@ character_event = {
 	hide_window = yes
 	
 	trigger = {
+		NOT = { has_character_flag = magocracy_succession_done } # magocracy.1 gave the tower to an apprentice
 		any_demesne_province = { terrain = magic_tower }
 		NOT = { has_landed_title = d_thanedd }
 		NOT = { has_landed_title = d_ban_ard_academy }

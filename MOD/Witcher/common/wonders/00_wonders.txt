@@ -487,6 +487,9 @@ wonder_temple_pagan = {
 		cost_medium
 	}
 	available_upgrades = {
+		# WITCHER:
+		upgrade_eternal_flame
+		upgrade_melitele_hospice
 		# UNIQUE:
 		upgrade_statue_god
 		upgrade_temple_guards

@@ -13,6 +13,15 @@ culture = temerian
 religion = melitele
 
 #History
+# Great work (W_wonders.txt)
+1000.1.1 = {
+	build_wonder = wonder_aretuza
+	set_wonder_stage = 3
+	build_wonder_upgrade = upgrade_arcane_library
+	build_wonder_upgrade = upgrade_arcane_portal_chamber
+	build_wonder_upgrade = upgrade_arcane_megascope
+}
+
 1080.1.1 = { 
 	# b_garstang = ca_wall_1
 	# b_garstang = ca_wall_2

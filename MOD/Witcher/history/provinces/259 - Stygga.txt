@@ -16,3 +16,13 @@ culture = ebbing
 religion = solar
 
 #History
+
+# Great work (W_wonders.txt)
+1000.1.1 = {
+	build_wonder = wonder_stygga
+	set_wonder_stage = 1
+	build_wonder_upgrade = upgrade_witcher_training_grounds
+}
+1200.1.1 = { # Abandoned by the School of the Cat
+	set_wonder_damaged = yes
+}

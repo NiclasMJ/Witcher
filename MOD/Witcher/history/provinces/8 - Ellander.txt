@@ -17,3 +17,11 @@ culture = temerian
 religion = melitele
 
 #History
+
+# Great work (W_wonders.txt)
+1000.1.1 = {
+	build_wonder = wonder_temple_of_melitele
+	set_wonder_stage = 3
+	build_wonder_upgrade = upgrade_melitele_hospice
+	build_wonder_upgrade = upgrade_statue_god
+}

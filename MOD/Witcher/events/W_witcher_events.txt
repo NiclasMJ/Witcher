@@ -18,6 +18,7 @@ character_event = {
 		trait = witcher
 		in_command = no
 		NOT = { has_character_modifier = recent_witcher_work }
+		NOT = { liege = { government = witcher_school_government } } # Witchers of a school stay at the keep
 		OR ={ 
 			NOT = { has_character_flag = witcher_stays_because_of_friendship }
 			had_character_flag = { flag = witcher_stays_because_of_friendship days = 365 }
@@ -79,15 +80,7 @@ character_event = {
 			factor = 100
 			liege = {
 				any_demesne_province = {
-					OR = {
-						has_province_modifier = vampires
-						has_province_modifier = werewolves
-						has_province_modifier = kikimoras
-						has_province_modifier = hellhounds
-						has_province_modifier = rotfiends
-						has_province_modifier = drowners
-						has_province_modifier = nekkers
-					}
+					has_monster_infestation_trigger = yes
 				}
 			}
 		}
@@ -230,15 +223,7 @@ character_event = {
 							any_courtier = { NOT = { trait = witcher } }
 							NOT = { culture = wilderness }
 						}
-						OR = {
-							has_province_modifier = vampires
-							has_province_modifier = werewolves
-							has_province_modifier = kikimoras
-							has_province_modifier = hellhounds
-							has_province_modifier = rotfiends
-							has_province_modifier = drowners
-							has_province_modifier = nekkers
-						}
+						has_monster_infestation_trigger = yes
 					}
 				}
 			}
@@ -252,15 +237,7 @@ character_event = {
 							any_courtier = { NOT = { trait = witcher } }
 							NOT = { culture = wilderness }
 						}
-						OR = {
-							has_province_modifier = vampires
-							has_province_modifier = werewolves
-							has_province_modifier = kikimoras
-							has_province_modifier = hellhounds
-							has_province_modifier = rotfiends
-							has_province_modifier = drowners
-							has_province_modifier = nekkers
-						}
+						has_monster_infestation_trigger = yes
 					}
 				}
 				random_neighbor_province = {
@@ -270,15 +247,7 @@ character_event = {
 							any_courtier = { NOT = { trait = witcher } }
 							NOT = { culture = wilderness }
 						}
-						OR = {
-							has_province_modifier = vampires
-							has_province_modifier = werewolves
-							has_province_modifier = kikimoras
-							has_province_modifier = hellhounds
-							has_province_modifier = rotfiends
-							has_province_modifier = drowners
-							has_province_modifier = nekkers
-						}
+						has_monster_infestation_trigger = yes
 					}
 					owner = {
 						reverse_banish = ROOT
@@ -442,15 +411,8 @@ character_event = {
 		trait = witcher
 		liege = {
 			any_demesne_province = {
-				OR = {
-					has_province_modifier = vampires
-					has_province_modifier = werewolves
-					has_province_modifier = kikimoras
-					has_province_modifier = hellhounds
-					has_province_modifier = rotfiends
-					has_province_modifier = drowners
-					has_province_modifier = nekkers
-				}
+				has_monster_infestation_trigger = yes
+				NOT = { has_province_modifier = contract_posted } # Posted contracts are handled by contract.100
 			}
 		}
 	}
@@ -471,15 +433,8 @@ character_event = {
 		liege = {
 			random_demesne_province = {
 				limit = {
-					OR = {
-						has_province_modifier = vampires
-						has_province_modifier = werewolves
-						has_province_modifier = kikimoras
-						has_province_modifier = hellhounds
-						has_province_modifier = rotfiends
-						has_province_modifier = drowners
-						has_province_modifier = nekkers
-					}
+					has_monster_infestation_trigger = yes
+					NOT = { has_province_modifier = contract_posted }
 				}
 				random_list = {
 					900 = {
@@ -517,13 +472,7 @@ province_event = {
 	is_triggered_only = yes
 	
 	immediate = {
-		remove_province_modifier = vampires
-		remove_province_modifier = werewolves
-		remove_province_modifier = kikimoras
-		remove_province_modifier = hellhounds
-		remove_province_modifier = rotfiends
-		remove_province_modifier = drowners
-		remove_province_modifier = nekkers
+		remove_monster_infestation_effect = yes
 		add_province_modifier = { name = monster_purge duration = 365 hidden = yes }
 		FROM = { 
 			add_blood_splatter_effect = yes
@@ -602,6 +551,9 @@ character_event = {
 		modifier = { factor = 1.5 trait = racist }
 		modifier = { factor = 1.5 any_demesne_province = { has_province_modifier = monster_purge } }
 		modifier = { factor = 0.1 has_character_flag = invited_witcher }
+		modifier = { factor = 0.5 has_wonder = wonder_kaer_morhen }
+		modifier = { factor = 0.7 has_wonder = wonder_witcher_keep }
+		modifier = { factor = 0.7 has_wonder = wonder_stygga }
 	}
 	
 	option = {
@@ -630,6 +582,7 @@ character_event = {
 			remove_trait = inbred
 			
 			join_society = witcher_order
+			assign_random_witcher_school_effect = yes
 			character_event = { id = witcher.302 }
 		}
 	}
@@ -668,15 +621,7 @@ character_event = {
 			prisoner = yes
 		}
 		any_demesne_province = {
-			OR = {
-				has_province_modifier = vampires
-				has_province_modifier = werewolves
-				has_province_modifier = kikimoras
-				has_province_modifier = hellhounds
-				has_province_modifier = rotfiends
-				has_province_modifier = drowners
-				has_province_modifier = nekkers
-			}
+			has_monster_infestation_trigger = yes
 		}
 		NOT = { has_character_flag = witcher_rot_in_prison }
 	}
@@ -690,15 +635,7 @@ character_event = {
 		hidden_tooltip = {
 			random_demesne_province = {
 				limit = {
-					OR = {
-						has_province_modifier = vampires
-						has_province_modifier = werewolves
-						has_province_modifier = kikimoras
-						has_province_modifier = hellhounds
-						has_province_modifier = rotfiends
-						has_province_modifier = drowners
-						has_province_modifier = nekkers
-					}
+					has_monster_infestation_trigger = yes
 				}
 				random_list = {
 					999 = {
@@ -745,13 +682,7 @@ province_event = {
 	is_triggered_only = yes
 	
 	immediate = {
-		remove_province_modifier = vampires
-		remove_province_modifier = werewolves
-		remove_province_modifier = kikimoras
-		remove_province_modifier = hellhounds
-		remove_province_modifier = rotfiends
-		remove_province_modifier = drowners
-		remove_province_modifier = nekkers
+		remove_monster_infestation_effect = yes
 		add_province_modifier = { name = monster_purge duration = 365 hidden = yes }
 	}
 	

@@ -275,6 +275,11 @@
 			clr_character_flag=no_wedding_event
 		} 
 	} 
+	1236.1.1={ # The Elder Blood of Lara Dorren, passed down to Calanthe
+		create_bloodline = {
+			type = elder_blood
+		}
+	}
 	1251.10.1={ 
 		add_spouse=35001 #Eist Tuirseach
 		effect={ 
@@ -324,7 +329,7 @@
 	mother=105499
 	religion=melitele culture=cintran
 	#give_nickname = nick_ciri 
-	add_trait=brave add_trait=genius add_trait=canon add_trait=human_race add_trait=skilled_warrior
+	add_trait=brave add_trait=genius add_trait=canon add_trait=human_race add_trait=skilled_warrior add_trait=source
 	disallow_random_traits = yes
 	1252.5.4={ birth=yes } 
 	1262.7.12={ 
@@ -337,6 +342,13 @@
 			new_artifact = {
 				set_creation_date = 1062.1.1 # 200 years
 			}
+		}
+	}
+	1265.1.1={ # The Elder Blood awakens - and the Wild Hunt picks up the scent
+		effect = {
+			set_character_flag = elder_blood_awakened
+			set_character_flag = hunted_by_the_wild_hunt
+			add_character_modifier = { name = elder_blood_awakened duration = -1 }
 		}
 	}
 	1275.1.1={

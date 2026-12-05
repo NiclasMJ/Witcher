@@ -25,6 +25,13 @@ on_startup = {
 		# W_wilderness_events
 		wilderness.2 # Give diplomatic immunity
 		
+		# W_witcher_school_events
+		witcher_school.1 # Witcher schools
+		
+		# W_sorcerer_politics_events
+		chapter.73 # Sorceresses belong to the Lodge
+		chapter.74 # Sorcerers belong to the Brotherhood
+		
 		meta.2 # Save conversion
 		meta.3 # Fix independent baronies
 	}
@@ -416,6 +423,9 @@ on_birth = {
 		
 		# W_magic_events
 		magic.1 # Get dormant magic talent
+		
+		# W_witcher_school_events
+		witcher_school.31 # Child of surprise
 	}
 }
 
@@ -469,6 +479,8 @@ on_death = {
 		tournament.12 # You have died, the competition is over
 		
 		# W_wilderness_events
+		magocracy.1 # Magocracy - the tower goes to an apprentice
+		witcher_path.1 # Witcher School - the keep goes to the best witcher
 		wilderness.100 # Give tower to wilderness
 		
 		old_age.99 # logging
@@ -572,5 +584,12 @@ on_law_vote_passed = {
 	events = {
 		# W_crown_law_events
 		crown_laws.4
+	}
+}
+
+# From = Attacker, Root = Defender
+on_war_started = {
+	events = {
+		witcher_path.50 # Witchers do not wage wars of conquest
 	}
 }

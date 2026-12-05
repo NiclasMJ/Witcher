@@ -18,6 +18,7 @@ hermetics = {
 	
 	can_join_society = {
 		hidden_trigger = {
+			NOR = { trait = sorcerer trait = source } # Sorcerers belong to the Brotherhood or the Lodge
 			NAND = {
 				ai = yes
 				is_society_rank_full = { 
@@ -233,6 +234,7 @@ hermetics = {
 	
 	startup_populate = {
 	    trigger = {
+			NOR = { trait = sorcerer trait = source } # Sorcerers belong to the Brotherhood or the Lodge
 			ai = yes
 	    	controls_religion = no
 			is_adult = yes

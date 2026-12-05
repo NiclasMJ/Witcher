@@ -659,6 +659,10 @@ decisions = {
 			}
 		}
 		allow = {
+			custom_tooltip = {
+				text = chapter_neutrality_edict_tt
+				chapter_allows_war_magic_trigger = yes
+			}
 			job_mage = {
 				NOT = { has_character_modifier = drained }
 				OR = {
@@ -696,6 +700,10 @@ decisions = {
 			can_cast_spell_trigger = yes
 		}
 		allow = {
+			custom_tooltip = {
+				text = chapter_neutrality_edict_tt
+				chapter_allows_war_magic_trigger = yes
+			}
 			NOT = { has_character_modifier = drained }
 			siege = { is_attacker = yes } # The caster of spell needs to be a commander
 		}
@@ -726,6 +734,10 @@ decisions = {
 			}
 		}
 		allow = {
+			custom_tooltip = {
+				text = chapter_neutrality_edict_tt
+				chapter_allows_war_magic_trigger = yes
+			}
 			job_mage = {
 				NOT = { has_character_modifier = drained }
 				OR = {
@@ -862,6 +874,10 @@ decisions = {
 			can_cast_spell_trigger = yes
 		}
 		allow = {
+			custom_tooltip = {
+				text = chapter_neutrality_edict_tt
+				chapter_allows_war_magic_trigger = yes
+			}
 			NOT = { has_character_modifier = drained }
 			in_battle = yes # The caster of spell needs to be a commander
 			OR = {
