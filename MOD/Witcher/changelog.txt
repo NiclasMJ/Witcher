@@ -1,5 +1,29 @@
 ----------------------------------------------------------------------------------------------------------------
-v0.13.0 Next release
+v0.13.1 FORK
+----------------------------------------------------------------------------------------------------------------
+
+This release is NOT save-compatible with previous releases.
+
+Feature:
+- Add Gaunter O'Dimm, the Man of Glass (game rule)
+  - Add three wishes, each with a price, and "Look into the Mirror" decision
+  - Add the reckoning: pay with soul, firstborn or name, or challenge him to a contest
+  - Add the promised child: O'Dimm comes to collect the wished-for heir at sixteen
+- Add family curses: wolf's blood, ill fortune, barren line, mad blood, withering
+  - Add curses on the killer's house, "Curse Their Bloodline" decision and old curses at game start
+  - Add "Seek the Origin of the Curse" and "Break the Curse" decisions: ritual, atonement, witcher or blood
+- Add witcher curse contracts: post a contract to lift a curse, or take one as a witcher
+  - Add lifting, killing or sorcery for strigas, werewolves, beasts, toads, hexes and family curses
+- Add the Curse of the Black Sun: an eclipse, and girls born under it hunted by the sorcerers
+  - Add choices to hand them over, protect, examine, hide or kill them, and the Shrike's revenge
+- Add hedge witches: curse casters at court, the witch in the woods and the Ladies of the Wood
+  - Add "Seek the Witch in the Woods", "Consult the Court Witch" and "Burn the Witch" decisions
+  - Add witch prices and debts, and witches caught in witch hunts
+- Make witches at court able to cast curses, and dying witches more likely to curse their killers
+- Make the Heart of Stone curse immortal
+
+----------------------------------------------------------------------------------------------------------------
+v0.13.0 FORK
 ----------------------------------------------------------------------------------------------------------------
 
 This release is NOT save-compatible with previous releases.
@@ -37,6 +61,15 @@ Feature:
 - Add formable empires: Great Sea, Far North, Blue Mountains, Pontar, Free Concord of the South, Eternal Fire
 - Add the Elder Blood bloodline, the Wild Hunt and the Child of Destiny
 - Add higher vampires (Regis, Dettlaff, Orianna) with a secret trait
+- Add curses
+  - Add transformation curses that change the portrait: werewolf, beast, toad, striga
+  - Add hexed, withered and heart of stone curses
+  - Add "Commission a Curse" decision for rulers with a sorcerer
+  - Add lycanthropy: full moon transformations, killings, exposure
+  - Add striga: the crypt and a witcher's night watch
+  - Add curse cures: witchers, sorcerers, true love, confronting the curser, pilgrimage
+  - Add decisions for cursed rulers
+  - Add the curse of the dying
 
 History:
 - Make Vesemir ruler of Kaer Morhen, with Eskel and Lambert

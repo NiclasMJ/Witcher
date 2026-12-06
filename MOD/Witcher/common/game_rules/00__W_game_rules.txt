@@ -52,6 +52,21 @@ playable_mage_towers = {
 	}
 }
 
+gaunter_odimm = {
+	name = "RULE_GAUNTER_ODIMM"
+	group = "RULE_GROUP_WITCHER_KINGS"
+	option = {
+		name = on
+		text = "RULE_OPTION_ON_ODIMM"
+		desc = "RULE_GAUNTER_ODIMM_ON_DESC"
+	}
+	option = {
+		name = off
+		text = "RULE_OPTION_OFF_ODIMM"
+		desc = "RULE_GAUNTER_ODIMM_OFF_DESC"
+	}
+}
+
 supported_checksum = {
 	name = "RULE_SUPPORTED_CHECKSUM"
 	group = "RULE_GROUP_WITCHER_KINGS"

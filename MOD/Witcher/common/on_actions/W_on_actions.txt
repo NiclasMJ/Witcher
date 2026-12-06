@@ -31,6 +31,7 @@ on_startup = {
 		# W_sorcerer_politics_events
 		chapter.73 # Sorceresses belong to the Lodge
 		chapter.74 # Sorcerers belong to the Brotherhood
+		family_curse.50 # Old family curses
 		
 		meta.2 # Save conversion
 		meta.3 # Fix independent baronies
@@ -426,6 +427,8 @@ on_birth = {
 		
 		# W_witcher_school_events
 		witcher_school.31 # Child of surprise
+		family_curse.10 # Born into a cursed house
+		black_sun.10 # Born under the Black Sun
 	}
 }
 
@@ -481,6 +484,8 @@ on_death = {
 		# W_wilderness_events
 		magocracy.1 # Magocracy - the tower goes to an apprentice
 		witcher_path.1 # Witcher School - the keep goes to the best witcher
+		curse.60 # The curse of the dying
+		family_curse.1 # The dying curse on the killer's house
 		wilderness.100 # Give tower to wilderness
 		
 		old_age.99 # logging

@@ -4,14 +4,14 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_player_overlay"
 		texturefile = "gfx\\characters\\pre-rendered\\set0.dds"
-		noOfFrames = 27
+		noOfFrames = 35
 		norefcount = yes
 		can_be_lowres = yes
 	}
 	spriteType = {
 		name = "GFX_character_special_scepters"
 		texturefile = "gfx\\characters\\pre-rendered\\set1.dds"
-		noOfFrames = 27
+		noOfFrames = 35
 		norefcount = yes
 		can_be_lowres = yes
 	}
