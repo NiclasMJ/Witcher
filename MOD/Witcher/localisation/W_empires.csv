@@ -1,0 +1,53 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+e_great_sea;Empire of the Great Sea;;;;;;;;;;;;;x
+e_great_sea_adj;Great Sea;;;;;;;;;;;;;x
+e_far_north;Commonwealth of the Far North;;;;;;;;;;;;;x
+e_far_north_adj;Far Northern;;;;;;;;;;;;;x
+e_blue_mountains;Empire of the Blue Mountains;;;;;;;;;;;;;x
+e_blue_mountains_adj;Blue Mountain;;;;;;;;;;;;;x
+e_pontar;Empire of the Pontar;;;;;;;;;;;;;x
+e_pontar_adj;Pontarian;;;;;;;;;;;;;x
+e_free_south;Free Concord of the South;;;;;;;;;;;;;x
+e_free_south_adj;Southern;;;;;;;;;;;;;x
+e_eternal_fire;Hierarchate of the Eternal Fire;;;;;;;;;;;;;x
+e_eternal_fire_adj;Eternal Fire;;;;;;;;;;;;;x
+GRAND_HIERARCH;Grand Hierarch;;;;;;;;;;;;;x
+GRAND_HIERARCH_FOA;Your Holiness;;;;;;;;;;;;;x
+create_e_great_sea;Proclaim the Empire of the Great Sea;;;;;;;;;;;;;x
+create_e_great_sea_desc;The kingdoms of the western coast - Cintra, the Isles of Skellige, the Dragon Coast and their neighbours - have always lived from the Great Sea, and have long been bound by marriage and blood. A ruler who holds two of their crowns can unite the coast under one banner.;;;;;;;;;;;;;x
+create_e_great_sea_dejure_tt;The kingdoms of Cintra, Skellig, the Dragon Coast, Brugge, Verden, Cidaris, Kerack that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_great_sea;Founder of the Empire of the Great Sea;;;;;;;;;;;;;x
+founder_of_great_sea_desc;Founded the Empire of the Great Sea.;;;;;;;;;;;;;x
+create_e_far_north;Proclaim the Commonwealth of the Far North;;;;;;;;;;;;;x
+create_e_far_north_desc;Beyond the Pontar lie the lands of the far north: Kovir and Poviss, the Hengfors League and Jamurlak, rich in iron, gold and trade. A ruler who holds two of their crowns can bind them into one commonwealth.;;;;;;;;;;;;;x
+create_e_far_north_dejure_tt;The kingdoms of Kovir and Poviss, the Hengfors League, Jamurlak that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_far_north;Founder of the Commonwealth of the Far North;;;;;;;;;;;;;x
+founder_of_far_north_desc;Founded the Commonwealth of the Far North.;;;;;;;;;;;;;x
+create_e_blue_mountains;Proclaim the Empire of the Blue Mountains;;;;;;;;;;;;;x
+create_e_blue_mountains_desc;From Kaedwen to Angren, the kingdoms along the Blue Mountains have fought each other over every valley and pass for centuries. A ruler strong enough to hold two of their crowns can end those wars - by ruling them all.;;;;;;;;;;;;;x
+create_e_blue_mountains_dejure_tt;The kingdoms of Kaedwen, Aedirn, Lyria and Rivia, Angren that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_blue_mountains;Founder of the Empire of the Blue Mountains;;;;;;;;;;;;;x
+founder_of_blue_mountains_desc;Founded the Empire of the Blue Mountains.;;;;;;;;;;;;;x
+create_e_pontar;Proclaim the Empire of the Pontar;;;;;;;;;;;;;x
+create_e_pontar_desc;The Pontar is the heart of the North: Redania on one bank, Temeria on the other, Novigrad at its mouth. A ruler who holds two of the crowns of its valley can make the river the spine of a single empire.;;;;;;;;;;;;;x
+create_e_pontar_dejure_tt;The kingdoms of Redania, Temeria, Emblonia, Novigrad that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_pontar;Founder of the Empire of the Pontar;;;;;;;;;;;;;x
+founder_of_pontar_desc;Founded the Empire of the Pontar.;;;;;;;;;;;;;x
+create_e_free_south;Proclaim the Free Concord of the South;;;;;;;;;;;;;x
+create_e_free_south_desc;One by one, the kingdoms between the Yaruga and the Empire fell to Nilfgaard. Together they might have stood. A ruler who holds three of their crowns can bind them into a concord of free kingdoms - and dare the Emperor to come.;;;;;;;;;;;;;x
+create_e_free_south_dejure_tt;The kingdoms of Nazair, Metinna, Ebbing, Geso, Mag Turga, Toussaint that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_free_south;Founder of the Free Concord of the South;;;;;;;;;;;;;x
+founder_of_free_south_desc;Founded the Free Concord of the South.;;;;;;;;;;;;;x
+create_e_eternal_fire;Proclaim the Hierarchate of the Eternal Fire;;;;;;;;;;;;;x
+create_e_eternal_fire_desc;The Church of the Eternal Fire already rules the hearts of Novigrad. Holding its holy seat and the free city, a ruler of the faith can make the Church a temporal power: a holy realm where the Flame is law.;;;;;;;;;;;;;x
+create_e_eternal_fire_dejure_tt;The kingdoms of the Eternal Fire, Novigrad, Emblonia that do not belong to another empire become part of it;;;;;;;;;;;;;x
+founder_of_eternal_fire;Founder of the Hierarchate of the Eternal Fire;;;;;;;;;;;;;x
+founder_of_eternal_fire_desc;Founded the Hierarchate of the Eternal Fire.;;;;;;;;;;;;;x
+e_great_sea_crowns_tt;Hold any 2 of the crowns of Cintra, Skellige, the Dragon Coast, Brugge, Verden, Cidaris, Kerack, and rule a realm of at least 30 counties;;;;;;;;;;;;;x
+e_far_north_crowns_tt;Hold any 2 of the crowns of Kovir and Poviss, the Hengfors League, Jamurlak, and rule a realm of at least 30 counties;;;;;;;;;;;;;x
+e_blue_mountains_crowns_tt;Hold any 2 of the crowns of Kaedwen, Aedirn, Lyria and Rivia, Angren, and rule a realm of at least 50 counties;;;;;;;;;;;;;x
+e_pontar_crowns_tt;Hold any 2 of the crowns of Redania, Temeria, Emblonia, Novigrad, and rule a realm of at least 45 counties;;;;;;;;;;;;;x
+e_free_south_crowns_tt;Hold any 3 of the crowns of Nazair, Metinna, Ebbing, Geso, Mag Turga, Toussaint, and rule a realm of at least 40 counties;;;;;;;;;;;;;x
+e_eternal_fire_crowns_tt;Follow the Eternal Fire, and hold the Eternal Fire and Novigrad;;;;;;;;;;;;;x
+EVTDESCempires.1;Heralds bring the news to every court: [From.GetTitledName] has proclaimed the [From.PrimaryTitle.GetName]. The map of the world has changed - and every king nearby is wondering whether their crown is next.;;;;;;;;;;;;;x
+EVTOPTAempires.1;An empire... we shall see how long it lasts.;;;;;;;;;;;;;x

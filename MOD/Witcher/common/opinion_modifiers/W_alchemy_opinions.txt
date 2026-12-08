@@ -1,0 +1,5 @@
+# W_alchemy_decisions
+opinion_gave_me_elixir = {
+	opinion = 15
+	months = 60
+}

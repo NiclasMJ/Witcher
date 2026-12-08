@@ -1,0 +1,143 @@
+decisions = {
+	# Post a contract for a witcher to break the curse on your house
+	post_family_curse_contract = {
+		only_rulers = yes
+		potential = {
+			has_family_curse_trigger = yes
+			has_dynasty_flag = fcurse_key_witcher
+			NOT = { has_character_modifier = family_curse_contract_posted }
+			NOT = { has_character_modifier = curse_contract_posted }
+		}
+		allow = {
+			wealth = 150
+			prisoner = no
+		}
+		effect = {
+			add_character_modifier = { name = family_curse_contract_posted duration = 1095 }
+			custom_tooltip = { text = cc_posted_family_tt }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 250 } }
+		}
+	}
+	# Witcher: take a posted curse contract
+	witcher_take_curse_contract = {
+		only_rulers = yes
+		potential = {
+			trait = witcher
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			in_command = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = witcher_not_on_the_path_tt
+				NOT = { has_character_modifier = on_the_path }
+			}
+			custom_tooltip = {
+				text = cc_contracts_posted_tt
+				any_playable_ruler = {
+					NOT = { character = ROOT }
+					OR = {
+						cc_open_contract_trigger = yes
+						any_courtier = { cc_open_contract_trigger = yes }
+					}
+				}
+			}
+		}
+		effect = {
+			add_character_modifier = { name = on_the_path duration = 120 }
+			custom_tooltip = { text = cc_take_contract_tt }
+			hidden_tooltip = { character_event = { id = curse_contract.20 } }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
+
+targetted_decisions = {
+	# Post a curse contract for a cursed member of your court, or yourself
+	post_curse_contract = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			is_ruler = yes
+			NOT = { culture = wilderness }
+		}
+		potential = {
+			OR = {
+				cc_liftable_trigger = yes
+				AND = {
+					trait = curse_lycanthropy
+					OR = {
+						has_character_flag = lycanthrope_exposed
+						character = FROM
+					}
+				}
+			}
+			NOT = { has_character_modifier = curse_contract_posted }
+			NOT = { has_character_modifier = family_curse_contract_posted }
+		}
+		allow = {
+			FROM = { wealth = 100 }
+		}
+		effect = {
+			add_character_modifier = { name = curse_contract_posted duration = 1095 }
+			if = {
+				limit = { trait = curse_lycanthropy }
+				set_character_flag = lycanthrope_exposed
+			}
+			FROM = { custom_tooltip = { text = cc_posted_tt } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 150 } } }
+			modifier = { factor = 0.1 NOT = { OR = { character = FROM is_close_relative = FROM } } }
+		}
+	}
+	post_curse_contract_self = {
+		filter = self
+		ai_target_filter = self
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			is_ruler = yes
+			NOT = { culture = wilderness }
+		}
+		potential = {
+			OR = {
+				cc_liftable_trigger = yes
+				AND = {
+					trait = curse_lycanthropy
+					OR = {
+						has_character_flag = lycanthrope_exposed
+						character = FROM
+					}
+				}
+			}
+			NOT = { has_character_modifier = curse_contract_posted }
+			NOT = { has_character_modifier = family_curse_contract_posted }
+		}
+		allow = {
+			FROM = { wealth = 100 }
+		}
+		effect = {
+			add_character_modifier = { name = curse_contract_posted duration = 1095 }
+			if = {
+				limit = { trait = curse_lycanthropy }
+				set_character_flag = lycanthrope_exposed
+			}
+			FROM = { custom_tooltip = { text = cc_posted_tt } }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { FROM = { wealth = 150 } } }
+			modifier = { factor = 0.1 NOT = { OR = { character = FROM is_close_relative = FROM } } }
+		}
+	}
+}

@@ -1,0 +1,28 @@
+# Character scope: holds a witcher school keep
+holds_witcher_keep_trigger = {
+	OR = {
+		has_landed_title = c_kaer_morhen
+		has_landed_title = c_stygga
+	}
+}
+
+# Character scope: a witcher at the keep who can take over the school
+witcher_school_successor_trigger = {
+	trait = witcher
+	is_ruler = no
+	prisoner = no
+	is_adult = yes
+	NOT = { trait = incapable }
+}
+
+# Character scope: a witcher of the keep who can be sent out on the Path in spring
+school_witcher_can_go_out_trigger = {
+	trait = witcher
+	is_ruler = no
+	prisoner = no
+	is_adult = yes
+	in_command = no
+	NOT = { trait = incapable }
+	NOT = { trait = wounded }
+	NOT = { has_character_flag = school_witcher_on_path }
+}

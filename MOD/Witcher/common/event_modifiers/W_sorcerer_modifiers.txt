@@ -1,0 +1,34 @@
+# W_sorcerer_politics_events
+# A ruler persecuting sorcerers
+witch_hunts = {
+	icon = 31
+	monthly_character_piety = 0.5
+	church_opinion = 10
+	learning = -1
+}
+# Standing with the Chapter of Sorcerers
+chapter_favour = {
+	icon = 14
+	diplomacy = 1
+	learning = 1
+}
+chapter_sanctions = {
+	icon = 31
+	diplomacy = -1
+	learning = -1
+}
+# Standing with the Lodge of Sorceresses
+lodge_favour = {
+	icon = 14
+	diplomacy = 1
+	intrigue = 1
+}
+lodge_displeasure = {
+	icon = 31
+	intrigue = -1
+}
+# Betrayed the Chapter in a coup
+thanedd_traitor = {
+	icon = 31
+	diplomacy = -2
+}

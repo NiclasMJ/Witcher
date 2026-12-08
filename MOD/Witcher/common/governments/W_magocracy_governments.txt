@@ -1,0 +1,56 @@
+# Magocracy: the government of sorcerers in their mage towers, playable (feudal group).
+# Replaces magic_tower_government (theocracy group, unplayable) unless the game rule playable_mage_towers is off.
+# On death, the tower goes to an apprentice (magocracy.1), or to the Wilderness (wilderness.100).
+feudal_governments = {
+	magocracy_government = {
+		preferred_holdings = { TEMPLE }
+		allowed_holdings = {
+			TEMPLE
+			HOSPITAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			theocratic_feudal_government
+			republic_government
+			merchant_republic_government
+			magocracy_government
+		}
+		
+		frame_suffix = "_theocracy"
+		title_prefix = "temple_"
+		
+		potential = {
+			holds_mage_tower_trigger = yes
+			playable_mage_towers_trigger = yes
+			OR = {
+				trait = sorcerer
+				trait = source
+			}
+			holy_order = no
+			is_patrician = no
+			NOT = { has_landed_title = d_thanedd }
+			NOT = { has_landed_title = d_ban_ard_academy }
+			NOT = { has_landed_title = d_nilfgaard_magic_academy }
+		}
+		
+		color = { 186 120 255 }
+		
+		barons_need_dynasty = no
+		have_gender_laws = no
+		can_create_kingdoms = no
+		can_grant_kingdoms_and_empires_to_other_government = no
+		can_be_granted_kingdoms_and_empires_by_other_government = no
+		can_change_to_nomad_on_start = no
+		
+		can_build_holdings = no
+		can_build_forts = no
+		can_build_castle = no
+		can_build_city = no
+		can_build_temple = no
+		can_build_tribal = no
+		
+		capital_move_delay = 10000
+		
+		court_size_modifier = 5
+	}
+}

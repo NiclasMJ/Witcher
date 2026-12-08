@@ -1,0 +1,73 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+restore_kingdom_verden;The Kingdom of Verden;;;;;;;;;;;;;x
+restore_kingdom_verden_desc;The kingdom of Verden lies between the Yaruga and the forest of Brokilon, and its kings have long had to keep the peace with the dryads. The crown has fallen - restore it, and bind its old duchies to it once more.;;;;;;;;;;;;;x
+restore_kingdom_verden_dejure_tt;The duchies of Jaruga, Hamm become part of the Kingdom of Verden;;;;;;;;;;;;;x
+restored_verden;Restorer of Verden;;;;;;;;;;;;;x
+restored_verden_desc;Restored the ancient crown of Verden.;;;;;;;;;;;;;x
+restore_kingdom_cidaris;The Kingdom of Cidaris;;;;;;;;;;;;;x
+restore_kingdom_cidaris_desc;The seafaring kingdom of Cidaris grew rich on the trade of the coast and on the ships of its harbour. The crown has fallen - restore it, and bind its old duchies to it once more.;;;;;;;;;;;;;x
+restore_kingdom_cidaris_dejure_tt;The duchies of Cidaris, Bremervoord, Roggeveen become part of the Kingdom of Cidaris;;;;;;;;;;;;;x
+restored_cidaris;Restorer of Cidaris;;;;;;;;;;;;;x
+restored_cidaris_desc;Restored the ancient crown of Cidaris.;;;;;;;;;;;;;x
+restore_kingdom_kerack;The Kingdom of Kerack;;;;;;;;;;;;;x
+restore_kingdom_kerack_desc;Small but proud, Kerack has always guarded the mouth of the Adalatte and the trade that sails past it. The crown has fallen - restore it, and bind its old duchies to it once more.;;;;;;;;;;;;;x
+restore_kingdom_kerack_dejure_tt;The duchies of Kerack become part of the Kingdom of Kerack;;;;;;;;;;;;;x
+restored_kerack;Restorer of Kerack;;;;;;;;;;;;;x
+restored_kerack_desc;Restored the ancient crown of Kerack.;;;;;;;;;;;;;x
+create_kingdom_dol_blathanna;The Kingdom of the Valley of Flowers;;;;;;;;;;;;;x
+create_kingdom_dol_blathanna_desc;Dol Blathanna, the Valley of Flowers, was the last land the elves called their own. Its masters can wear a crown again - if they hold the whole valley, and answer to no human king.;;;;;;;;;;;;;x
+create_kingdom_dol_blathanna_tt;Every elven ruler will think better of you;;;;;;;;;;;;;x
+sovereign_of_the_valley;Sovereign of the Valley of Flowers;;;;;;;;;;;;;x
+sovereign_of_the_valley_desc;Wears the crown of Dol Blathanna, the first elven crown in centuries.;;;;;;;;;;;;;x
+opinion_restored_the_valley;Restored the Valley of Flowers;;;;;;;;;;;;;x
+nilfgaard_make_imperial_province;Make an Imperial Province;;;;;;;;;;;;;x
+nilfgaard_make_imperial_province_desc;The northern kingdoms are a relic of the past. Under the Great Sun, this land will be an imperial province, administered from the City of the Golden Towers - and part of the Empire forever.;;;;;;;;;;;;;x
+nilfgaard_make_imperial_province_tt;The kingdom becomes a de jure part of the Empire of Nilfgaard. Its counties come under imperial administration for 10 years (more taxes, more unrest), and its king, if it is not you, will resent it;;;;;;;;;;;;;x
+restore_northern_crown;Restore the Northern Crown;;;;;;;;;;;;;x
+restore_northern_crown_desc;Nilfgaard made this kingdom one of its provinces. Its crown is free again, and it belongs to the North.;;;;;;;;;;;;;x
+nilfgaard_imperial_administration;Imperial Administration;;;;;;;;;;;;;x
+nilfgaard_imperial_administration_desc;Imperial officials have taken over the administration of this former kingdom.;;;;;;;;;;;;;x
+restored_northern_crown;Restored the Northern Crown;;;;;;;;;;;;;x
+restored_northern_crown_desc;Freed this kingdom from the Empire of Nilfgaard.;;;;;;;;;;;;;x
+opinion_crown_made_a_province;Made My Crown a Province;;;;;;;;;;;;;x
+awaken_the_elder_blood;Awaken the Elder Blood;;;;;;;;;;;;;x
+awaken_the_elder_blood_desc;The blood of Lara Dorren runs in your veins - the Elder Blood, said to hold a power over time and space. It sleeps in most of her descendants. It need not sleep in you.;;;;;;;;;;;;;x
+awaken_the_elder_blood_tt;Try to awaken the power of the Elder Blood. It may work, or drive you mad - and it may draw the attention of the Wild Hunt;;;;;;;;;;;;;x
+elder_blood_not_tried_recently_tt;You have not tried in the last 5 years;;;;;;;;;;;;;x
+seek_the_child_of_destiny;Seek the Child of Destiny;;;;;;;;;;;;;x
+seek_the_child_of_destiny_desc;The prophecy of Ithlinne speaks of a child of the Elder Blood who will decide the fate of the world. Whoever controls that child controls the future. Send your agents - before the Lodge, or the Wild Hunt, find her first.;;;;;;;;;;;;;x
+seek_the_child_of_destiny_tt;Your agents search the courts of the world for a girl of the Elder Blood;;;;;;;;;;;;;x
+elder_blood_not_sought_recently_tt;You have not sought her in the last 5 years;;;;;;;;;;;;;x
+proclaim_empire_of_the_elder_blood;Proclaim the Empire of the Elder Blood;;;;;;;;;;;;;x
+proclaim_empire_of_the_elder_blood_desc;Ithlinne's prophecy foretold that a child of the Elder Blood would rule over Nilfgaard and the North alike. The time has come to fulfil it.;;;;;;;;;;;;;x
+proclaim_empire_of_the_elder_blood_tt;Become Emperor of the North as well as of Nilfgaard, and rule as the sovereign of Ithlinne's prophecy;;;;;;;;;;;;;x
+elder_blood_three_northern_crowns_tt;Your realm holds at least three kingdoms of the North;;;;;;;;;;;;;x
+empire_of_the_elder_blood;Sovereign of the Elder Blood;;;;;;;;;;;;;x
+empire_of_the_elder_blood_desc;Rules over Nilfgaard and the North, as Ithlinne foretold.;;;;;;;;;;;;;x
+EVTDESCelder_blood.1_awakened;For days you meditate, fast and listen to the blood in your veins. And then it answers: a roar like the sea, a light behind your eyes, and for a moment you stand in another place, in another time. The Elder Blood is awake.;;;;;;;;;;;;;x
+EVTDESCelder_blood.1_nothing;For days you meditate, fast and listen to the blood in your veins. It does not answer. Perhaps it never will.;;;;;;;;;;;;;x
+EVTDESCelder_blood.1_madness;For days you meditate, fast and listen to the blood in your veins. And something answers - something that should not have. The visions do not stop, even when you open your eyes.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.1;So be it.;;;;;;;;;;;;;x
+elder_blood_awakened;Awakened Elder Blood;;;;;;;;;;;;;x
+elder_blood_awakened_desc;The power of the Elder Blood is awake in this character - a power over time and space.;;;;;;;;;;;;;x
+EVTDESCelder_blood.20;The temperature drops. Frost spreads across the windows, the dogs howl, and the sky fills with the sound of hooves. Spectral riders in skull-shaped helmets: the Wild Hunt has come for the bearer of the Elder Blood.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.20;Open a portal - and run.;;;;;;;;;;;;;x
+EVTOPTBelder_blood.20;Stand and fight!;;;;;;;;;;;;;x
+EVTDESCelder_blood.21;The Wild Hunt came to your court for [From.GetFullName], who carries the Elder Blood. The night was full of frost, screams and spectral riders. By dawn, the Hunt was gone - and so were some of your people.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.21;May they never come back.;;;;;;;;;;;;;x
+EVTDESCelder_blood.31;Your agents have found her: [child_of_destiny.GetFullName], a girl of the Elder Blood, at the court of [child_of_destiny_host.GetTitledName]. The Lodge of Sorceresses is surely looking for her too - and perhaps the Wild Hunt.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.31;Bring her to my court, whatever it costs.;;;;;;;;;;;;;x
+EVTOPTBelder_blood.31;She will be my wife.;;;;;;;;;;;;;x
+EVTOPTCelder_blood.31;Let destiny take its course.;;;;;;;;;;;;;x
+elder_blood_bring_her_tt;Spend 100 gold to bring her to your court. Her host may refuse, and the Lodge may get to her first;;;;;;;;;;;;;x
+elder_blood_marry_her_tt;Propose a marriage. She may accept - or the Lodge may get to her first;;;;;;;;;;;;;x
+EVTDESCelder_blood.32;Your agents have searched every court of the world, and have found no child of the Elder Blood. Either she is hidden too well, or she does not yet exist.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.32;Keep looking.;;;;;;;;;;;;;x
+EVTDESCelder_blood.33;It is done. [child_of_destiny.GetFullName], the child of the Elder Blood, is now at your side. Whatever the prophecy holds, you will be part of it.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.33;The future is mine.;;;;;;;;;;;;;x
+EVTDESCelder_blood.34;Your agents return empty-handed. When they arrived, [child_of_destiny.GetFirstName] was already gone - and the only trace was the scent of lilac and gooseberries. The Lodge of Sorceresses got to her first, and it will not forget that you tried.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.34;Damn those witches!;;;;;;;;;;;;;x
+EVTDESCelder_blood.50;[From.GetTitledName] has proclaimed the Empire of the Elder Blood, ruling over Nilfgaard and the North alike. The prophecy of Ithlinne is fulfilled - or so the heralds say. The world will never be the same.;;;;;;;;;;;;;x
+EVTOPTAelder_blood.50;The prophecy...;;;;;;;;;;;;;x
+elder_blood;The Elder Blood;;;;;;;;;;;;;x
+elder_blood_desc;This character carries the Elder Blood of Lara Dorren, the elven sorceress whose line was prophesied to decide the fate of the world.;;;;;;;;;;;;;x

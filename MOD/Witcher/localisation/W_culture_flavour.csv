@@ -1,0 +1,172 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+EVTDESCculture_flavour.1;Spring has come to the Isles, and the clans are restless. The longships have been tarred, the oars are ready, and the jarls are waiting for your word. A summer of raiding would fill the halls with silver - and with stories.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.1;I will lead the raid myself!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.1;Let the jarls sail without me.;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.1;No raids this year.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.2;The feast in your hall has reached the point where the mead flows faster than the conversation. A burly warrior slams his horn on the table and challenges you to a drinking contest, to the roars of the whole hall.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.2;Bring the mead!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.2;A jarl does not need to prove himself with a horn of mead.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.3;Priestesses from the temple of Freya on Hindarsfjall have come to your hall. They ask for a gift to the goddess, so that her blessing may protect your family and your ships.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.3;Freya shall have her gift.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.3;The goddess has enough gold.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.10_good;The grape harvest in the vineyards of Toussaint has been exceptional. The vintners swear this year's wine will be spoken of for generations - Est Est, Sangreal and Fiorano like never before.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.10_bad;Rain, hail and a plague of insects have ruined the grape harvest in the vineyards of Toussaint. The vintners are in despair, and in a land that lives for its wine, the mood is grim.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.10;Let the wine flow! A feast for the whole duchy!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.10;Sell it abroad, at the best price.;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.10;Buy wine from abroad so that no one goes without.;;;;;;;;;;;;;x
+EVTOPTDculture_flavour.10;They will have to make do with water this year.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.11;[knight_errant.GetFullName], a young knight of your court, kneels before you. Following the five virtues of chivalry - compassion, generosity, honour, prowess and wisdom - [knight_errant.GetSheHe] begs you for a quest worthy of a knight-errant.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.11;Go forth, and bring glory to Toussaint!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.11;There are no quests for you here.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.12;The nobles of Toussaint have not had a masked ball in months, which in Toussaint is considered a tragedy. Your steward suggests that the palace could host one - with music, fireworks and plenty of wine.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.12;Spare no expense!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.12;A modest ball will do.;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.12;No ball this season.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.20;The nobles of Cintra wish to raise their cups to the memory of Queen Calanthe, the Lioness of Cintra, who died rather than see her city fall. They ask that you host a feast in her honour.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.20;To the Lioness of Cintra!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.20;The past is past.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.21;Word has spread that your daughter, [cintran_daughter.GetFirstName], is of an age to marry, and suitors from all over the North have come to court her. One of them, a stranger who will not lift his visor, has caught her eye - and he will not say who he is.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.21;Let her choose for herself.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.21;She will marry for the good of the realm.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.22;Cintra and Skellige have long been bound by marriages and alliances. A warrior from the Isles has arrived at your court: an old friend of your house, he says, and he offers you his sword.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.22;Welcome, friend from the Isles.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.22;I have no need of islanders.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.30;Miners have struck a rich new vein in [new_vein.GetName]. Kovir's wealth has always come from its mountains, and the guilds are already asking for the right to work it.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.30;Let the guilds mine it.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.30;The crown will mine it itself.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.31;The merchant guilds of Kovir - who are, everyone knows, the real power in the land - ask you for new privileges: lower tolls, a monopoly on the salt trade, and a seat on the royal council in all but name.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.31;Grant the privileges. Trade is Kovir's lifeblood.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.31;The crown rules Kovir, not the guilds.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.32;Envoys from the warring kingdoms of the south have come to Pont Vanis, each asking Kovir to take their side. Kovir has always prospered by staying out of the wars of others, and selling to all of them.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.32;Kovir remains neutral.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.32;Send gold to the northern kings.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.40;A learned scholar from the Academy of Oxenfurt, tired of quarrelling with the other masters, has written to you. For a modest stipend, he would gladly place his knowledge at your service.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.40;Invite him to my court.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.40;Scholars eat too much.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.41;Redanian intelligence is the envy of the North. A former agent offers to build you a network of informers in every inn, temple and brothel of your realm - for a price.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.41;Every king needs eyes and ears.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.41;I trust my own people.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.42;Preachers of the Eternal Fire have been gathering crowds in the market squares of your cities, calling for the burning of witches and non-humans. Their followers grow more numerous - and more violent - every week.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.42;Let them preach. Faith is no crime.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.42;Expel the preachers.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.50;Your marshal proposes the creation of an elite unit of special forces, trained to fight the Scoia'tael in the forests and to strike where the enemy least expects it. In Temeria, they would be called the Blue Stripes.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.50;Found the Blue Stripes.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.50;My army is good enough.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.51;A riot has broken out in the non-human quarter of your capital. A mob, stirred up by rumours of elves poisoning wells, is smashing the shops of dwarven craftsmen and halfling tailors. The city guard awaits your orders.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.51;Protect the non-humans. Restore order!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.51;Let the mob have its way.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.60;Your huntsmen bring news of a giant bear in the foothills of the Blue Mountains, a beast that has killed hunters and horses alike. Kaedweni kings have always proved their courage on such hunts.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.60;Saddle my horse!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.60;Let the huntsmen deal with it.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.61;The garrisons of your frontier keeps complain that they have not been paid in months, and that the Scoia'tael come and go through the mountain passes as they please.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.61;Pay them, and send reinforcements.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.61;They will be paid when there is money.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.70;A clan of dwarven builders from Mahakam has arrived at your capital, looking for work. Their stonework is said to stand for a thousand years - but their prices are steep, and some of your nobles grumble at the sight of so many non-humans.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.70;Hire them.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.70;Send them back to their mountains.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.71;Elves from the Valley of Flowers have sent a delegation. Dol Blathanna was theirs before humans came, they say, and they ask for the right to tend the old elven ruins on your lands without being harassed by your soldiers.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.71;Grant them that right.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.71;These lands belong to Aedirn now.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.80;Lyria remembers how Queen Meve, when her armies were scattered, raised the peasants, deserters and outlaws of the forests into a partisan army. Your marshal suggests reviving the old militias, in case the black-clad soldiers of Nilfgaard ever return.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.80;Raise the militias.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.80;Peasants should stay at their ploughs.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.81;Tensions are rising again in Rivia between humans and the dwarves and elves who have lived there for generations. Old men still remember the pogrom, when the streets ran red with non-human blood. Some say it is about to happen again.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.81;Station soldiers in the streets.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.81;It is none of my concern.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.90;Woodcutters have been found dead at the edge of the great forest, each with a single arrow fletched with feathers no human uses. The dryads of Brokilon do not forgive those who take their trees.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.90;Forbid logging near the forest.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.90;Send soldiers to protect the woodcutters.;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.90;Send gifts to the Queen of Brokilon.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.91;Longships from Skellige have been sighted off your coast again. The merchants of your ports beg you to do something before the raiders come ashore.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.91;Pay the islanders to sail elsewhere.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.91;Build watchtowers and beacons along the coast.;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.91;Let them come.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.100;It is the anniversary of the Battle of Sodden Hill, where the mages of the North stopped the Nilfgaardian army - and where fourteen of them gave their lives. A monument stands on the hill, and the people ask that the day be honoured.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.100;Honour the Fourteen of the Hill.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.100;The dead do not need ceremonies.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.101;Refugees from across the Yaruga, fleeing the endless wars of the south, are crowding at your river crossings. They beg to be let in - farmers, craftsmen, children.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.101;Let them in. There is land to be worked.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.101;Close the crossings.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.110;The Day of the Great Sun is approaching, when all of Nilfgaard celebrates the light that drives away the White Frost. As a lord of the Empire, you are expected to celebrate it in style.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.110;A celebration worthy of the Empire.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.110;A simple ceremony will do.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.111;At the imperial court, a rival noble family has been spreading rumours about you: that your loyalty to the Emperor is lukewarm at best. In Nilfgaard, such rumours have a way of ending in the dungeons of the Emperor's intelligence service.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.111;Answer intrigue with intrigue.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.111;Send a lavish gift to the Emperor.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.112;An imperial courier has arrived with a letter bearing the Emperor's seal. The provinces must contribute to the costs of the Empire's armies - and your contribution is expected promptly.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.112;Pay in full, and promptly.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.112;Delay, and plead poor harvests.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.120;Your nobles still speak, in hushed voices, of the days when your land was a kingdom of its own, before Nilfgaard swallowed it. Old banners have reappeared at feasts, and the old songs are sung again.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.120;Let them have their songs.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.120;Such talk is treason. Stop it.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.130;Herdsmen report a dragon circling over the eastern mountains. In Zerrikania, dragons are revered as the greatest of all creatures. The priests want offerings; your warriors want a hunt.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.130;Make offerings to the dragon.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.130;Hunt the beast! What glory!;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.130;Leave the dragon in peace.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.131;A Zerrikanian warrior woman, tattooed from head to toe and carrying a sabre that has seen many battles, has come to your court. She offers you her sword, as is the custom of her people.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.131;Welcome to my court.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.131;I have enough warriors.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.140;An elder of your people, older than any human kingdom, sits with you among the ruins of Shaerrawedd and speaks of the days when the elves ruled this land: the white palaces, the music, and the long decline since humans came.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.140;Listen, and remember.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.140;Memories will not bring back what was lost.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.141;Another of the humans you once called a friend has died of old age. To an elf, their lives pass like summer days, and you begin to wonder if it is worth befriending them at all.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.141;Their short lives are what make them precious.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.141;It is better not to grow attached to dh'oine.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.150;The smiths of your clan propose a contest in the great forge: the finest blade, the strongest axe and the most beautiful jewel, judged by the elders. The winner will be famous throughout Mahakam.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.150;Sponsor the contest - and a prize worth winning!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.150;Enter the contest myself!;;;;;;;;;;;;;x
+EVTOPTCculture_flavour.150;Forges are for working, not for showing off.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.151;Dwarven feasts are famous for three things: the ale, the songs and the brawls. Tonight's feast has delivered all three, and two of your clan chiefs are rolling on the floor, beards in each other's fists.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.151;Join in!;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.151;Pour them both another ale.;;;;;;;;;;;;;x
+EVTDESCculture_flavour.160;The master smiths of Tir Tochair have finished a gwyhyr - a gnomish sword, light and flexible, with a blade folded hundreds of times. Such swords are rarely sold, and never cheap.;;;;;;;;;;;;;x
+EVTOPTAculture_flavour.160;I must have it.;;;;;;;;;;;;;x
+EVTOPTBculture_flavour.160;Let some human king pay for it.;;;;;;;;;;;;;x
+freya_blessing;Blessing of Freya;;;;;;;;;;;;;x
+freya_blessing_desc;The goddess Freya watches over this family.;;;;;;;;;;;;;x
+knight_errant_glory;Glory of the Knight-Errant;;;;;;;;;;;;;x
+knight_errant_glory_desc;Returned in glory from a knightly quest.;;;;;;;;;;;;;x
+toussaint_masked_ball;Host of the Masked Ball;;;;;;;;;;;;;x
+toussaint_masked_ball_desc;Everyone is still talking about the last masked ball.;;;;;;;;;;;;;x
+kovir_guild_privileges;Guild Privileges;;;;;;;;;;;;;x
+kovir_guild_privileges_desc;The merchant guilds enjoy royal privileges, and trade flourishes.;;;;;;;;;;;;;x
+kovir_guild_resentment;Resentful Guilds;;;;;;;;;;;;;x
+kovir_guild_resentment_desc;The merchant guilds are dragging their feet.;;;;;;;;;;;;;x
+kovir_neutrality;Kovirian Neutrality;;;;;;;;;;;;;x
+kovir_neutrality_desc;Neutral in the wars of others, and trading with all of them.;;;;;;;;;;;;;x
+redanian_intelligence;Network of Informers;;;;;;;;;;;;;x
+redanian_intelligence_desc;Informers in every inn, temple and brothel of the realm.;;;;;;;;;;;;;x
+blue_stripes;Blue Stripes;;;;;;;;;;;;;x
+blue_stripes_desc;An elite unit of special forces serves this ruler.;;;;;;;;;;;;;x
+kaedweni_frontier_garrisons;Frontier Garrisons;;;;;;;;;;;;;x
+kaedweni_frontier_garrisons_desc;The keeps of the frontier are manned and paid.;;;;;;;;;;;;;x
+elven_goodwill;Goodwill of the Elves;;;;;;;;;;;;;x
+elven_goodwill_desc;The elves of the Valley of Flowers remember this ruler's kindness.;;;;;;;;;;;;;x
+lyrian_militias;Partisan Militias;;;;;;;;;;;;;x
+lyrian_militias_desc;The peasants are trained to fight, as in Queen Meve's day.;;;;;;;;;;;;;x
+coastal_watch;Coastal Watch;;;;;;;;;;;;;x
+coastal_watch_desc;Watchtowers and beacons guard the coast.;;;;;;;;;;;;;x
+sodden_remembrance;Remembrance of Sodden Hill;;;;;;;;;;;;;x
+sodden_remembrance_desc;Honoured the mages who fell on Sodden Hill.;;;;;;;;;;;;;x
+elven_memories;Memories of the Elder Days;;;;;;;;;;;;;x
+elven_memories_desc;The memory of the elves' lost glory.;;;;;;;;;;;;;x
+fine_vintage;Fine Vintage;;;;;;;;;;;;;x
+fine_vintage_desc;This year's wine will be remembered for generations.;;;;;;;;;;;;;x
+spoiled_vintage;Spoiled Vintage;;;;;;;;;;;;;x
+spoiled_vintage_desc;The grape harvest was ruined.;;;;;;;;;;;;;x
+kovir_rich_vein;Rich Vein;;;;;;;;;;;;;x
+kovir_rich_vein_desc;A rich new vein is being mined here.;;;;;;;;;;;;;x
+fire_preachers;Preachers of the Eternal Fire;;;;;;;;;;;;;x
+fire_preachers_desc;Zealous preachers stir up the crowds.;;;;;;;;;;;;;x
+riot_damage;Aftermath of the Riots;;;;;;;;;;;;;x
+riot_damage_desc;The non-human quarter was looted and burned.;;;;;;;;;;;;;x
+mahakam_craftsmen;Mahakam Craftsmen;;;;;;;;;;;;;x
+mahakam_craftsmen_desc;Dwarven builders from Mahakam work here.;;;;;;;;;;;;;x
+brokilon_logging_ban;Logging Forbidden;;;;;;;;;;;;;x
+brokilon_logging_ban_desc;Logging near Brokilon has been forbidden, for fear of the dryads.;;;;;;;;;;;;;x
+raided_coast;Raided Coast;;;;;;;;;;;;;x
+raided_coast_desc;Raiders from Skellige have plundered the coast.;;;;;;;;;;;;;x
+refugee_settlers;Refugee Settlers;;;;;;;;;;;;;x
+refugee_settlers_desc;Refugees from across the Yaruga have settled here.;;;;;;;;;;;;;x
+opinion_honoured_tradition;Honoured Tradition;;;;;;;;;;;;;x
+opinion_scorned_tradition;Scorned Tradition;;;;;;;;;;;;;x

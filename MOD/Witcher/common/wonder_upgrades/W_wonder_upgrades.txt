@@ -1,0 +1,174 @@
+# Witcher-specific great work upgrades - see W_wonders.txt
+# Effects beyond the modifiers are scripted in W_witcher_events, W_witcher_school_events, W_contract_events and W_alchemy_events.
+
+upgrade_witcher_trial_chambers = {
+	picture = GFX_upgrade_icon_skulls
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 400
+	gold_cost_ticking = 1
+}
+
+upgrade_witcher_training_grounds = {
+	picture = GFX_upgrade_icon_equipment
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 300
+	gold_cost_ticking = 1
+	owner_modifier = {
+		martial = 1
+	}
+}
+
+upgrade_witcher_laboratory = {
+	picture = GFX_upgrade_icon_book_greem
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 350
+	gold_cost_ticking = 1
+	owner_modifier = {
+		learning = 1
+	}
+}
+
+upgrade_witcher_bestiary = {
+	picture = GFX_upgrade_icon_book_red
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 250
+	gold_cost_ticking = 1
+	owner_modifier = {
+		learning = 1
+	}
+}
+
+upgrade_arcane_library = {
+	picture = GFX_upgrade_icon_book_blue
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 500
+	gold_cost_ticking = 1
+	owner_modifier = {
+		learning = 2
+		tech_growth_modifier = 0.1
+	}
+}
+
+upgrade_arcane_portal_chamber = {
+	picture = GFX_upgrade_icon_key
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 500
+	gold_cost_ticking = 1
+	owner_modifier = {
+		diplomacy = 1
+	}
+}
+
+upgrade_arcane_scrying_pool = {
+	picture = GFX_upgrade_icon_roses_purple
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 400
+	gold_cost_ticking = 1
+	owner_modifier = {
+		intrigue = 1
+		plot_discovery_chance = 0.15
+	}
+}
+
+upgrade_arcane_megascope = {
+	picture = GFX_upgrade_icon_written_paper
+
+	potential = { always = yes }
+	active = { always = yes }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 450
+	gold_cost_ticking = 1
+	owner_modifier = {
+		diplomacy = 1
+		monthly_character_prestige = 0.1
+	}
+}
+
+upgrade_eternal_flame = {
+	picture = GFX_upgrade_icon_brazier
+
+	potential = { religion = eternal_fire }
+	active = { religion = eternal_fire }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 300
+	gold_cost_ticking = 1
+	owner_modifier = {
+		monthly_character_piety = 0.2
+	}
+}
+
+upgrade_melitele_hospice = {
+	picture = GFX_upgrade_icon_roses_white
+
+	potential = { religion = melitele }
+	active = { religion = melitele }
+
+	flags = {
+		is_singular
+	}
+	build_time = 60
+	gold_cost_flat = 300
+	gold_cost_ticking = 1
+	owner_modifier = {
+		health = 0.5
+		fertility = 0.05
+	}
+}
+

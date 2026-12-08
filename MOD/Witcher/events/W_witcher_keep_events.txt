@@ -1,0 +1,26 @@
+namespace = witcher_keep
+
+# The AI never wages war on the witcher school of Kaer Morhen. If a war is started anyway
+# (by an event, or a casus belli without can_use), it is called off at once.
+# on_war_started: ROOT is the defender, FROM the attacker
+character_event = {
+	id = witcher_keep.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_landed_title = c_kaer_morhen
+		government = witcher_school_government
+		FROM = { ai = yes }
+	}
+
+	immediate = {
+		any_war = {
+			limit = {
+				attacker = { character = FROM }
+				defender = { character = ROOT }
+			}
+			end_war = invalid
+		}
+	}
+}

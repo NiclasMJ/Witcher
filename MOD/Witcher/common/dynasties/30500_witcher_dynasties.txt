@@ -1,0 +1,27 @@
+# Witcher dynasties          30500-30599
+
+30500 = { # Vesemir, master of the School of the Wolf
+	name = "of Kaer Morhen"
+	culture = witcher_culture
+	religion = melitele
+	used_for_random = no
+}
+
+30501 = { # Regis
+	name = "Terzieff-Godefroy"
+	culture = temerian
+	religion = melitele
+	used_for_random = no
+}
+30502 = { # Dettlaff
+	name = "van der Eretein"
+	culture = toussaint
+	religion = lebioda
+	used_for_random = no
+}
+30503 = { # Orianna
+	name = "of Beauclair"
+	culture = toussaint
+	religion = lebioda
+	used_for_random = no
+}

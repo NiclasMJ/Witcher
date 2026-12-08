@@ -1,0 +1,31 @@
+# Higher vampires - see W_vampire_events.txt
+# Higher vampires cannot turn humans: their number is fixed, with rare arrivals (vampire.30).
+higher_vampire = {
+	cached = yes
+	immortal = yes
+	cannot_inherit = yes
+	cannot_marry = yes
+	customizer = no
+	random = no
+
+	# Secret: ROOT is the viewer, FROM the vampire
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = higher_vampire # Other vampires
+			FROM = { has_character_flag = vampire_exposed_publicly } # After a frenzy in the hall
+			FROM = { has_opinion_modifier = { who = ROOT modifier = opinion_knows_my_secret } } # Those who uncovered it
+			AND = { # A witcher's medallion trembles
+				trait = witcher
+				at_location = FROM
+			}
+		}
+	}
+
+	combat_rating = 60
+	health = 5
+	fertility = -10
+	martial = 2
+	intrigue = 2
+	learning = 2
+}

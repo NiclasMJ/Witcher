@@ -1,0 +1,15 @@
+# Casus belli can_use (ROOT is the attacker, FROM the defender):
+# the AI never attacks the witcher school of Kaer Morhen
+cb_spare_kaer_morhen_trigger = {
+	OR = {
+		ai = no
+		FROM = {
+			NOT = {
+				AND = {
+					has_landed_title = c_kaer_morhen
+					government = witcher_school_government
+				}
+			}
+		}
+	}
+}

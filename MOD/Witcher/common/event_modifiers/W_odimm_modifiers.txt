@@ -1,0 +1,32 @@
+# W_odimm_events
+odimm_victory = {
+	icon = 14
+	land_morale = 0.3
+	martial = 3
+}
+odimm_cursed_gold = {
+	icon = 31
+	stewardship = -2
+	global_tax_modifier = -0.1
+}
+haunted_by_a_lost_love = {
+	icon = 31
+	diplomacy = -1
+	health = -1
+}
+odimm_nameless = {
+	icon = 31
+	monthly_character_prestige = -1
+}
+beat_the_man_of_glass = {
+	icon = 14
+	learning = 2
+	diplomacy = 2
+	monthly_character_prestige = 1
+}
+odimm_parents_sacrifice = {
+	icon = 14
+	diplomacy = 1
+	health = 1
+	monthly_character_piety = 0.5
+}

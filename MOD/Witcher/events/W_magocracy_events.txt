@@ -1,0 +1,538 @@
+namespace = magocracy
+
+##########################################################################
+# Magocracy - playing a sorcerer in a mage tower
+#
+# 1     : on_death - the tower goes to the apprentice
+# 10-11 : apprentices
+# 20    : commissions (healing, scrying, wards, curses)
+# 30    : a noble family brings a gifted child
+# 40    : the liege asks for magic in war
+# 50-51 : witch hunters at the tower
+# 60-62 : magical research
+##########################################################################
+
+##########################################################################
+# Succession (on_death, fires before wilderness.100)
+##########################################################################
+character_event = {
+	id = magocracy.1
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = magocracy_government
+		holds_mage_tower_trigger = yes
+		any_courtier = { magocracy_successor_candidate_trigger = yes }
+	}
+
+	option = {
+		name = OK
+		set_character_flag = magocracy_succession_done
+		random_courtier = {
+			limit = { magocracy_successor_candidate_trigger = yes }
+			preferred_limit = { has_character_flag = magocracy_apprentice }
+			if = {
+				limit = { trait = adept }
+				remove_trait = adept
+				add_trait = sorcerer
+			}
+			clr_character_flag = magocracy_apprentice
+			ROOT = { abdicate_to = PREV }
+		}
+	}
+}
+
+##########################################################################
+# Apprentices
+##########################################################################
+# Master - The apprentice has finished training. FROM is the apprentice
+character_event = {
+	id = magocracy.10
+	desc = EVTDESCmagocracy.10
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAmagocracy.10
+		FROM = { opinion = { modifier = opinion_magocracy_master who = ROOT } }
+	}
+}
+# Apprentice - Finishes training 5 years after being taken (flag magocracy_apprentice_training).
+# Not a delayed event: delayed events bound to a newly created character are a crash risk.
+character_event = {
+	id = magocracy.11
+
+	hide_window = yes
+
+	trigger = {
+		trait = adept
+		is_adult = yes
+		has_character_flag = magocracy_apprentice_training
+		had_character_flag = { flag = magocracy_apprentice_training days = 1825 }
+	}
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = OK
+		clr_character_flag = magocracy_apprentice_training
+		remove_trait = adept
+		add_trait = sorcerer
+		if = {
+			limit = { liege = { ai = no } }
+			liege = { character_event = { id = magocracy.10 } }
+		}
+	}
+}
+
+##########################################################################
+# Commissions - nobles pay for the sorcerer's services
+##########################################################################
+character_event = {
+	id = magocracy.20
+	desc = {
+		trigger = { has_character_flag = magocracy_job_heal }
+		text = EVTDESCmagocracy.20_heal
+	}
+	desc = {
+		trigger = { has_character_flag = magocracy_job_scry }
+		text = EVTDESCmagocracy.20_scry
+	}
+	desc = {
+		trigger = { has_character_flag = magocracy_job_ward }
+		text = EVTDESCmagocracy.20_ward
+	}
+	desc = {
+		trigger = { has_character_flag = magocracy_job_curse }
+		text = EVTDESCmagocracy.20_curse
+	}
+	picture = GFX_evt_recieve_letter
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = magocracy_government
+		holds_mage_tower_trigger = yes
+		NOT = { has_character_modifier = drained }
+		top_liege = {
+			any_realm_lord = {
+				ai = yes
+				NOT = { character = ROOT }
+				NOT = { has_character_modifier = witch_hunts }
+				is_sorcerer_trigger = no
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 18
+		modifier = { factor = 0.7 learning = 20 }
+		modifier = { factor = 0.7 has_character_modifier = chapter_favour }
+		modifier = { factor = 0.8 society_member_of = brotherhood_of_sorcerers society_rank > 2 }
+	}
+
+	immediate = {
+		top_liege = {
+			random_realm_lord = {
+				limit = {
+					ai = yes
+					NOT = { character = ROOT }
+					NOT = { has_character_modifier = witch_hunts }
+					is_sorcerer_trigger = no
+				}
+				save_event_target_as = magic_client
+			}
+		}
+		random_list = {
+			35 = { set_character_flag = magocracy_job_heal }
+			25 = { set_character_flag = magocracy_job_scry }
+			25 = { set_character_flag = magocracy_job_ward }
+			15 = { set_character_flag = magocracy_job_curse }
+		}
+	}
+
+	option = { # Heal
+		name = EVTOPTAmagocracy.20
+		trigger = { has_character_flag = magocracy_job_heal }
+		wealth = 50
+		add_character_modifier = { name = drained duration = 180 }
+		event_target:magic_client = { opinion = { modifier = opinion_magocracy_service who = ROOT } }
+		clr_character_flag = magocracy_job_heal
+	}
+	option = { # Scry
+		name = EVTOPTBmagocracy.20
+		trigger = { has_character_flag = magocracy_job_scry }
+		wealth = 35
+		prestige = 15
+		add_character_modifier = { name = drained duration = 90 }
+		event_target:magic_client = { opinion = { modifier = opinion_magocracy_service who = ROOT } }
+		clr_character_flag = magocracy_job_scry
+	}
+	option = { # Ward
+		name = EVTOPTCmagocracy.20
+		trigger = { has_character_flag = magocracy_job_ward }
+		wealth = 60
+		add_character_modifier = { name = drained duration = 180 }
+		event_target:magic_client = {
+			add_character_modifier = { name = protection_spell duration = 365 }
+			opinion = { modifier = opinion_magocracy_service who = ROOT }
+		}
+		clr_character_flag = magocracy_job_ward
+	}
+	option = { # Curse
+		name = EVTOPTDmagocracy.20
+		trigger = { has_character_flag = magocracy_job_curse }
+		wealth = 80
+		add_character_modifier = { name = drained duration = 365 }
+		random = {
+			chance = 20
+			add_trait = wounded
+		}
+		event_target:magic_client = { opinion = { modifier = opinion_magocracy_service who = ROOT } }
+		clr_character_flag = magocracy_job_curse
+		ai_chance = { factor = 50 modifier = { factor = 0 trait = craven } }
+	}
+	option = { # Refuse
+		name = EVTOPTEmagocracy.20
+		event_target:magic_client = { opinion = { modifier = opinion_magocracy_refused who = ROOT } }
+		clr_character_flag = magocracy_job_heal
+		clr_character_flag = magocracy_job_scry
+		clr_character_flag = magocracy_job_ward
+		clr_character_flag = magocracy_job_curse
+		ai_chance = { factor = 20 modifier = { factor = 3 trait = slothful } }
+	}
+}
+
+##########################################################################
+# A noble family brings a gifted child
+##########################################################################
+character_event = {
+	id = magocracy.30
+	desc = EVTDESCmagocracy.30
+	picture = GFX_evt_child_reading
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = magocracy_government
+		holds_mage_tower_trigger = yes
+		NOT = { has_character_modifier = magocracy_paying_pupil }
+	}
+
+	mean_time_to_happen = {
+		months = 60
+		modifier = { factor = 0.7 learning = 18 }
+	}
+
+	option = { # Teach the child, for a fee
+		name = EVTOPTAmagocracy.30
+		add_character_modifier = { name = magocracy_paying_pupil duration = 1825 }
+		prestige = 10
+	}
+	option = { # Take the child as apprentice
+		name = EVTOPTBmagocracy.30
+		trigger = { NOT = { any_courtier = { has_character_flag = magocracy_apprentice } } }
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = ROOT
+			religion = ROOT
+			age = 12
+			trait = adept
+		}
+		new_character = {
+			set_character_flag = magocracy_apprentice
+			set_character_flag = magocracy_apprentice_training
+		}
+	}
+	option = { # Send them away
+		name = EVTOPTCmagocracy.30
+		ai_chance = { factor = 10 }
+	}
+}
+
+##########################################################################
+# The liege asks for magic in his war
+##########################################################################
+character_event = {
+	id = magocracy.40
+	desc = EVTDESCmagocracy.40
+	picture = GFX_evt_war_planning
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = magocracy_government
+		holds_mage_tower_trigger = yes
+		independent = no
+		liege = { war = yes }
+		NOT = { has_character_modifier = drained }
+		chapter_allows_war_magic_trigger = yes
+		NOT = { has_character_flag = magocracy_war_request }
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	immediate = {
+		set_character_flag = magocracy_war_request
+	}
+
+	option = { # Fight for the liege
+		name = EVTOPTAmagocracy.40
+		add_character_modifier = { name = drained duration = 365 }
+		prestige = 30
+		liege = {
+			opinion = { modifier = opinion_magocracy_service who = ROOT }
+			add_character_modifier = { name = magocracy_war_magic duration = 365 }
+		}
+		random = {
+			chance = 15
+			add_trait = wounded
+		}
+	}
+	option = { # Refuse
+		name = EVTOPTBmagocracy.40
+		liege = { opinion = { modifier = opinion_magocracy_refused who = ROOT } }
+		prestige = -10
+	}
+
+	after = {
+		hidden_tooltip = { character_event = { id = magocracy.41 days = 1825 } }
+	}
+}
+# Hidden - reset the war request
+character_event = {
+	id = magocracy.41
+	hide_window = yes
+	is_triggered_only = yes
+	option = {
+		name = OK
+		clr_character_flag = magocracy_war_request
+	}
+}
+
+##########################################################################
+# Witch hunters at the tower
+##########################################################################
+character_event = {
+	id = magocracy.50
+	desc = EVTDESCmagocracy.50
+	picture = GFX_evt_witch_burning
+
+	min_age = 16
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = magocracy_government
+		holds_mage_tower_trigger = yes
+		OR = {
+			liege = { has_character_modifier = witch_hunts }
+			top_liege = { has_character_modifier = witch_hunts }
+		}
+		NOT = { has_character_modifier = magocracy_tower_wards }
+	}
+
+	mean_time_to_happen = {
+		months = 12
+	}
+
+	option = { # Raise wards
+		name = EVTOPTAmagocracy.50
+		trigger = { wealth = 40 }
+		wealth = -40
+		add_character_modifier = { name = magocracy_tower_wards duration = 1825 }
+	}
+	option = { # Face them
+		name = EVTOPTBmagocracy.50
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 learning = 20 }
+				modifier = { factor = 0.5 has_character_modifier = drained }
+				prestige = 30
+			}
+			50 = {
+				if = {
+					limit = { liege = { has_character_modifier = witch_hunts } }
+					liege = { save_event_target_as = witch_hunter }
+				}
+				else = {
+					top_liege = { save_event_target_as = witch_hunter }
+				}
+				imprison = event_target:witch_hunter
+			}
+		}
+	}
+	option = { # Flee through a portal
+		name = EVTOPTCmagocracy.50
+		trigger = { ai = yes } # A player would lose the game
+		custom_tooltip = { text = magocracy_flee_tt }
+		hidden_tooltip = {
+			d_wilderness = {
+				holder_scope = {
+					ROOT = {
+						any_demesne_title = {
+							limit = { tier = count }
+							grant_title_no_opinion = PREVPREV
+						}
+					}
+				}
+			}
+			random_independent_ruler = {
+				limit = {
+					NOT = { has_character_modifier = witch_hunts }
+					NOT = { culture = wilderness }
+					NOT = { religion = eternal_fire }
+				}
+				reverse_banish = ROOT
+			}
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+##########################################################################
+# Magical research
+##########################################################################
+# Choose a field (from the decision)
+character_event = {
+	id = magocracy.60
+	desc = EVTDESCmagocracy.60
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAmagocracy.60
+		set_character_flag = magocracy_research_portals
+		add_character_modifier = { name = magocracy_researching duration = 365 }
+		character_event = { id = magocracy.61 days = 270 random = 90 }
+	}
+	option = {
+		name = EVTOPTBmagocracy.60
+		set_character_flag = magocracy_research_elements
+		add_character_modifier = { name = magocracy_researching duration = 365 }
+		character_event = { id = magocracy.61 days = 270 random = 90 }
+	}
+	option = {
+		name = EVTOPTCmagocracy.60
+		set_character_flag = magocracy_research_healing
+		add_character_modifier = { name = magocracy_researching duration = 365 }
+		character_event = { id = magocracy.61 days = 270 random = 90 }
+	}
+	option = {
+		name = EVTOPTDmagocracy.60
+		set_character_flag = magocracy_research_forbidden
+		add_character_modifier = { name = magocracy_researching duration = 365 }
+		character_event = { id = magocracy.61 days = 270 random = 90 }
+		ai_chance = { factor = 20 modifier = { factor = 0 trait = zealous } }
+	}
+}
+# Result of the research
+character_event = {
+	id = magocracy.61
+	desc = {
+		trigger = { has_character_flag = magocracy_research_success }
+		text = EVTDESCmagocracy.61_success
+	}
+	desc = {
+		trigger = { has_character_flag = magocracy_research_fail }
+		text = EVTDESCmagocracy.61_fail
+	}
+	desc = {
+		trigger = { has_character_flag = magocracy_research_accident }
+		text = EVTDESCmagocracy.61_accident
+	}
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			45 = {
+				modifier = { factor = 1.3 learning = 18 }
+				modifier = { factor = 1.3 learning = 24 }
+				modifier = { factor = 1.5 trait = source }
+				modifier = { factor = 1.3 any_realm_wonder = { has_wonder_upgrade = upgrade_arcane_library } }
+				modifier = { factor = 1.5 has_character_flag = magocracy_research_forbidden }
+				set_character_flag = magocracy_research_success
+			}
+			40 = {
+				set_character_flag = magocracy_research_fail
+			}
+			15 = {
+				modifier = { factor = 2.5 has_character_flag = magocracy_research_forbidden }
+				modifier = { factor = 0.7 learning = 20 }
+				set_character_flag = magocracy_research_accident
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAmagocracy.61
+		if = {
+			limit = { has_character_flag = magocracy_research_success }
+			prestige = 25
+			if = {
+				limit = { society_member_of = brotherhood_of_sorcerers }
+				change_society_currency = 200
+			}
+			if = {
+				limit = { has_character_flag = magocracy_research_portals }
+				add_character_modifier = { name = magocracy_mastery_portals duration = 3650 }
+			}
+			if = {
+				limit = { has_character_flag = magocracy_research_elements }
+				add_character_modifier = { name = magocracy_mastery_elements duration = 3650 }
+			}
+			if = {
+				limit = { has_character_flag = magocracy_research_healing }
+				add_character_modifier = { name = magocracy_mastery_healing duration = 3650 }
+			}
+			if = {
+				limit = { has_character_flag = magocracy_research_forbidden }
+				add_character_modifier = { name = magocracy_mastery_forbidden duration = 3650 }
+				random = {
+					chance = 25
+					add_trait = lunatic
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = magocracy_research_accident }
+			add_character_modifier = { name = drained duration = 730 }
+			random_list = {
+				50 = { add_trait = wounded }
+				30 = { add_trait = disfigured }
+				20 = {
+					modifier = { factor = 0 NOT = { has_character_flag = magocracy_research_forbidden } }
+					add_trait = possessed
+				}
+			}
+		}
+		clr_character_flag = magocracy_research_success
+		clr_character_flag = magocracy_research_fail
+		clr_character_flag = magocracy_research_accident
+		clr_character_flag = magocracy_research_portals
+		clr_character_flag = magocracy_research_elements
+		clr_character_flag = magocracy_research_healing
+		clr_character_flag = magocracy_research_forbidden
+		remove_character_modifier = magocracy_researching
+	}
+}

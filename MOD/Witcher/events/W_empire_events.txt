@@ -1,0 +1,14 @@
+namespace = empires
+
+# Players - A new empire has been proclaimed. FROM is the new emperor
+character_event = {
+	id = empires.1
+	desc = EVTDESCempires.1
+	picture = GFX_evt_coronation
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAempires.1
+	}
+}

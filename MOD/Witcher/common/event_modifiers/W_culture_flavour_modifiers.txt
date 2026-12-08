@@ -1,0 +1,111 @@
+# W_culture_flavour_events
+# Character modifiers
+freya_blessing = {
+	icon = 14
+	fertility = 0.1
+	health = 0.5
+}
+knight_errant_glory = {
+	icon = 14
+	martial = 2
+	monthly_character_prestige = 0.1
+}
+toussaint_masked_ball = {
+	icon = 14
+	diplomacy = 1
+	general_opinion = 5
+}
+kovir_guild_privileges = {
+	icon = 14
+	global_tax_modifier = 0.1
+	vassal_opinion = -5
+}
+kovir_guild_resentment = {
+	icon = 31
+	global_tax_modifier = -0.05
+}
+kovir_neutrality = {
+	icon = 14
+	diplomacy = 1
+	global_tax_modifier = 0.05
+}
+redanian_intelligence = {
+	icon = 14
+	intrigue = 1
+	plot_discovery_chance = 0.2
+	defensive_plot_power_modifier = 0.2
+}
+blue_stripes = {
+	icon = 14
+	martial = 1
+	land_morale = 0.1
+}
+kaedweni_frontier_garrisons = {
+	icon = 14
+	global_levy_size = 0.05
+	global_revolt_risk = -0.01
+}
+elven_goodwill = {
+	icon = 14
+	diplomacy = 1
+}
+lyrian_militias = {
+	icon = 14
+	global_levy_size = 0.1
+}
+coastal_watch = {
+	icon = 14
+	global_revolt_risk = -0.01
+	global_tax_modifier = 0.03
+}
+sodden_remembrance = {
+	icon = 14
+	monthly_character_prestige = 0.2
+}
+elven_memories = {
+	icon = 14
+	learning = 1
+	diplomacy = 1
+}
+
+# Province modifiers
+fine_vintage = {
+	icon = 14
+	local_tax_modifier = 0.25
+}
+spoiled_vintage = {
+	icon = 31
+	local_tax_modifier = -0.15
+	local_revolt_risk = 0.02
+}
+kovir_rich_vein = {
+	icon = 14
+	local_tax_modifier = 0.3
+}
+fire_preachers = {
+	icon = 31
+	local_revolt_risk = 0.02
+}
+riot_damage = {
+	icon = 31
+	local_tax_modifier = -0.15
+	local_build_cost_modifier = 0.1
+}
+mahakam_craftsmen = {
+	icon = 14
+	local_build_cost_modifier = -0.2
+	local_build_time_modifier = -0.2
+}
+brokilon_logging_ban = {
+	icon = 31
+	local_tax_modifier = -0.1
+}
+raided_coast = {
+	icon = 31
+	local_tax_modifier = -0.15
+}
+refugee_settlers = {
+	icon = 14
+	local_tax_modifier = 0.05
+	levy_size = 0.1
+}

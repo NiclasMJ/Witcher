@@ -1,0 +1,329 @@
+namespace = elder_blood
+
+##########################################################################
+# The Elder Blood
+#  1-3  : awakening the Elder Blood
+#  20-22: the Wild Hunt comes for an awakened bearer
+#  30-34: seeking the Child of Destiny
+#  50   : the prophecy is fulfilled
+##########################################################################
+
+# Awakening - result
+character_event = {
+	id = elder_blood.1
+	desc = {
+		trigger = { has_character_flag = elder_blood_result_awakened }
+		text = EVTDESCelder_blood.1_awakened
+	}
+	desc = {
+		trigger = { has_character_flag = elder_blood_result_nothing }
+		text = EVTDESCelder_blood.1_nothing
+	}
+	desc = {
+		trigger = { has_character_flag = elder_blood_result_madness }
+		text = EVTDESCelder_blood.1_madness
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			35 = {
+				modifier = { factor = 2 trait = source }
+				modifier = { factor = 1.5 trait = sorcerer }
+				modifier = { factor = 1.3 learning = 15 }
+				set_character_flag = elder_blood_result_awakened
+			}
+			45 = {
+				set_character_flag = elder_blood_result_nothing
+			}
+			20 = {
+				modifier = { factor = 0.5 trait = source }
+				modifier = { factor = 0.7 trait = sorcerer }
+				set_character_flag = elder_blood_result_madness
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAelder_blood.1
+		if = {
+			limit = { has_character_flag = elder_blood_result_awakened }
+			set_character_flag = elder_blood_awakened
+			add_character_modifier = { name = elder_blood_awakened duration = -1 }
+			if = {
+				limit = { NOT = { trait = sorcerer } }
+				remove_trait = magic_talent
+				remove_trait = adept
+				add_trait = source
+			}
+			random = {
+				chance = 50
+				set_character_flag = hunted_by_the_wild_hunt
+			}
+		}
+		if = {
+			limit = { has_character_flag = elder_blood_result_madness }
+			random_list = {
+				50 = { add_trait = stressed }
+				30 = { add_trait = lunatic }
+				20 = { set_character_flag = hunted_by_the_wild_hunt }
+			}
+		}
+		clr_character_flag = elder_blood_result_awakened
+		clr_character_flag = elder_blood_result_nothing
+		clr_character_flag = elder_blood_result_madness
+	}
+}
+
+##########################################################################
+# The Wild Hunt
+##########################################################################
+character_event = {
+	id = elder_blood.20
+	desc = EVTDESCelder_blood.20
+	picture = GFX_evt_riders_night_hf
+
+	prisoner = no
+
+	trigger = {
+		has_character_flag = hunted_by_the_wild_hunt
+		OR = {
+			NOT = { has_character_flag = repelled_the_wild_hunt }
+			had_character_flag = { flag = repelled_the_wild_hunt days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = repelled_the_wild_hunt
+		host = { save_event_target_as = hunt_host }
+	}
+
+	option = { # Flee through time and space
+		name = EVTOPTAelder_blood.20
+		trigger = { has_character_flag = elder_blood_awakened }
+		random_list = {
+			70 = {
+				set_character_flag = repelled_the_wild_hunt
+				add_character_modifier = { name = drained duration = 365 }
+			}
+			30 = {
+				add_trait = wounded
+				set_character_flag = repelled_the_wild_hunt
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { # Stand and fight
+		name = EVTOPTBelder_blood.20
+		random_list = {
+			40 = {
+				modifier = { factor = 2 event_target:hunt_host = { any_courtier = { count = 2 trait = witcher } } }
+				modifier = { factor = 1.5 event_target:hunt_host = { any_courtier = { is_sorcerer_trigger = yes } } }
+				modifier = { factor = 1.5 trait = master_warrior }
+				modifier = { factor = 1.3 trait = source }
+				set_character_flag = repelled_the_wild_hunt
+				prestige = 100
+			}
+			35 = {
+				add_trait = wounded
+				set_character_flag = repelled_the_wild_hunt
+			}
+			25 = {
+				modifier = { factor = 0 has_character_modifier = protection_spell }
+				death = { death_reason = death_vanished }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+
+	after = {
+		if = {
+			limit = {
+				event_target:hunt_host = {
+					ai = no
+					NOT = { character = ROOT }
+				}
+			}
+			event_target:hunt_host = { character_event = { id = elder_blood.21 } }
+		}
+	}
+}
+# Host - The Wild Hunt came to your court. FROM is the hunted bearer of the Elder Blood
+character_event = {
+	id = elder_blood.21
+	desc = EVTDESCelder_blood.21
+	picture = GFX_evt_riders_night_hf
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAelder_blood.21
+	}
+}
+
+##########################################################################
+# Seeking the Child of Destiny
+##########################################################################
+# Hidden - the search
+character_event = {
+	id = elder_blood.30
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		name = OK
+		random_playable_ruler = {
+			limit = {
+				any_courtier = { child_of_destiny_candidate_trigger = yes }
+			}
+			random_courtier = {
+				limit = { child_of_destiny_candidate_trigger = yes }
+				preferred_limit = { has_character_flag = elder_blood_awakened }
+				save_event_target_as = child_of_destiny
+			}
+		}
+		if = {
+			limit = { event_target:child_of_destiny = { always = yes } }
+			event_target:child_of_destiny = {
+				host = { save_event_target_as = child_of_destiny_host }
+			}
+			character_event = { id = elder_blood.31 }
+		}
+		else = {
+			character_event = { id = elder_blood.32 }
+		}
+	}
+}
+# She is found
+character_event = {
+	id = elder_blood.31
+	desc = EVTDESCelder_blood.31
+	picture = GFX_evt_spymaster
+
+	is_triggered_only = yes
+
+	option = { # Bring her to my court
+		name = EVTOPTAelder_blood.31
+		trigger = {
+			event_target:child_of_destiny = { is_ruler = no }
+			NOT = { event_target:child_of_destiny_host = { character = ROOT } }
+			wealth = 100
+		}
+		wealth = -100
+		custom_tooltip = { text = elder_blood_bring_her_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 0.5 event_target:child_of_destiny_host = { NOT = { opinion = { who = ROOT value = 0 } } } }
+					modifier = { factor = 0.5 has_character_modifier = lodge_displeasure }
+					modifier = { factor = 1.5 has_character_modifier = lodge_favour }
+					event_target:child_of_destiny = {
+						move_character = ROOT
+						if = {
+							limit = { is_adult = no }
+							set_guardian = ROOT
+						}
+					}
+					character_event = { id = elder_blood.33 days = 5 }
+				}
+				40 = {
+					character_event = { id = elder_blood.34 days = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = { # Marry her
+		name = EVTOPTBelder_blood.31
+		trigger = {
+			is_female = no
+			is_married = no
+			can_marry = yes
+			event_target:child_of_destiny = {
+				is_adult = yes
+				is_married = no
+				can_marry = yes
+			}
+		}
+		custom_tooltip = { text = elder_blood_marry_her_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 tier = EMPEROR }
+					modifier = { factor = 0.5 has_character_modifier = lodge_displeasure }
+					add_spouse = event_target:child_of_destiny
+					character_event = { id = elder_blood.33 days = 5 }
+				}
+				50 = {
+					character_event = { id = elder_blood.34 days = 5 }
+				}
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = { # Leave her to her destiny
+		name = EVTOPTCelder_blood.31
+		prestige = 10
+		ai_chance = { factor = 10 }
+	}
+}
+# Nothing found
+character_event = {
+	id = elder_blood.32
+	desc = EVTDESCelder_blood.32
+	picture = GFX_evt_spymaster
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAelder_blood.32
+	}
+}
+# Success
+character_event = {
+	id = elder_blood.33
+	desc = EVTDESCelder_blood.33
+	picture = GFX_evt_throne_room
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAelder_blood.33
+		prestige = 50
+	}
+}
+# The Lodge got to her first
+character_event = {
+	id = elder_blood.34
+	desc = EVTDESCelder_blood.34
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAelder_blood.34
+		add_character_modifier = { name = lodge_displeasure duration = 1825 }
+	}
+}
+
+##########################################################################
+# The prophecy is fulfilled (notification to other players). FROM is the new sovereign
+##########################################################################
+character_event = {
+	id = elder_blood.50
+	desc = EVTDESCelder_blood.50
+	picture = GFX_evt_coronation
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAelder_blood.50
+	}
+}

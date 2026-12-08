@@ -1,0 +1,200 @@
+# Witcher scope: drinks the potions from his own treasury before a hunt (see witcher_prepare_for_hunt_effect for court witchers)
+witcher_self_prepare_effect = {
+	if = {
+		limit = { has_artifact = potion_swallow }
+		random_artifact = { limit = { artifact_type = potion_swallow } destroy_artifact = yes }
+		add_character_modifier = { name = potion_swallow_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	if = {
+		limit = { has_artifact = potion_thunderbolt }
+		random_artifact = { limit = { artifact_type = potion_thunderbolt } destroy_artifact = yes }
+		add_character_modifier = { name = potion_thunderbolt_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	if = {
+		limit = { has_artifact = witcher_blade_oil }
+		random_artifact = { limit = { artifact_type = witcher_blade_oil } destroy_artifact = yes }
+		add_character_modifier = { name = witcher_blade_oil_applied duration = 30 }
+	}
+	if = {
+		limit = {
+			has_artifact = witcher_decoction
+			event_target:contract_province = {
+				OR = {
+					monster_tier_medium_trigger = yes
+					monster_tier_major_trigger = yes
+				}
+			}
+		}
+		random_artifact = { limit = { artifact_type = witcher_decoction } destroy_artifact = yes }
+		add_character_modifier = { name = witcher_decoction_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	if = {
+		limit = { has_character_flag = drank_potion_this_hunt }
+		if = {
+			limit = { has_character_modifier = witcher_toxicity }
+			if = {
+				limit = { has_artifact = potion_white_honey }
+				random_artifact = { limit = { artifact_type = potion_white_honey } destroy_artifact = yes }
+			}
+			else = {
+				random = {
+					chance = 30
+					add_trait = wounded
+				}
+			}
+		}
+		add_character_modifier = { name = witcher_toxicity duration = 90 }
+		clr_character_flag = drank_potion_this_hunt
+	}
+}
+
+# Witcher scope (ROOT): the contract giver pays the fee for the monster's tier: 15 / 30 / 60
+witcher_path_fee_effect = {
+	# The tier flags are set in witcher_path.13, before the monster is removed
+	if = {
+		limit = { has_character_flag = witcher_path_tier_minor }
+		event_target:contract_giver = { wealth = -15 }
+		wealth = 15
+	}
+	if = {
+		limit = { has_character_flag = witcher_path_tier_medium }
+		event_target:contract_giver = { wealth = -30 }
+		wealth = 30
+	}
+	if = {
+		limit = { has_character_flag = witcher_path_tier_major }
+		event_target:contract_giver = { wealth = -60 }
+		wealth = 60
+	}
+}
+
+# Witcher scope: the Path is over, clear everything
+witcher_path_end_effect = {
+	remove_character_modifier = on_the_path
+	clr_character_flag = witcher_path_prepared
+	clr_character_flag = witcher_path_no_contract
+	clr_character_flag = witcher_path_success
+	clr_character_flag = witcher_path_wounded
+	clr_character_flag = witcher_path_maimed
+	clr_character_flag = witcher_path_killed
+	clr_character_flag = witcher_path_tier_minor
+	clr_character_flag = witcher_path_tier_medium
+	clr_character_flag = witcher_path_tier_major
+}
+
+# School master scope (ROOT), with event_target:witcher_mentor saved: a boy aged 6 to 8 joins the keep as a trainee
+witcher_school_take_foundling_effect = {
+	random_list = {
+		33 = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = ROOT
+				religion = ROOT
+				female = no
+				age = 6
+				trait = human_race
+			}
+			new_character = {
+				make_witcher_trainee_effect = yes
+			}
+		}
+		34 = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = ROOT
+				religion = ROOT
+				female = no
+				age = 7
+				trait = human_race
+			}
+			new_character = {
+				make_witcher_trainee_effect = yes
+			}
+		}
+		33 = {
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = ROOT
+				religion = ROOT
+				female = no
+				age = 8
+				trait = human_race
+			}
+			new_character = {
+				make_witcher_trainee_effect = yes
+			}
+		}
+	}
+}
+
+# Witcher scope (a courtier of the school master): sets out on the Path in spring
+school_witcher_go_out_effect = {
+	set_character_flag = school_witcher_on_path
+	add_character_modifier = { name = on_the_path_season duration = 270 }
+}
+
+# Witcher scope (ROOT is the school master): comes back from the Path in autumn.
+# Each witcher has his own season - a good haul, a poor one, wounds, a mutagen, a child of surprise, or no return at all.
+school_witcher_return_effect = {
+	clr_character_flag = school_witcher_on_path
+	remove_character_modifier = on_the_path_season
+	random_list = {
+		45 = { # A good season
+			modifier = { factor = 1.2 society_rank == 2 }
+			modifier = { factor = 1.4 society_rank > 2 }
+			modifier = { factor = 1.1 trait = skilled_warrior }
+			modifier = { factor = 1.2 trait = master_warrior }
+			ROOT = { wealth = 25 }
+			if = {
+				limit = { society_rank > 2 }
+				ROOT = { wealth = 15 }
+			}
+			add_society_currency_minor_effect = yes
+		}
+		25 = { # A poor season
+			ROOT = { wealth = 10 }
+			add_society_currency_tiny_effect = yes
+		}
+		12 = { # Wounded
+			modifier = { factor = 0.7 trait = master_warrior }
+			add_trait = wounded
+			ROOT = { wealth = 5 }
+		}
+		8 = { # Brings back a mutagen
+			ROOT = {
+				wealth = 10
+				add_artifact = monster_mutagen
+				set_character_flag = witcher_season_mutagen
+			}
+		}
+		5 = { # Brings back a child claimed by the Law of Surprise
+			ROOT = { set_character_flag = witcher_season_child }
+			save_event_target_as = witcher_mentor
+			create_character = {
+				random_traits = yes
+				dynasty = none
+				culture = ROOT
+				religion = ROOT
+				female = no
+				age = 6
+				trait = human_race
+			}
+			new_character = {
+				make_witcher_trainee_effect = yes
+			}
+		}
+		5 = { # Never comes back
+			modifier = { factor = 0.5 society_rank > 2 }
+			modifier = { factor = 0.5 trait = master_warrior }
+			modifier = { factor = 0 has_character_modifier = protection_spell }
+			ROOT = { set_character_flag = witcher_season_loss }
+			death = { death_reason = death_monsters }
+		}
+	}
+}

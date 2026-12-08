@@ -1,0 +1,29 @@
+decisions = {
+	# Call Gaunter O'Dimm back for another wish
+	odimm_look_into_the_mirror = {
+		only_rulers = yes
+		potential = {
+			has_character_flag = odimm_pact
+			NOT = { has_character_flag = odimm_wish_three }
+			NOT = { has_character_flag = odimm_done }
+		}
+		allow = {
+			custom_tooltip = {
+				text = odimm_mirror_cooldown_tt
+				OR = {
+					NOT = { has_character_flag = odimm_mirror_used }
+					had_character_flag = { flag = odimm_mirror_used days = 365 }
+				}
+			}
+		}
+		effect = {
+			clr_character_flag = odimm_mirror_used
+			set_character_flag = odimm_mirror_used
+			custom_tooltip = { text = odimm_look_into_the_mirror_tt }
+			hidden_tooltip = { character_event = { id = odimm.2 } }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

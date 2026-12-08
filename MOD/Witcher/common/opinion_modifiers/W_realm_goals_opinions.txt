@@ -1,0 +1,9 @@
+# W_realm_goals_decisions
+opinion_restored_the_valley = {
+	opinion = 20
+	months = 120
+}
+opinion_crown_made_a_province = {
+	opinion = -40
+	months = 240
+}

@@ -1,0 +1,35 @@
+# W_magocracy_events
+magocracy_paying_pupil = {
+	icon = 14
+	monthly_character_wealth = 1
+}
+magocracy_war_magic = {
+	icon = 14
+	land_morale = 0.1
+}
+magocracy_tower_wards = {
+	icon = 14
+	defensive_plot_power_modifier = 0.2
+}
+magocracy_researching = {
+	icon = 14
+}
+magocracy_mastery_portals = {
+	icon = 14
+	diplomacy = 2
+}
+magocracy_mastery_elements = {
+	icon = 14
+	martial = 2
+}
+magocracy_mastery_healing = {
+	icon = 14
+	health = 1
+	learning = 1
+}
+magocracy_mastery_forbidden = {
+	icon = 14
+	learning = 3
+	intrigue = 1
+	church_opinion = -20
+}

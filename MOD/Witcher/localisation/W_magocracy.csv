@@ -1,0 +1,70 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+magocracy_government;Magocracy;;;;;;;;;;;;;x
+magocracy_government_desc;A sorcerer rules from a mage tower, answering to no one but the liege and the Chapter. When a sorcerer dies, the tower passes to an apprentice - a sorcerer, or an adept, of the court. Without one, the tower falls back to the wilderness.;;;;;;;;;;;;;x
+RULE_PLAYABLE_MAGE_TOWERS;Witcher Kings: Playable Mage Towers;;;;;;;;;;;;;x
+RULE_PLAYABLE_MAGE_TOWERS_YES_DESC;Sorcerers in mage towers have the Magocracy government and can be played.;;;;;;;;;;;;;x
+RULE_PLAYABLE_MAGE_TOWERS_NO_DESC;Sorcerers in mage towers have the old Mage Tower government and cannot be played.;;;;;;;;;;;;;x
+RULE_OPTION_YES;Yes;;;;;;;;;;;;;x
+RULE_OPTION_NO;No;;;;;;;;;;;;;x
+magocracy_paying_pupil;Paying Pupil;;;;;;;;;;;;;x
+magocracy_paying_pupil_desc;A noble family pays well for their child's lessons.;;;;;;;;;;;;;x
+magocracy_war_magic;War Magic;;;;;;;;;;;;;x
+magocracy_war_magic_desc;A sorcerer fights for this ruler.;;;;;;;;;;;;;x
+magocracy_tower_wards;Tower Wards;;;;;;;;;;;;;x
+magocracy_tower_wards_desc;Wards protect the tower against intruders.;;;;;;;;;;;;;x
+magocracy_researching;Magical Research;;;;;;;;;;;;;x
+magocracy_researching_desc;Busy with magical research.;;;;;;;;;;;;;x
+magocracy_mastery_portals;Master of Portals;;;;;;;;;;;;;x
+magocracy_mastery_portals_desc;Can open portals to any court of the world.;;;;;;;;;;;;;x
+magocracy_mastery_elements;Master of the Elements;;;;;;;;;;;;;x
+magocracy_mastery_elements_desc;Commands fire, water, earth and air.;;;;;;;;;;;;;x
+magocracy_mastery_healing;Master of Healing Magic;;;;;;;;;;;;;x
+magocracy_mastery_healing_desc;Has unlocked secrets of healing magic.;;;;;;;;;;;;;x
+magocracy_mastery_forbidden;Forbidden Knowledge;;;;;;;;;;;;;x
+magocracy_mastery_forbidden_desc;Has studied what should not be studied.;;;;;;;;;;;;;x
+opinion_magocracy_master;My Master;;;;;;;;;;;;;x
+opinion_magocracy_service;Magical Service;;;;;;;;;;;;;x
+opinion_magocracy_refused;Refused Magical Service;;;;;;;;;;;;;x
+magocracy_take_apprentice;Take an Apprentice;;;;;;;;;;;;;x
+magocracy_take_apprentice_desc;Every sorcerer needs an apprentice - to carry the books, clean the alembics and, one day, inherit the tower.;;;;;;;;;;;;;x
+magocracy_take_apprentice_tt;A young adept joins your court as your apprentice, and becomes a sorcerer in 5 years. The apprentice inherits the tower if you die;;;;;;;;;;;;;x
+magocracy_no_apprentice_tt;You do not already have an apprentice;;;;;;;;;;;;;x
+magocracy_name_apprentice;Name as Apprentice;;;;;;;;;;;;;x
+magocracy_name_apprentice_desc;Make this sorcerer or adept your apprentice and successor.;;;;;;;;;;;;;x
+magocracy_name_apprentice_tt;Inherits the tower if you die;;;;;;;;;;;;;x
+magocracy_conduct_research;Conduct Magical Research;;;;;;;;;;;;;x
+magocracy_conduct_research_desc;Shut yourself away in the tower with your books and your instruments, and push the boundaries of magic.;;;;;;;;;;;;;x
+magocracy_conduct_research_tt;Choose a field of research. The results come within a year;;;;;;;;;;;;;x
+magocracy_not_researching_tt;No research is already under way;;;;;;;;;;;;;x
+magocracy_flee_tt;You lose your tower and flee to a court where sorcerers are safe;;;;;;;;;;;;;x
+EVTDESCmagocracy.10;Your apprentice, [From.GetFirstName], has passed the last of your tests. The training is over: you have a new sorcerer in your tower.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.10;Well done.;;;;;;;;;;;;;x
+EVTDESCmagocracy.20_heal;A messenger has come from [magic_client.GetTitledName]. Someone dear to [magic_client.GetHerHim] is gravely ill, and the physicians are at their wits' end. 50 crowns for a healing spell.;;;;;;;;;;;;;x
+EVTDESCmagocracy.20_scry;A messenger has come from [magic_client.GetTitledName], who wants to know what [magic_client.GetHisHer] enemies are planning, and will pay 35 crowns for a look into your crystal ball.;;;;;;;;;;;;;x
+EVTDESCmagocracy.20_ward;A messenger has come from [magic_client.GetTitledName], who fears for [magic_client.GetHisHer] life and asks you to protect [magic_client.GetHerHim] with a ward. 60 crowns.;;;;;;;;;;;;;x
+EVTDESCmagocracy.20_curse;A messenger has come from [magic_client.GetTitledName]. A curse lies on [magic_client.GetHisHer] family, and it is a nasty one. 80 crowns to lift it - if you dare.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.20;I will heal them.;;;;;;;;;;;;;x
+EVTOPTBmagocracy.20;Let us see what the future holds.;;;;;;;;;;;;;x
+EVTOPTCmagocracy.20;I will protect you.;;;;;;;;;;;;;x
+EVTOPTDmagocracy.20;I will lift the curse.;;;;;;;;;;;;;x
+EVTOPTEmagocracy.20;I have better things to do.;;;;;;;;;;;;;x
+EVTDESCmagocracy.30;A noble family has come to your tower with their child, who has shown signs of the gift: objects that move, candles that light by themselves. They beg you to teach the child to control it - and they are willing to pay.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.30;I will teach the child - for a fee.;;;;;;;;;;;;;x
+EVTOPTBmagocracy.30;The child stays with me, as my apprentice.;;;;;;;;;;;;;x
+EVTOPTCmagocracy.30;I have no time for children.;;;;;;;;;;;;;x
+EVTDESCmagocracy.40;A letter from your liege: the war is going badly, and a sorcerer on the battlefield could turn the tide. You are asked - in a tone that does not quite allow refusal - to lend your magic to the army.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.40;I will ride with the army.;;;;;;;;;;;;;x
+EVTOPTBmagocracy.40;I am not a weapon.;;;;;;;;;;;;;x
+EVTDESCmagocracy.50;Witch hunters have been seen in the villages around your tower, asking questions, posting notices and gathering men. Sooner or later, they will come knocking - with torches.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.50;Raise wards around the tower.;;;;;;;;;;;;;x
+EVTOPTBmagocracy.50;Let them come. They will regret it.;;;;;;;;;;;;;x
+EVTOPTCmagocracy.50;Pack the books and open a portal.;;;;;;;;;;;;;x
+EVTDESCmagocracy.60;Your books are open and the instruments are ready. Which field of magic will you study?;;;;;;;;;;;;;x
+EVTOPTAmagocracy.60;Portals and teleportation.;;;;;;;;;;;;;x
+EVTOPTBmagocracy.60;The elements.;;;;;;;;;;;;;x
+EVTOPTCmagocracy.60;Healing magic.;;;;;;;;;;;;;x
+EVTOPTDmagocracy.60;Forbidden arts - necromancy, demons, the Chaos itself.;;;;;;;;;;;;;x
+EVTDESCmagocracy.61_success;After months in your tower, it works. What you have discovered will make the other sorcerers of the Brotherhood green with envy.;;;;;;;;;;;;;x
+EVTDESCmagocracy.61_fail;After months of work, your research has led nowhere. Some secrets of magic do not want to be found.;;;;;;;;;;;;;x
+EVTDESCmagocracy.61_accident;The experiment went horribly wrong. When the light and the noise faded, the laboratory was in ruins - and so were you.;;;;;;;;;;;;;x
+EVTOPTAmagocracy.61;Such is magic.;;;;;;;;;;;;;x

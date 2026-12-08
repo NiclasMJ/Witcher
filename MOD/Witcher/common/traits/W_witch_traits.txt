@@ -1,0 +1,8 @@
+# Hedge witch: herbs, hexes and old knowledge - not a sorceress (W_witch_events)
+hedge_witch = {
+	customizer = no
+	random = no
+	learning = 2
+	intrigue = 1
+	church_opinion = -15
+}

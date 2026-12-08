@@ -1,0 +1,12 @@
+# The Elder Blood of Lara Dorren - see W_elder_blood_events.txt
+# Founded on Calanthe of Cintra in history; passed on by mothers (Calanthe - Pavetta - Ciri)
+elder_blood = {
+	learning = 1
+	diplomacy = 1
+	monthly_character_prestige = 0.1
+
+	inheritance = matrilineal
+	allow_bastards = yes
+	picture = GFX_bloodlines_symbol_blessed_child
+	flags = { historical_bloodline elder_blood }
+}

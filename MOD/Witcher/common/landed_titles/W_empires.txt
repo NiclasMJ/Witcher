@@ -1,0 +1,95 @@
+# Formable empires - see W_empire_decisions.txt. Titular until formed; forming one makes its kingdoms de jure part of it.
+
+e_great_sea = {
+	color = { 40 90 160 }
+	color2 = { 255 255 255 }
+
+	capital = 345 # Cintra
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+}
+
+e_far_north = {
+	color = { 70 130 150 }
+	color2 = { 255 255 255 }
+
+	capital = 68 # Pont Vanis
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+}
+
+e_blue_mountains = {
+	color = { 60 120 60 }
+	color2 = { 255 255 255 }
+
+	capital = 87 # Ard Carraigh
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+}
+
+e_pontar = {
+	color = { 170 30 40 }
+	color2 = { 255 255 255 }
+
+	capital = 42 # Tretogor
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+}
+
+e_free_south = {
+	color = { 220 120 40 }
+	color2 = { 255 255 255 }
+
+	capital = 277 # Metinna
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+}
+
+e_eternal_fire = {
+	color = { 230 90 20 }
+	color2 = { 255 255 255 }
+
+	capital = 412 # Wieczny Ogien
+	creation_requires_capital = no
+
+	allow = {
+		FROM = { # FROM = this title
+			any_previous_holder = { always = yes } # Only through its decision the first time
+		}
+	}
+
+	title = "GRAND_HIERARCH"
+	title_female = "GRAND_HIERARCH"
+	foa = "GRAND_HIERARCH_FOA"
+}
+

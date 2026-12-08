@@ -1,0 +1,7 @@
+# W_curse_contract_events
+curse_contract_posted = {
+	icon = 31
+}
+family_curse_contract_posted = {
+	icon = 31
+}

@@ -1,0 +1,128 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+curse_lycanthropy;Lycanthrope;;;;;;;;;;;;;x
+curse_lycanthropy_desc;Cursed to turn into a wolf under the full moon. Few know - and those who find out rarely forget.;;;;;;;;;;;;;x
+lycanthrope_wolf_form;Wolf Form;;;;;;;;;;;;;x
+lycanthrope_wolf_form_desc;The full moon is up, and the wolf is out.;;;;;;;;;;;;;x
+curse_beast;Cursed Beast;;;;;;;;;;;;;x
+curse_beast_desc;A curse has given this character the head and hide of a beast. Only sincere love can break it, the old tales say.;;;;;;;;;;;;;x
+curse_toad;Cursed Toad;;;;;;;;;;;;;x
+curse_toad_desc;Turned into a giant, slimy toad by a curse. Kingly dignity is hard to keep under such circumstances.;;;;;;;;;;;;;x
+curse_striga;Striga;;;;;;;;;;;;;x
+curse_striga_desc;A child turned into a striga by a curse - a monster that rises from its crypt at night to kill.;;;;;;;;;;;;;x
+curse_hexed;Hexed;;;;;;;;;;;;;x
+curse_hexed_desc;Dark veins creep under the skin of this character. A hex saps their strength and their luck.;;;;;;;;;;;;;x
+curse_withered;Withered;;;;;;;;;;;;;x
+curse_withered_desc;A curse is withering this character away, years too soon.;;;;;;;;;;;;;x
+curse_heart_of_stone;Heart of Stone;;;;;;;;;;;;;x
+curse_heart_of_stone_desc;A heart turned to stone: nothing hurts anymore - and nothing gives joy.;;;;;;;;;;;;;x
+EVTDESCcurse.1;[curse_caster.GetFullName] lights the candles, draws the circle and waits for your word. A curse on [curse_target.GetTitledName] - but which one?;;;;;;;;;;;;;x
+EVTOPTAcurse.1;A hex: dark veins, weakness and ill luck.;;;;;;;;;;;;;x
+curse_cast_hexed_tt;A hex weakens the victim (-1 to all attributes, poorer health). Costs 20 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTBcurse.1;A withering curse: let the years fall on them.;;;;;;;;;;;;;x
+curse_cast_withered_tt;The victim withers away (much poorer health). Costs 30 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTCcurse.1;A curse of misfortune.;;;;;;;;;;;;;x
+curse_cast_misfortune_tt;The victim is cursed with misfortune. Costs 20 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTDcurse.1;Give them the face of a beast.;;;;;;;;;;;;;x
+curse_cast_beast_tt;The victim takes the head and hide of a beast. A hard curse to cast. Costs 60 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTEcurse.1;Turn them into a toad.;;;;;;;;;;;;;x
+curse_cast_toad_tt;The victim becomes a giant toad. A hard curse to cast. Costs 60 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTFcurse.1;Lycanthropy: let them become a wolf under the full moon.;;;;;;;;;;;;;x
+curse_cast_lycanthropy_tt;The victim becomes a werewolf at every full moon. A hard curse to cast. Costs 80 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTGcurse.1;Turn the child into a striga.;;;;;;;;;;;;;x
+curse_cast_striga_tt;The child becomes a striga that kills at night. A hard curse to cast. Costs 80 gold; your caster will be drained;;;;;;;;;;;;;x
+EVTOPTHcurse.1;No. Not today.;;;;;;;;;;;;;x
+EVTDESCcurse.3_success;It is done. Word comes that [curse_target.GetTitledName] has been struck by a curse - and no one knows where it came from.;;;;;;;;;;;;;x
+EVTDESCcurse.3_success_discovered;It is done - [curse_target.GetTitledName] is cursed. But something went wrong: [curse_target.GetSheHe] knows exactly who is behind it.;;;;;;;;;;;;;x
+EVTDESCcurse.3_fail;The curse did not take hold on [curse_target.GetTitledName]. [curse_caster.GetFullName] mutters something about protective wards.;;;;;;;;;;;;;x
+EVTOPTAcurse.3;So be it.;;;;;;;;;;;;;x
+EVTDESCcurse.10_hexed;You woke up weak and shivering, and dark veins have appeared under your skin, spreading a little further every day. You have been hexed.;;;;;;;;;;;;;x
+EVTDESCcurse.10_withered;Your hair is going grey by the handful, your skin is thinning, your hands shake. Someone has put a withering curse on you.;;;;;;;;;;;;;x
+EVTDESCcurse.10_misfortune;Horses throw you, wine turns sour in your cup, letters go astray. This is not bad luck anymore - it is a curse.;;;;;;;;;;;;;x
+EVTDESCcurse.10_beast;You woke up and screamed - and what came out of your throat was a roar. The face in the mirror is the face of a beast. Someone has cursed you.;;;;;;;;;;;;;x
+EVTDESCcurse.10_toad;You woke up in a puddle of slime, enormous, green and croaking. The servants fled. The mirror confirms it: you are a toad.;;;;;;;;;;;;;x
+EVTDESCcurse.10_lycanthropy;You have strange dreams: running through the forest, the taste of blood, the moon. You wake up exhausted, with dirt under your nails. Something is very wrong.;;;;;;;;;;;;;x
+EVTOPTAcurse.10;Who did this to me?;;;;;;;;;;;;;x
+EVTDESCcurse.11;Your agents have found out who is behind your curse: [curse_commissioner.GetTitledName]. You will not forget it.;;;;;;;;;;;;;x
+EVTOPTAcurse.11;[curse_commissioner.GetFirstName] will pay for this.;;;;;;;;;;;;;x
+EVTDESCcurse.30;The full moon rises. You feel it in your bones first, then in your teeth. There is no stopping it now: the wolf is coming out.;;;;;;;;;;;;;x
+EVTDESCcurse.30_chained;The full moon rises, and you are ready: the chains are fastened, the door is locked, and your most trusted servant has the only key. The night is long and loud - but the chains hold.;;;;;;;;;;;;;x
+EVTOPTAcurse.30;The chains hold. This time.;;;;;;;;;;;;;x
+EVTOPTBcurse.30;Let the wolf run.;;;;;;;;;;;;;x
+EVTDESCcurse.32;One of your courtiers was found at dawn in the gardens, torn apart. The tracks belong to a wolf - a very large one - and they lead straight back to the castle.;;;;;;;;;;;;;x
+EVTOPTAcurse.32;Find the beast.;;;;;;;;;;;;;x
+EVTOPTBcurse.32;A wolf from the forest. Double the guards.;;;;;;;;;;;;;x
+curse_investigate_tt;A witcher or a skilled spymaster makes it more likely to find out who it is;;;;;;;;;;;;;x
+EVTDESCcurse.33;The truth is out: [From.GetFullName] is a lycanthrope, cursed to become a wolf under the full moon. [From.GetSheHe] begs for your mercy - [From.GetSheHe] never asked for this curse.;;;;;;;;;;;;;x
+EVTOPTAcurse.33;Leave my lands.;;;;;;;;;;;;;x
+EVTOPTBcurse.33;We will find a cure together.;;;;;;;;;;;;;x
+EVTOPTCcurse.33;Kill the beast!;;;;;;;;;;;;;x
+curse_kill_lycanthrope_tt;Witchers, sorcerers and blade oil make it more likely to succeed. If it fails, you may be wounded and the beast will escape;;;;;;;;;;;;;x
+EVTDESCcurse.35;[curse_sensing_witcher.GetFullName] has been watching [sensed_lycanthrope.GetFullName] for days. 'My medallion trembles when [sensed_lycanthrope.GetSheHe] passes,' the witcher says quietly. 'And [sensed_lycanthrope.GetSheHe] is never seen on nights of the full moon. A werewolf, if I ever saw one.';;;;;;;;;;;;;x
+EVTOPTAcurse.35;Confront [sensed_lycanthrope.GetHerHim].;;;;;;;;;;;;;x
+EVTOPTBcurse.35;Keep watch, and say nothing.;;;;;;;;;;;;;x
+EVTDESCcurse.40;Another of your courtiers has packed up and left in the night. They say they cannot bear to look at you any longer - at the fangs, the fur, the beast that sits on the throne.;;;;;;;;;;;;;x
+EVTOPTAcurse.40;Let them go.;;;;;;;;;;;;;x
+EVTDESCcurse.41;During the audience, a child in the crowd burst out laughing - and soon the whole hall was laughing at the giant toad on the throne.;;;;;;;;;;;;;x
+EVTOPTAcurse.41;Ribbit.;;;;;;;;;;;;;x
+EVTOPTBcurse.41;Have them flogged!;;;;;;;;;;;;;x
+EVTDESCcurse.45;The truth can no longer be hidden: [the_striga.GetFirstName] is cursed. By day [the_striga.GetSheHe] sleeps in the crypt; by night a striga rises and hunts in the corridors of the castle. Something must be done.;;;;;;;;;;;;;x
+EVTOPTAcurse.45;Seal [the_striga.GetHerHim] in the crypt.;;;;;;;;;;;;;x
+EVTOPTBcurse.45;A witcher must spend a night in the crypt.;;;;;;;;;;;;;x
+EVTOPTCcurse.45;Kill the monster.;;;;;;;;;;;;;x
+curse_striga_night_tt;A witcher will try to lift the curse by keeping the striga out of her sarcophagus until dawn. If you have no witcher, hiring one costs 100 gold;;;;;;;;;;;;;x
+EVTDESCcurse.47_success;At dawn the witcher came out of the crypt, bloodied and exhausted, carrying a pale, sleeping child. The curse is broken.;;;;;;;;;;;;;x
+EVTDESCcurse.47_fail;The night in the crypt went badly. The striga is still a striga - and the witcher paid the price.;;;;;;;;;;;;;x
+EVTOPTAcurse.47;It is over.;;;;;;;;;;;;;x
+EVTDESCcurse.50;[cursed_one.GetFullName] is cursed. There is more than one way to break a curse - none of them certain.;;;;;;;;;;;;;x
+EVTOPTAcurse.50;A witcher knows how to break it.;;;;;;;;;;;;;x
+EVTOPTBcurse.50;A sorcerer's counter-curse.;;;;;;;;;;;;;x
+EVTOPTCcurse.50;Only true love can break it.;;;;;;;;;;;;;x
+EVTOPTDcurse.50;Make whoever cast it lift it.;;;;;;;;;;;;;x
+EVTOPTEcurse.50;A pilgrimage to the Temple of Melitele.;;;;;;;;;;;;;x
+EVTOPTFcurse.50;Not now.;;;;;;;;;;;;;x
+curse_cure_witcher_tt;A witcher of your court tries to break the curse (50 gold). The Griffin school and experienced witchers do better;;;;;;;;;;;;;x
+curse_cure_sorcerer_tt;A sorcerer casts a counter-curse (100 gold). It may work, fail, or backfire;;;;;;;;;;;;;x
+curse_cure_love_tt;Someone who truly loves the cursed one can break the curse;;;;;;;;;;;;;x
+curse_cure_confront_tt;Force the one who cast the curse to lift it. More likely if you are powerful and they are not;;;;;;;;;;;;;x
+curse_cure_pilgrimage_tt;Pray at the Temple of Melitele (100 piety). It works rarely - but it works;;;;;;;;;;;;;x
+EVTDESCcurse.51_lifted;It worked. The curse on [cursed_one.GetFullName] is broken - although some nightmares may linger.;;;;;;;;;;;;;x
+EVTDESCcurse.51_failed;It did not work. The curse on [cursed_one.GetFullName] holds as strong as ever.;;;;;;;;;;;;;x
+EVTDESCcurse.51_backlash;The counter-curse went wrong. The magic turned back on [cursed_one.GetFullName], and now [cursed_one.GetSheHe] is withering away too.;;;;;;;;;;;;;x
+EVTOPTAcurse.51;So be it.;;;;;;;;;;;;;x
+EVTDESCcurse.55_worked;A brave soul of your court closed their eyes, held their breath, and kissed the toad. There was a flash, a smell of marsh - and you are yourself again!;;;;;;;;;;;;;x
+EVTDESCcurse.55_failed;A brave soul of your court closed their eyes, held their breath, and kissed the toad. Nothing happened - except that the whole court saw it.;;;;;;;;;;;;;x
+EVTOPTAcurse.55;Well, it was worth a try.;;;;;;;;;;;;;x
+EVTDESCcurse.61;With [From.GetHerHis] last breath, [From.GetFullName] looked you in the eyes and cursed you. You felt the words sink into you like cold water. That was no idle threat.;;;;;;;;;;;;;x
+EVTOPTAcurse.61;Cursed words of a dead [From.GetManWoman]...;;;;;;;;;;;;;x
+lycanthrope_prepare_chains;Prepare the Chains;;;;;;;;;;;;;x
+lycanthrope_prepare_chains_desc;Be chained and locked away before the next full moon, so that the wolf harms no one.;;;;;;;;;;;;;x
+lycanthrope_embrace_the_wolf;Embrace the Wolf;;;;;;;;;;;;;x
+lycanthrope_embrace_the_wolf_desc;Stop fighting the curse. The wolf will come more often - and you will be stronger for it.;;;;;;;;;;;;;x
+beast_hide_from_the_world;Hide from the World;;;;;;;;;;;;;x
+beast_hide_from_the_world_desc;Withdraw from the eyes of the court, so that no one has to look at the beast.;;;;;;;;;;;;;x
+beast_return_to_court;Return to Court;;;;;;;;;;;;;x
+beast_return_to_court_desc;Let them look. You are still their ruler.;;;;;;;;;;;;;x
+toad_seek_a_kiss;Seek a Kiss;;;;;;;;;;;;;x
+toad_seek_a_kiss_desc;Every child knows how this works. Surely someone at court will be brave enough.;;;;;;;;;;;;;x
+commission_curse;Commission a Curse;;;;;;;;;;;;;x
+commission_curse_desc;Your sorcerer can put a curse on a rival - a hex, a withering, a beast's face, a toad's body, the curse of the wolf. The Chapter forbids it, and the victim may find out.;;;;;;;;;;;;;x
+seek_cure_for_curse;Seek a Cure;;;;;;;;;;;;;x
+seek_cure_for_curse_desc;Try to break the curse on this member of your court.;;;;;;;;;;;;;x
+seek_cure_for_curse_self;Seek a Cure;;;;;;;;;;;;;x
+seek_cure_for_curse_self_desc;Try to break the curse on you.;;;;;;;;;;;;;x
+lycanthrope_prepare_chains_tt;At the next full moon, the wolf will harm no one;;;;;;;;;;;;;x
+lycanthrope_embrace_the_wolf_tt;Transformations come twice as often and are more likely to be seen;;;;;;;;;;;;;x
+toad_seek_a_kiss_tt;A courtier kisses you. It may break the curse - or simply be very embarrassing;;;;;;;;;;;;;x
+embraced_the_wolf;Embraced the Wolf;;;;;;;;;;;;;x
+embraced_the_wolf_desc;Has stopped fighting the curse of the wolf.;;;;;;;;;;;;;x
+hidden_beast;Hidden from the World;;;;;;;;;;;;;x
+hidden_beast_desc;Hides from the court, so that no one sees the beast.;;;;;;;;;;;;;x
+striga_in_the_crypt;Striga in the Crypt;;;;;;;;;;;;;x
+striga_in_the_crypt_desc;A striga is sealed in the crypt beneath the castle.;;;;;;;;;;;;;x
+shelters_a_lycanthrope;Shelters a Lycanthrope;;;;;;;;;;;;;x
+shelters_a_lycanthrope_desc;Knowingly keeps a lycanthrope at court.;;;;;;;;;;;;;x
+opinion_cursed_me;Cursed Me;;;;;;;;;;;;;x
+opinion_i_cursed_them;Cursed;;;;;;;;;;;;;x
+opinion_lifted_my_curse;Helped Me with My Curse;;;;;;;;;;;;;x
+curse_needs_caster_tt;You, your court mage or a hedge witch at your court can cast a curse: a sorcerer, a Source or a witch, not drained by recent magic;;;;;;;;;;;;;x
+curse_cooldown_tt;You have not commissioned a curse in the last two years;;;;;;;;;;;;;x

@@ -1,0 +1,9 @@
+# W_family_curse_events
+opinion_cursed_my_bloodline = {
+	opinion = -100
+	months = 600
+}
+opinion_broke_our_curse = {
+	opinion = 30
+	months = 240
+}

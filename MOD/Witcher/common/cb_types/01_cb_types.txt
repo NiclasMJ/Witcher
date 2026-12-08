@@ -127,6 +127,7 @@ dejure_duchy_claim = { # New1
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { has_landed_title = d_thanedd } }
 		FROM = { NOT = { culture = wilderness } }
@@ -356,6 +357,7 @@ force_vassalization = { # New2
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -524,6 +526,7 @@ great_realm_conflict = { # New3
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -818,6 +821,7 @@ ducal_county_conquest = { # New4
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -1054,6 +1058,7 @@ hostages_cb = { # New5
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -1400,6 +1405,7 @@ liberate_religion = { # New6
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -2304,6 +2310,7 @@ unjust_conquest = { # New7
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -2627,6 +2634,7 @@ tributary_permanent_cb = { # New8
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		has_dlc = "Jade Dragon"
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -2948,6 +2956,7 @@ tributary_nomad_cb = { # New9
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -3588,6 +3597,7 @@ truebelievers_bid_for_independence = {
 	is_independence = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		

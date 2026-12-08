@@ -1,0 +1,98 @@
+# Girl scope: handed over to the sorcerer. Some are never seen again; the others are locked in a tower
+black_sun_hand_over_effect = {
+	set_character_flag = black_sun_hunted
+	event_target:bs_guardian = { brotherhood_favour_effect = yes }
+	random_list = {
+		40 = {
+			death = { death_reason = death_murder_unknown }
+		}
+		60 = {
+			set_character_flag = black_sun_vengeance
+			add_character_modifier = { name = black_sun_tower duration = 7300 }
+			opinion = { modifier = opinion_gave_me_away who = event_target:bs_guardian }
+			event_target:bs_hunter = { opinion = { modifier = opinion_black_sun_quarry who = PREV } }
+			move_character = event_target:bs_hunter
+		}
+	}
+}
+# Girl scope: the guardian refuses to give her up
+black_sun_refuse_effect = {
+	set_character_flag = black_sun_hunted
+	set_character_flag = black_sun_protected
+	event_target:bs_hunter = {
+		opinion = { modifier = opinion_hid_black_sun_girl who = event_target:bs_guardian }
+		opinion = { modifier = opinion_black_sun_quarry who = PREV }
+	}
+}
+# Girl scope: sent away in secret, to a court far away
+black_sun_send_away_effect = {
+	set_character_flag = black_sun_hunted
+	set_character_flag = black_sun_vengeance
+	event_target:bs_hunter = { opinion = { modifier = opinion_black_sun_quarry who = PREV } }
+	random_playable_ruler = {
+		limit = {
+			is_adult = yes
+			prisoner = no
+			NOT = { culture = wilderness }
+			NOT = { character = event_target:bs_guardian }
+			NOT = { same_realm = event_target:bs_guardian }
+		}
+		save_event_target_as = bs_refuge
+	}
+	if = {
+		limit = { event_target:bs_refuge = { always = yes } }
+		move_character = event_target:bs_refuge
+	}
+}
+# Girl scope: the guardian kills her himself
+black_sun_kill_effect = {
+	set_character_flag = black_sun_hunted
+	event_target:bs_guardian = {
+		brotherhood_favour_effect = yes
+		if = {
+			limit = { is_close_relative = event_target:bs_girl }
+			add_trait = kinslayer
+		}
+		else_if = {
+			limit = { dynasty = event_target:bs_girl }
+			add_trait = dynastic_kinslayer
+		}
+	}
+	death = { death_reason = death_murder_unknown }
+}
+# Girl scope: she takes her revenge on the sorcerer (event_target:bs_hunter). Sets bs_rev_* flags on her
+black_sun_revenge_roll_effect = {
+	random_list = {
+		45 = {
+			modifier = { factor = 1.3 martial = 12 }
+			modifier = { factor = 1.3 intrigue = 12 }
+			modifier = { factor = 0.5 event_target:bs_hunter = { host = { any_courtier = { trait = witcher } } } }
+			set_character_flag = bs_rev_hunter_dies
+		}
+		30 = { set_character_flag = bs_rev_she_fails }
+		25 = {
+			modifier = { factor = 2 event_target:bs_hunter = { host = { any_courtier = { trait = witcher } } } }
+			set_character_flag = bs_rev_she_dies
+		}
+	}
+}
+# Girl scope: apply the revenge flags, then clear them
+black_sun_revenge_apply_effect = {
+	if = {
+		limit = { has_character_flag = bs_rev_hunter_dies }
+		clr_character_flag = black_sun_vengeance
+		prestige = 100
+		event_target:bs_hunter = { death = { death_reason = death_murder } }
+	}
+	if = {
+		limit = { has_character_flag = bs_rev_she_fails }
+		add_trait = wounded
+	}
+	if = {
+		limit = { has_character_flag = bs_rev_she_dies }
+		clr_character_flag = bs_rev_she_dies
+		death = { death_reason = death_murder }
+	}
+	clr_character_flag = bs_rev_hunter_dies
+	clr_character_flag = bs_rev_she_fails
+}

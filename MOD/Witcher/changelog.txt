@@ -21,6 +21,10 @@ Feature:
   - Add witch prices and debts, and witches caught in witch hunts
 - Make witches at court able to cast curses, and dying witches more likely to curse their killers
 - Make the Heart of Stone curse immortal
+- Make the AI never attack the witcher school of Kaer Morhen
+
+Bugfix:
+- Fix curse portraits drawn over canon portraits (Geralt, Vesemir, etc.) and drawn twice
 
 ----------------------------------------------------------------------------------------------------------------
 v0.13.0 FORK

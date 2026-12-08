@@ -1,0 +1,11 @@
+# Character scope: a girl of the Elder Blood who could be the Child of Destiny
+child_of_destiny_candidate_trigger = {
+	any_owned_bloodline = { has_bloodline_flag = elder_blood }
+	is_female = yes
+	is_alive = yes
+	prisoner = no
+	age = 10
+	NOT = { age = 40 }
+	is_married = no
+	NOT = { culture = wilderness }
+}

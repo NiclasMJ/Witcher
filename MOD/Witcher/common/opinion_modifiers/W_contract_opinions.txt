@@ -1,0 +1,17 @@
+# W_contract_events
+opinion_contract_paid_well = {
+	opinion = 25
+	months = 60
+}
+opinion_contract_haggled = {
+	opinion = -10
+	months = 24
+}
+opinion_contract_stiffed = {
+	opinion = -40
+	months = 120
+}
+opinion_contract_healed = {
+	opinion = 15
+	months = 36
+}

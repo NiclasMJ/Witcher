@@ -1,0 +1,72 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+hedge_witch;Hedge Witch;;;;;;;;;;;;;x
+hedge_witch_desc;A wise woman of the woods: herbs, hexes and old knowledge. No academy taught her - and no sorcerer would admit to knowing what she knows.;;;;;;;;;;;;;x
+EVTDESCwitch.1;The villagers would not take you all the way - only to the edge of the forest, where the crows sit silent in the trees. The path ends at a crooked hut with smoke rising from it. An old woman is waiting at the door, as if she knew you were coming. 'Well,' she says. 'Come in, then. Mind the cat.';;;;;;;;;;;;;x
+EVTDESCwitch.1_ladies;The path through the bog was longer than it should have been, and the fog never lifted. In the hut at its end, a tapestry hangs on the wall - and three voices speak from behind it, one after the other, old as the bog itself. 'A guest,' says the first. 'A hungry guest,' says the second. 'We feed the hungry,' says the third, 'for a price.' The Ladies of the Wood are listening.;;;;;;;;;;;;;x
+EVTOPTAwitch.1;I have come for your help.;;;;;;;;;;;;;x
+EVTOPTBwitch.1;No. This was a mistake. Turn back.;;;;;;;;;;;;;x
+EVTDESCwitch.2;[the_witch.GetFirstName] stirs the pot on the fire without looking at you. 'Everyone who finds my door wants something. A curse, a cure, a child, a lover. What is it you want, [Root.GetTitle]?';;;;;;;;;;;;;x
+EVTDESCwitch.2_ladies;'Speak,' say the three voices behind the tapestry. 'Say what you want. We will tell you what it costs.';;;;;;;;;;;;;x
+EVTDESCwitch.2_court;[the_witch.GetFirstName] looks up from her herbs as you come in. She has been expecting you - she always is. 'Well, [Root.GetTitle]? What will it be this time?';;;;;;;;;;;;;x
+EVTOPTAwitch.2;Curse [witch_rival.GetFirstName].;;;;;;;;;;;;;x
+EVTOPTBwitch.2;Curse the whole house of [witch_rival.GetFirstName].;;;;;;;;;;;;;x
+EVTOPTCwitch.2;Lift the curse on [witch_cursed.GetFirstName].;;;;;;;;;;;;;x
+EVTOPTDwitch.2;A charm, so that I am loved.;;;;;;;;;;;;;x
+EVTOPTEwitch.2;A charm for a child.;;;;;;;;;;;;;x
+witch_child_tt;Your wife will be with child - or, if you are a woman, you will be;;;;;;;;;;;;;x
+EVTOPTFwitch.2;Tell me what is hidden at my court.;;;;;;;;;;;;;x
+EVTOPTGwitch.2;Come and live at my court.;;;;;;;;;;;;;x
+EVTOPTHwitch.2;Nothing - I only wanted to see you.;;;;;;;;;;;;;x
+EVTDESCwitch.3_gold;'Gold,' says [the_witch.GetFirstName], and names a sum. 'Fifty. And do not haggle, I can see it in your face.';;;;;;;;;;;;;x
+EVTDESCwitch.3_hair;'A lock of your hair,' says [the_witch.GetFirstName], already reaching for her scissors. 'Only a little. I keep them all, you know - in case anyone forgets what they owe me.';;;;;;;;;;;;;x
+EVTDESCwitch.3_years;'A few years of your life,' comes the answer. 'You will not miss them now. You will miss them at the end - everyone does.';;;;;;;;;;;;;x
+EVTDESCwitch.3_beauty;'Your face,' says [the_witch.GetFirstName], and smiles with what teeth she has left. 'Not all of it. Just what makes people look twice.';;;;;;;;;;;;;x
+EVTDESCwitch.3_favour;'A favour,' comes the answer. 'Not now. Some day I will come and ask for it - and on that day, you will not refuse me.';;;;;;;;;;;;;x
+EVTDESCwitch.3_child;'A child,' say the three voices together. 'Not one of yours. One of the little ones who run about your castle. You will not even notice it is gone.';;;;;;;;;;;;;x
+EVTOPTAwitch.3;Agreed.;;;;;;;;;;;;;x
+EVTOPTBwitch.3;That price is too high.;;;;;;;;;;;;;x
+witch_pay_tt;Pay the price, and get what you asked for. A curse still needs ingredients, which you pay in gold;;;;;;;;;;;;;x
+witch_ladies_offended_tt;The Ladies of the Wood do not like to be refused;;;;;;;;;;;;;x
+EVTDESCwitch.4_cure_ok;The witch burned herbs, muttered over a bowl of water and pricked [witch_cursed.GetFirstName]'s finger with a bone needle. In the morning, the curse was gone.;;;;;;;;;;;;;x
+EVTDESCwitch.4_cure_fail;The witch burned herbs, muttered over a bowl of water and pricked [witch_cursed.GetFirstName]'s finger with a bone needle - and then shook her head. 'This one is too strong for me,' she says. The price is still the price.;;;;;;;;;;;;;x
+EVTDESCwitch.4_sight;The witch looks into a bowl of black water for a long time. Then she tells you things about your court that you did not know - and some that you wish you still did not.;;;;;;;;;;;;;x
+EVTDESCwitch.4_nothing;The witch looks into a bowl of black water for a long time. 'Nothing,' she says at last. 'No wolves, no curses, no secrets worth the name. You keep a dull court, [Root.GetTitle].';;;;;;;;;;;;;x
+EVTOPTAwitch.4;I see.;;;;;;;;;;;;;x
+witch_saw_tt;Hidden werewolves at your court are exposed, and children touched by the Black Sun or carrying a family curse are revealed;;;;;;;;;;;;;x
+EVTDESCwitch.20_shelter;She has come to collect. The witch who helped you stands in your hall, mud on her hem. 'The witch hunters are in the villages. I need a roof, and your protection - and your priests to look the other way.';;;;;;;;;;;;;x
+EVTDESCwitch.20_child;She has come to collect. The witch who helped you stands in your hall, smiling. 'One of the little ones. An orphan, a kitchen boy - nobody will miss them. They will be happy in the woods.';;;;;;;;;;;;;x
+EVTDESCwitch.20_blood;She has come to collect. The witch who helped you stands in your hall with a bone knife and a little clay bowl. 'Just a little of your blood. Every full moon, for a while.';;;;;;;;;;;;;x
+EVTOPTAwitch.20;A bargain is a bargain.;;;;;;;;;;;;;x
+EVTOPTBwitch.20;I owe you nothing, witch.;;;;;;;;;;;;;x
+witch_refuse_debt_tt;She will curse you for it;;;;;;;;;;;;;x
+EVTDESCwitch.31;An old woman has come to your gates, leaning on a crooked stick, with a basket of herbs and a black cat at her heels. She knows remedies, she says, and other things. She asks for a corner by the kitchen fire, and nothing more.;;;;;;;;;;;;;x
+EVTOPTAwitch.31;Let her in. A wise woman is useful.;;;;;;;;;;;;;x
+EVTOPTBwitch.31;Send her on her way.;;;;;;;;;;;;;x
+EVTOPTCwitch.31;A witch! Burn her.;;;;;;;;;;;;;x
+witch_take_in_tt;A hedge witch joins your court. She can brew cures, read omens - and cast curses;;;;;;;;;;;;;x
+witch_burn_tt;A witch on the pyre often curses those who put her there;;;;;;;;;;;;;x
+EVTDESCwitch.41;Your witch hunters have caught [From.GetFirstName], a hedge witch, with herbs, bones and a doll of wax in her basket. The priests want her burned. The people want her burned. She only looks at you, and says nothing.;;;;;;;;;;;;;x
+EVTOPTAwitch.41;Burn the witch.;;;;;;;;;;;;;x
+EVTOPTBwitch.41;Keep her in the dungeon.;;;;;;;;;;;;;x
+EVTOPTCwitch.41;Let her go.;;;;;;;;;;;;;x
+seek_the_witch_in_the_woods;Seek the Witch in the Woods;;;;;;;;;;;;;x
+seek_the_witch_in_the_woods_desc;The villagers say a wise woman lives in the forest. She knows cures, and curses - for a price.;;;;;;;;;;;;;x
+seek_the_witch_tt;Go looking for the witch in the woods;;;;;;;;;;;;;x
+witch_sought_recently_tt;You have not sought out a witch in the last two years;;;;;;;;;;;;;x
+consult_the_court_witch;Consult the Court Witch;;;;;;;;;;;;;x
+consult_the_court_witch_desc;Ask the witch at your court for a curse, a cure or a charm.;;;;;;;;;;;;;x
+witch_consulted_recently_tt;You have not consulted your witch in the last year;;;;;;;;;;;;;x
+burn_the_witch;Burn the Witch;;;;;;;;;;;;;x
+burn_the_witch_desc;Send this witch to the pyre.;;;;;;;;;;;;;x
+witch_fertility_charm;Fertility Charm;;;;;;;;;;;;;x
+witch_fertility_charm_desc;Wears a witch's charm, for a child.;;;;;;;;;;;;;x
+witch_took_years;Years Given to a Witch;;;;;;;;;;;;;x
+witch_took_years_desc;A witch took some years of this character's life.;;;;;;;;;;;;;x
+witch_took_beauty;Beauty Given to a Witch;;;;;;;;;;;;;x
+witch_took_beauty_desc;A witch took something from this character's face.;;;;;;;;;;;;;x
+witch_love_charm;Love Charm;;;;;;;;;;;;;x
+witch_love_charm_desc;Wears a witch's charm, to be loved.;;;;;;;;;;;;;x
+witch_sheltered;Shelters a Witch;;;;;;;;;;;;;x
+witch_sheltered_desc;Protects a witch from the witch hunters.;;;;;;;;;;;;;x
+witch_took_blood;Blood Given to a Witch;;;;;;;;;;;;;x
+witch_took_blood_desc;Gives a witch a little blood every full moon.;;;;;;;;;;;;;x

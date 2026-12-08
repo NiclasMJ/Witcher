@@ -1,0 +1,24 @@
+# Character scope
+is_sorcerer_trigger = {
+	OR = {
+		trait = sorcerer
+		trait = source
+	}
+}
+
+# Ruler scope: the court mage is a sorceress of the Lodge
+has_lodge_court_mage_trigger = {
+	job_mage = {
+		society_member_of = lodge_of_sorceresses
+		prisoner = no
+	}
+}
+
+# Ruler scope: the battle/siege spells are allowed by the Chapter.
+# Nilfgaard's mages answer to the Emperor, not to the Chapter.
+chapter_allows_war_magic_trigger = {
+	OR = {
+		NOT = { has_global_flag = chapter_edict_neutrality }
+		top_liege = { has_landed_title = e_nilfgaard }
+	}
+}

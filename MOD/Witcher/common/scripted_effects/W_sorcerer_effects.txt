@@ -1,0 +1,54 @@
+# Character scope (a ruler): every sorcerer of the Brotherhood and the Lodge changes opinion of him.
+# These opinion modifiers are used with the effects below:
+brotherhood_favour_effect = {
+	any_society_member = {
+		limit = {
+			OR = {
+				society_member_of = brotherhood_of_sorcerers
+				society_member_of = lodge_of_sorceresses
+			}
+		}
+		opinion = { modifier = opinion_chapter_favour who = PREV }
+	}
+}
+brotherhood_sanctions_effect = {
+	any_society_member = {
+		limit = {
+			OR = {
+				society_member_of = brotherhood_of_sorcerers
+				society_member_of = lodge_of_sorceresses
+			}
+		}
+		opinion = { modifier = opinion_chapter_sanctions who = PREV }
+	}
+}
+brotherhood_witch_hunter_effect = {
+	any_society_member = {
+		limit = {
+			OR = {
+				society_member_of = brotherhood_of_sorcerers
+				society_member_of = lodge_of_sorceresses
+			}
+		}
+		opinion = { modifier = opinion_witch_hunter who = PREV }
+	}
+}
+brotherhood_burned_sorcerer_effect = {
+	any_society_member = {
+		limit = {
+			OR = {
+				society_member_of = brotherhood_of_sorcerers
+				society_member_of = lodge_of_sorceresses
+			}
+		}
+		opinion = { modifier = opinion_burned_a_sorcerer who = PREV }
+	}
+}
+
+# Ruler scope: a sorcerer court mage leaves the council
+dismiss_sorcerer_court_mage_effect = {
+	job_mage = {
+		opinion = { modifier = opinion_fired_from_council who = PREV years = 5 }
+		remove_title = job_mage
+	}
+}

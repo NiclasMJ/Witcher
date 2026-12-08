@@ -1,0 +1,40 @@
+# Witcher School: the government of a witcher school master in his keep (Kaer Morhen), playable (feudal group).
+# On death, the school passes to the best witcher at the keep (witcher_path.1).
+feudal_governments = {
+	witcher_school_government = {
+		preferred_holdings = { CASTLE }
+		allowed_holdings = {
+			CASTLE
+			FORT
+			HOSPITAL
+		}
+		accepts_liege_governments = {
+			feudal_government
+			theocratic_feudal_government
+			republic_government
+			merchant_republic_government
+			witcher_school_government
+		}
+
+		potential = {
+			trait = witcher
+			holds_witcher_keep_trigger = yes
+			holy_order = no
+			is_patrician = no
+		}
+
+		color = { 120 120 120 }
+
+		barons_need_dynasty = no
+		have_gender_laws = no
+		can_create_kingdoms = no
+		can_grant_kingdoms_and_empires_to_other_government = no
+		can_be_granted_kingdoms_and_empires_by_other_government = no
+		can_change_to_nomad_on_start = no
+		can_build_tribal = no
+
+		capital_move_delay = 10000
+
+		court_size_modifier = 5
+	}
+}

@@ -1,0 +1,29 @@
+# Character scope: a child of the court the witch may take as her price (never a close relative of ROOT)
+witch_payable_child_trigger = {
+	is_adult = no
+	is_ruler = no
+	prisoner = no
+	NOT = { is_close_relative = ROOT }
+	NOT = { dynasty = ROOT }
+}
+# Character scope (a woman): can be made pregnant by the witch's charm
+witch_can_conceive_trigger = {
+	is_female = yes
+	is_alive = yes
+	is_pregnant = no
+	is_adult = yes
+	NOT = { age = 45 }
+}
+# Ruler scope: the charm for a child can work - a wife who can conceive, or (for a woman) a husband
+witch_can_have_child_trigger = {
+	OR = {
+		AND = {
+			is_female = no
+			any_spouse = { witch_can_conceive_trigger = yes }
+		}
+		AND = {
+			witch_can_conceive_trigger = yes
+			any_spouse = { is_female = no }
+		}
+	}
+}

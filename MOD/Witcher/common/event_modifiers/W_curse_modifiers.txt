@@ -1,0 +1,19 @@
+# W_curse_events
+embraced_the_wolf = {
+	icon = 31
+	martial = 2
+	intrigue = 1
+	diplomacy = -1
+}
+hidden_beast = {
+	icon = 14
+	diplomacy = -2
+}
+striga_in_the_crypt = {
+	icon = 31
+	monthly_character_prestige = -0.1
+}
+shelters_a_lycanthrope = {
+	icon = 31
+	church_opinion = -10
+}

@@ -1,0 +1,1007 @@
+namespace = curse
+
+##########################################################################
+# Curses
+#  1-3   : commissioning a curse (decision commission_curse)
+#  10-11 : the victim learns of it
+#  30-35 : lycanthropy - the full moon, courtier werewolves, the witcher's medallion
+#  40-41 : living as a beast, or a toad
+#  45-47 : the striga - the crypt and the witcher's night watch
+#  50-51 : seeking a cure (decisions seek_cure_for_curse*)
+#  55    : the toad seeks a kiss
+#  60-61 : the curse of the dying (on_death)
+##########################################################################
+
+# Choose the curse. ROOT commissions it; event_target:curse_target, event_target:curse_caster
+character_event = {
+	id = curse.1
+	desc = EVTDESCcurse.1
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.1
+		trigger = {
+			wealth = 20
+		}
+		wealth = -20
+		set_character_flag = curse_choice_hexed
+		custom_tooltip = { text = curse_cast_hexed_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTBcurse.1
+		trigger = {
+			wealth = 30
+		}
+		wealth = -30
+		set_character_flag = curse_choice_withered
+		custom_tooltip = { text = curse_cast_withered_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = EVTOPTCcurse.1
+		trigger = {
+			wealth = 20
+			event_target:curse_target = { NOT = { trait = cursed } }
+		}
+		wealth = -20
+		set_character_flag = curse_choice_misfortune
+		custom_tooltip = { text = curse_cast_misfortune_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = EVTOPTDcurse.1
+		trigger = {
+			wealth = 60
+			event_target:curse_target = { is_adult = yes }
+		}
+		wealth = -60
+		set_character_flag = curse_choice_beast
+		custom_tooltip = { text = curse_cast_beast_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = EVTOPTEcurse.1
+		trigger = {
+			wealth = 60
+			event_target:curse_target = { is_adult = yes }
+		}
+		wealth = -60
+		set_character_flag = curse_choice_toad
+		custom_tooltip = { text = curse_cast_toad_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = EVTOPTFcurse.1
+		trigger = {
+			wealth = 80
+			event_target:curse_target = { is_adult = yes }
+		}
+		wealth = -80
+		set_character_flag = curse_choice_lycanthropy
+		custom_tooltip = { text = curse_cast_lycanthropy_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 5 }
+	}
+	option = {
+		name = EVTOPTGcurse.1
+		trigger = {
+			wealth = 80
+			event_target:curse_target = { is_adult = no }
+		}
+		wealth = -80
+		set_character_flag = curse_choice_striga
+		custom_tooltip = { text = curse_cast_striga_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 180 } }
+			character_event = { id = curse.2 days = 20 random = 10 }
+		}
+		ai_chance = { factor = 5 }
+	}
+	option = {
+		name = EVTOPTHcurse.1
+		ai_chance = { factor = 5 }
+	}
+}
+
+# Hidden - does it take hold?
+character_event = {
+	id = curse.2
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		name = OK
+		save_event_target_as = curse_commissioner
+		random_list = {
+			60 = { # It takes hold
+				modifier = { factor = 1.2 event_target:curse_caster = { learning = 15 } }
+				modifier = { factor = 1.2 event_target:curse_caster = { learning = 20 } }
+				modifier = { factor = 1.3 event_target:curse_caster = { trait = source } }
+				modifier = { factor = 0.2 event_target:curse_target = { has_character_modifier = protection_spell } }
+				modifier = { factor = 0.5 event_target:curse_target = { is_sorcerer_trigger = yes } }
+				modifier = { factor = 0.7 event_target:curse_target = { host = { any_courtier = { is_sorcerer_trigger = yes } } } }
+				modifier = { factor = 0.8 event_target:curse_target = { host = { any_courtier = { trait = witcher } } } }
+				modifier = {
+					factor = 0.7
+					OR = {
+						has_character_flag = curse_choice_beast
+						has_character_flag = curse_choice_toad
+						has_character_flag = curse_choice_lycanthropy
+						has_character_flag = curse_choice_striga
+					}
+				}
+				set_character_flag = curse_result_success
+				event_target:curse_target = {
+					curse_apply_chosen_effect = yes
+				}
+				opinion = { modifier = opinion_i_cursed_them who = event_target:curse_target }
+			}
+			40 = {
+				set_character_flag = curse_result_fail
+			}
+		}
+		# Is the curser found out?
+		random = {
+			chance = 30
+			modifier = { factor = 1.5 has_character_flag = curse_result_fail }
+			modifier = { factor = 1.5 event_target:curse_target = { host = { any_courtier = { is_sorcerer_trigger = yes } } } }
+			set_character_flag = curse_result_discovered
+			event_target:curse_target = { opinion = { modifier = opinion_cursed_me who = ROOT } }
+		}
+		# Tell the victim
+		if = {
+			limit = { has_character_flag = curse_result_success }
+			if = {
+				limit = { has_character_flag = curse_choice_striga }
+				event_target:curse_target = {
+					host = { character_event = { id = curse.45 } }
+				}
+			}
+			else = {
+				event_target:curse_target = {
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_hexed } }
+						set_character_flag = curse_new_hexed
+					}
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_withered } }
+						set_character_flag = curse_new_withered
+					}
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_misfortune } }
+						set_character_flag = curse_new_misfortune
+					}
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_beast } }
+						set_character_flag = curse_new_beast
+					}
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_toad } }
+						set_character_flag = curse_new_toad
+					}
+					if = {
+						limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_lycanthropy } }
+						set_character_flag = curse_new_lycanthropy
+					}
+					character_event = { id = curse.10 }
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = curse_result_discovered }
+			event_target:curse_target = { character_event = { id = curse.11 days = 5 } }
+		}
+		character_event = { id = curse.3 }
+	}
+}
+# Commissioner - the result. Flags are cleared here
+character_event = {
+	id = curse.3
+	desc = {
+		trigger = { has_character_flag = curse_result_success NOT = { has_character_flag = curse_result_discovered } }
+		text = EVTDESCcurse.3_success
+	}
+	desc = {
+		trigger = { has_character_flag = curse_result_success has_character_flag = curse_result_discovered }
+		text = EVTDESCcurse.3_success_discovered
+	}
+	desc = {
+		trigger = { has_character_flag = curse_result_fail }
+		text = EVTDESCcurse.3_fail
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.3
+		curse_clear_choice_effect = yes
+		clr_character_flag = curse_result_success
+		clr_character_flag = curse_result_fail
+		clr_character_flag = curse_result_discovered
+	}
+}
+
+# Victim - the curse takes hold
+character_event = {
+	id = curse.10
+	desc = {
+		trigger = { has_character_flag = curse_new_hexed }
+		text = EVTDESCcurse.10_hexed
+	}
+	desc = {
+		trigger = { has_character_flag = curse_new_withered }
+		text = EVTDESCcurse.10_withered
+	}
+	desc = {
+		trigger = { has_character_flag = curse_new_misfortune }
+		text = EVTDESCcurse.10_misfortune
+	}
+	desc = {
+		trigger = { has_character_flag = curse_new_beast }
+		text = EVTDESCcurse.10_beast
+	}
+	desc = {
+		trigger = { has_character_flag = curse_new_toad }
+		text = EVTDESCcurse.10_toad
+	}
+	desc = {
+		trigger = { has_character_flag = curse_new_lycanthropy }
+		text = EVTDESCcurse.10_lycanthropy
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.10
+		clr_character_flag = curse_new_hexed
+		clr_character_flag = curse_new_withered
+		clr_character_flag = curse_new_misfortune
+		clr_character_flag = curse_new_beast
+		clr_character_flag = curse_new_toad
+		clr_character_flag = curse_new_lycanthropy
+	}
+}
+# Victim - learns who did it
+character_event = {
+	id = curse.11
+	desc = EVTDESCcurse.11
+	picture = GFX_evt_spymaster
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.11
+	}
+}
+
+##########################################################################
+# Lycanthropy
+##########################################################################
+# The full moon
+character_event = {
+	id = curse.30
+	desc = {
+		trigger = { has_character_flag = lycanthrope_chained }
+		text = EVTDESCcurse.30_chained
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = lycanthrope_chained } }
+		text = EVTDESCcurse.30
+	}
+	picture = GFX_evt_moonlit_mountains_hf
+
+	prisoner = no
+
+	trigger = {
+		trait = curse_lycanthropy
+		NOT = { trait = lycanthrope_wolf_form }
+	}
+
+	mean_time_to_happen = {
+		months = 8
+		modifier = { factor = 0.5 has_character_modifier = embraced_the_wolf }
+	}
+
+	immediate = {
+		add_trait = lycanthrope_wolf_form
+		character_event = { id = curse.31 days = 4 }
+		host = { save_event_target_as = lycanthrope_host }
+	}
+
+	option = { # The chains hold
+		name = EVTOPTAcurse.30
+		trigger = { has_character_flag = lycanthrope_chained }
+		clr_character_flag = lycanthrope_chained
+		prestige = -5
+	}
+	option = { # The wolf runs
+		name = EVTOPTBcurse.30
+		trigger = { NOT = { has_character_flag = lycanthrope_chained } }
+		random_list = {
+			50 = { # Sheep and cattle
+				event_target:lycanthrope_host = { capital_scope = { add_province_modifier = { name = mysterious_deaths duration = 365 } } }
+			}
+			35 = { # A courtier
+				event_target:lycanthrope_host = {
+					random_courtier = {
+						limit = {
+							is_adult = yes
+							NOT = { character = ROOT }
+							NOT = { trait = witcher }
+							NOT = { is_close_relative = ROOT }
+						}
+						death = { death_reason = death_murder_unknown }
+					}
+				}
+				if = {
+					limit = { event_target:lycanthrope_host = { NOT = { character = ROOT } } }
+					event_target:lycanthrope_host = { character_event = { id = curse.32 days = 2 } }
+				}
+			}
+			15 = { # Seen
+				modifier = { factor = 2 has_character_modifier = embraced_the_wolf }
+				set_character_flag = lycanthrope_exposed
+				prestige = -50
+			}
+		}
+		ai_chance = { factor = 100 }
+	}
+}
+# Hidden - the moon sets
+character_event = {
+	id = curse.31
+	hide_window = yes
+	is_triggered_only = yes
+	option = {
+		name = OK
+		remove_trait = lycanthrope_wolf_form
+	}
+}
+# Host - a courtier mauled in the night. FROM is the lycanthrope
+character_event = {
+	id = curse.32
+	desc = EVTDESCcurse.32
+	picture = GFX_evt_wolf
+
+	is_triggered_only = yes
+
+	option = { # Investigate
+		name = EVTOPTAcurse.32
+		custom_tooltip = { text = curse_investigate_tt }
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+					modifier = { factor = 2 any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+					modifier = { factor = 1.5 job_spymaster = { intrigue = 15 } }
+					FROM = { opinion = { modifier = opinion_knows_my_secret who = ROOT } }
+					FROM = { character_event = { id = curse.36 days = 3 } } # via the lycanthrope, so that FROM is right in curse.33
+				}
+				65 = { clr_character_flag = curse_no_op }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { # Wolves from the forest
+		name = EVTOPTBcurse.32
+		ai_chance = { factor = 40 }
+	}
+}
+# Host - the lycanthrope is revealed. FROM is the lycanthrope
+character_event = {
+	id = curse.33
+	desc = EVTDESCcurse.33
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = { # Drive them out
+		name = EVTOPTAcurse.33
+		FROM = { banish = yes }
+		ai_chance = { factor = 40 }
+	}
+	option = { # Help them find a cure
+		name = EVTOPTBcurse.33
+		FROM = { opinion = { modifier = opinion_lifted_my_curse who = ROOT } }
+		add_character_modifier = { name = shelters_a_lycanthrope duration = 1825 }
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = kind } }
+	}
+	option = { # Kill the beast
+		name = EVTOPTCcurse.33
+		custom_tooltip = { text = curse_kill_lycanthrope_tt }
+		random_list = {
+			35 = {
+				modifier = { factor = 1.8 any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+				modifier = { factor = 1.3 any_courtier = { trait = witcher society_rank > 2 } }
+				modifier = { factor = 1.3 has_artifact = witcher_blade_oil }
+				modifier = { factor = 1.3 any_courtier = { is_sorcerer_trigger = yes } }
+				prestige = 50
+				FROM = { death = { death_reason = death_murder killer = ROOT } }
+			}
+			65 = {
+				add_trait = wounded
+				FROM = { banish = yes }
+			}
+		}
+		ai_chance = { factor = 40 modifier = { factor = 2 trait = zealous } }
+	}
+}
+# Player host - the witcher's medallion trembles near a lycanthrope
+character_event = {
+	id = curse.35
+	desc = EVTDESCcurse.35
+	picture = GFX_evt_shadow
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		ai = no
+		any_courtier = {
+			trait = witcher
+			prisoner = no
+			NOT = { has_character_flag = school_witcher_on_path }
+		}
+		any_courtier = {
+			trait = curse_lycanthropy
+			NOT = { has_character_flag = lycanthrope_exposed }
+			NOT = { has_opinion_modifier = { who = ROOT modifier = opinion_knows_my_secret } }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				trait = witcher
+				prisoner = no
+				NOT = { has_character_flag = school_witcher_on_path }
+			}
+			save_event_target_as = curse_sensing_witcher
+		}
+		random_courtier = {
+			limit = {
+				trait = curse_lycanthropy
+				NOT = { has_character_flag = lycanthrope_exposed }
+			}
+			save_event_target_as = sensed_lycanthrope
+		}
+	}
+
+	option = { # Confront them
+		name = EVTOPTAcurse.35
+		event_target:sensed_lycanthrope = {
+			opinion = { modifier = opinion_knows_my_secret who = ROOT }
+			character_event = { id = curse.36 }
+		}
+	}
+	option = { # Keep watch, say nothing
+		name = EVTOPTBcurse.35
+		event_target:sensed_lycanthrope = { opinion = { modifier = opinion_knows_my_secret who = ROOT } }
+	}
+}
+# Hidden - so that FROM is the lycanthrope in curse.33
+character_event = {
+	id = curse.36
+	hide_window = yes
+	is_triggered_only = yes
+	option = {
+		name = OK
+		host = { character_event = { id = curse.33 } }
+	}
+}
+
+##########################################################################
+# The Beast and the Toad
+##########################################################################
+character_event = {
+	id = curse.40
+	desc = EVTDESCcurse.40
+	picture = GFX_evt_throne_room
+
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		trait = curse_beast
+		NOT = { has_character_modifier = hidden_beast }
+		any_courtier = {
+			is_adult = yes
+			NOT = { is_close_relative = ROOT }
+			NOT = { trait = witcher }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+	}
+
+	option = {
+		name = EVTOPTAcurse.40
+		prestige = -10
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				NOT = { is_close_relative = ROOT }
+				NOT = { trait = witcher }
+				NOT = { has_job_title = job_mage }
+			}
+			banish = yes
+		}
+	}
+}
+character_event = {
+	id = curse.41
+	desc = EVTDESCcurse.41
+	picture = GFX_evt_throne_room
+
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		trait = curse_toad
+	}
+
+	mean_time_to_happen = {
+		months = 18
+	}
+
+	option = { # Ribbit.
+		name = EVTOPTAcurse.41
+		prestige = -20
+	}
+	option = { # Have them flogged
+		name = EVTOPTBcurse.41
+		prestige = -5
+		add_trait = wroth
+	}
+}
+
+##########################################################################
+# The striga
+##########################################################################
+# Host - a child of the court has become a striga. FROM is the commissioner (if any)
+character_event = {
+	id = curse.45
+	desc = EVTDESCcurse.45
+	picture = GFX_evt_death
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_courtier = {
+			limit = { trait = curse_striga }
+			preferred_limit = { NOT = { has_character_flag = striga_known } }
+			set_character_flag = striga_known
+			save_event_target_as = the_striga
+		}
+	}
+
+	option = { # Seal her in the crypt
+		name = EVTOPTAcurse.45
+		event_target:the_striga = { set_character_flag = striga_sealed }
+		add_character_modifier = { name = striga_in_the_crypt duration = -1 }
+		ai_chance = { factor = 40 }
+	}
+	option = { # A witcher must spend a night in the crypt
+		name = EVTOPTBcurse.45
+		trigger = {
+			OR = {
+				any_courtier = { trait = witcher prisoner = no NOT = { has_character_flag = school_witcher_on_path } }
+				wealth = 100
+			}
+		}
+		if = {
+			limit = { NOT = { any_courtier = { trait = witcher prisoner = no NOT = { has_character_flag = school_witcher_on_path } } } }
+			wealth = -100
+		}
+		custom_tooltip = { text = curse_striga_night_tt }
+		hidden_tooltip = { character_event = { id = curse.47 days = 7 } }
+		ai_chance = { factor = 40 }
+	}
+	option = { # Kill the monster
+		name = EVTOPTCcurse.45
+		event_target:the_striga = { death = { death_reason = death_murder killer = ROOT } }
+		if = {
+			limit = { event_target:the_striga = { is_child_of = ROOT } }
+			add_trait = kinslayer
+		}
+		piety = -50
+		ai_chance = { factor = 20 modifier = { factor = 2 trait = cruel } modifier = { factor = 0.2 trait = kind } }
+	}
+}
+# Striga loose at night - a courtier dies (unless sealed)
+character_event = {
+	id = curse.46
+
+	hide_window = yes
+
+	trigger = {
+		trait = curse_striga
+		NOT = { has_character_flag = striga_sealed }
+		host = { any_courtier = { is_adult = yes NOT = { trait = curse_striga } } }
+	}
+
+	mean_time_to_happen = {
+		months = 8
+	}
+
+	option = {
+		name = OK
+		host = {
+			random_courtier = {
+				limit = {
+					is_adult = yes
+					NOT = { trait = curse_striga }
+					NOT = { trait = witcher }
+				}
+				death = { death_reason = death_murder_unknown }
+			}
+			if = {
+				limit = { NOT = { has_character_modifier = striga_in_the_crypt } }
+				character_event = { id = curse.45 }
+			}
+		}
+	}
+}
+# Host - the night in the crypt
+character_event = {
+	id = curse.47
+	desc = {
+		trigger = { has_character_flag = striga_night_success }
+		text = EVTDESCcurse.47_success
+	}
+	desc = {
+		trigger = { has_character_flag = striga_night_fail }
+		text = EVTDESCcurse.47_fail
+	}
+	picture = GFX_evt_death
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 any_courtier = { trait = witcher trait = master_warrior } }
+				modifier = { factor = 1.3 any_courtier = { trait = witcher society_rank > 2 } }
+				modifier = { factor = 1.3 any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } }
+				set_character_flag = striga_night_success
+			}
+			50 = {
+				set_character_flag = striga_night_fail
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAcurse.47
+		if = {
+			limit = { has_character_flag = striga_night_success }
+			event_target:the_striga = {
+				curse_lifted_effect = yes
+				clr_character_flag = striga_sealed
+				clr_character_flag = striga_known
+			}
+			remove_character_modifier = striga_in_the_crypt
+			prestige = 50
+		}
+		if = {
+			limit = { has_character_flag = striga_night_fail }
+			random_courtier = {
+				limit = { trait = witcher }
+				random_list = {
+					60 = { add_trait = wounded }
+					40 = { death = { death_reason = death_monsters } }
+				}
+			}
+		}
+		clr_character_flag = striga_night_success
+		clr_character_flag = striga_night_fail
+	}
+}
+
+##########################################################################
+# Seeking a cure. ROOT seeks it; event_target:cursed_one is the cursed character
+##########################################################################
+character_event = {
+	id = curse.50
+	desc = EVTDESCcurse.50
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_playable_ruler = {
+			limit = { has_opinion_modifier = { who = event_target:cursed_one modifier = opinion_i_cursed_them } }
+			save_event_target_as = curse_author
+		}
+	}
+
+	option = { # A witcher
+		name = EVTOPTAcurse.50
+		trigger = {
+			any_courtier = { trait = witcher prisoner = no NOT = { has_character_flag = school_witcher_on_path } }
+			event_target:cursed_one = {
+				OR = {
+					trait = curse_lycanthropy
+					trait = curse_striga
+					trait = curse_hexed
+					trait = curse_withered
+					trait = cursed
+				}
+			}
+			wealth = 50
+		}
+		wealth = -50
+		custom_tooltip = { text = curse_cure_witcher_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.3 any_courtier = { trait = witcher society_rank > 2 } }
+					modifier = { factor = 1.3 any_courtier = { trait = witcher trait = witcher_school_griffin } }
+					set_character_flag = curse_cure_lifted
+				}
+				50 = {
+					set_character_flag = curse_cure_failed
+					random_courtier = { limit = { trait = witcher } add_trait = wounded }
+				}
+			}
+			character_event = { id = curse.51 days = 10 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = { # A sorcerer's counter-curse
+		name = EVTOPTBcurse.50
+		trigger = {
+			OR = {
+				is_sorcerer_trigger = yes
+				any_courtier = { is_sorcerer_trigger = yes prisoner = no }
+			}
+			wealth = 100
+		}
+		wealth = -100
+		custom_tooltip = { text = curse_cure_sorcerer_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.3 any_courtier = { trait = source } }
+					modifier = { factor = 1.2 any_realm_wonder = { has_wonder_upgrade = upgrade_arcane_library } }
+					set_character_flag = curse_cure_lifted
+				}
+				25 = { set_character_flag = curse_cure_failed }
+				15 = { # Backlash
+					set_character_flag = curse_cure_backlash
+					event_target:cursed_one = { add_trait = curse_withered }
+				}
+			}
+			character_event = { id = curse.51 days = 10 }
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = { # True love
+		name = EVTOPTCcurse.50
+		trigger = {
+			event_target:cursed_one = {
+				trait = curse_beast
+				OR = {
+					any_spouse = { opinion = { who = event_target:cursed_one value = 70 } }
+					any_lover = { opinion = { who = event_target:cursed_one value = 70 } }
+				}
+			}
+		}
+		custom_tooltip = { text = curse_cure_love_tt }
+		hidden_tooltip = {
+			random_list = {
+				70 = { set_character_flag = curse_cure_lifted }
+				30 = { set_character_flag = curse_cure_failed }
+			}
+			character_event = { id = curse.51 days = 10 }
+		}
+		ai_chance = { factor = 80 }
+	}
+	option = { # Confront whoever cast it
+		name = EVTOPTDcurse.50
+		trigger = {
+			event_target:curse_author = { always = yes }
+			event_target:cursed_one = { has_opinion_modifier = { who = event_target:curse_author modifier = opinion_cursed_me } }
+		}
+		custom_tooltip = { text = curse_cure_confront_tt }
+		hidden_tooltip = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 prestige = 1000 }
+					modifier = { factor = 1.5 event_target:curse_author = { NOT = { prestige = 500 } } }
+					set_character_flag = curse_cure_lifted
+					event_target:curse_author = { prestige = -100 }
+				}
+				50 = { set_character_flag = curse_cure_failed }
+			}
+			character_event = { id = curse.51 days = 10 }
+		}
+		ai_chance = { factor = 30 }
+	}
+	option = { # Pilgrimage to the Temple of Melitele
+		name = EVTOPTEcurse.50
+		trigger = { piety = 100 }
+		piety = -100
+		custom_tooltip = { text = curse_cure_pilgrimage_tt }
+		hidden_tooltip = {
+			random_list = {
+				30 = {
+					modifier = { factor = 1.5 religion = melitele }
+					set_character_flag = curse_cure_lifted
+				}
+				70 = { set_character_flag = curse_cure_failed }
+			}
+			character_event = { id = curse.51 days = 30 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = { # Not now
+		name = EVTOPTFcurse.50
+		ai_chance = { factor = 5 }
+	}
+}
+# Result of the cure
+character_event = {
+	id = curse.51
+	desc = {
+		trigger = { has_character_flag = curse_cure_lifted }
+		text = EVTDESCcurse.51_lifted
+	}
+	desc = {
+		trigger = { has_character_flag = curse_cure_failed }
+		text = EVTDESCcurse.51_failed
+	}
+	desc = {
+		trigger = { has_character_flag = curse_cure_backlash }
+		text = EVTDESCcurse.51_backlash
+	}
+	picture = GFX_evt_recovery
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.51
+		if = {
+			limit = { has_character_flag = curse_cure_lifted }
+			event_target:cursed_one = {
+				curse_lifted_effect = yes
+				if = {
+					limit = { NOT = { character = ROOT } }
+					opinion = { modifier = opinion_lifted_my_curse who = ROOT }
+				}
+			}
+		}
+		clr_character_flag = curse_cure_lifted
+		clr_character_flag = curse_cure_failed
+		clr_character_flag = curse_cure_backlash
+	}
+}
+
+# The toad seeks a kiss (decision toad_seek_a_kiss)
+character_event = {
+	id = curse.55
+	desc = {
+		trigger = { has_character_flag = toad_kiss_worked }
+		text = EVTDESCcurse.55_worked
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = toad_kiss_worked } }
+		text = EVTDESCcurse.55_failed
+	}
+	picture = GFX_evt_lovers
+
+	is_triggered_only = yes
+
+	immediate = {
+		random = {
+			chance = 15
+			set_character_flag = toad_kiss_worked
+		}
+	}
+
+	option = {
+		name = EVTOPTAcurse.55
+		if = {
+			limit = { has_character_flag = toad_kiss_worked }
+			curse_lifted_effect = yes
+		}
+		if = {
+			limit = { NOT = { has_character_flag = toad_kiss_worked } }
+			prestige = -15
+		}
+		clr_character_flag = toad_kiss_worked
+	}
+}
+
+##########################################################################
+# The curse of the dying (on_death): ROOT dies, the killer may be cursed
+##########################################################################
+character_event = {
+	id = curse.60
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		killer = {
+			always = yes
+			NOT = { character = ROOT }
+			NOT = { culture = wilderness }
+			NOT = { has_curse_trigger = yes }
+		}
+	}
+
+	option = {
+		name = OK
+		random_list = {
+			4 = {
+				modifier = { factor = 6 is_sorcerer_trigger = yes }
+				modifier = { factor = 6 trait = druid }
+				modifier = { factor = 8 trait = hedge_witch }
+				modifier = { factor = 4 trait = hedge_witch killer = { has_character_flag = witch_has_my_hair } }
+				modifier = { factor = 3 killer = { is_close_relative = ROOT } }
+				modifier = { factor = 2 religion = druidic }
+				killer = {
+					random_list = {
+						45 = { add_trait = curse_hexed }
+						30 = { add_trait = cursed }
+						20 = { add_trait = curse_withered }
+						5 = { add_trait = curse_lycanthropy }
+					}
+					if = {
+						limit = { ai = no }
+						character_event = { id = curse.61 }
+					}
+				}
+			}
+			96 = { clr_character_flag = curse_no_op }
+		}
+	}
+}
+# Killer - the dying curse. FROM is the dead
+character_event = {
+	id = curse.61
+	desc = EVTDESCcurse.61
+	picture = GFX_evt_death
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse.61
+	}
+}

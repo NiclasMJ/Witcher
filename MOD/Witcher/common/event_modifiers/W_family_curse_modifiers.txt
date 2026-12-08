@@ -1,0 +1,11 @@
+# W_family_curse_events
+fcurse_barren_blood = {
+	icon = 31
+	fertility = -0.4
+}
+fcurse_atoning = {
+	icon = 9
+	stewardship = -1
+	diplomacy = 1
+	monthly_character_piety = 0.5
+}

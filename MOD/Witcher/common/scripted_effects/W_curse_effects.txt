@@ -1,0 +1,89 @@
+# Character scope: lift every curse
+curse_lift_all_effect = {
+	remove_trait = curse_lycanthropy
+	remove_trait = lycanthrope_wolf_form
+	remove_trait = curse_beast
+	remove_trait = curse_toad
+	remove_trait = curse_striga
+	remove_trait = curse_hexed
+	remove_trait = curse_withered
+	remove_trait = curse_heart_of_stone
+	remove_trait = cursed
+	clr_character_flag = lycanthrope_exposed
+	clr_character_flag = lycanthrope_chained
+	remove_character_modifier = embraced_the_wolf
+	remove_character_modifier = hidden_beast
+}
+
+# Ruler scope: who casts the curse - self, the court mage or a court witch. Saves event_target:curse_caster
+curse_pick_caster_effect = {
+	if = {
+		limit = { can_cast_curse_trigger = yes }
+		save_event_target_as = curse_caster
+	}
+	else_if = {
+		limit = { job_mage = { can_cast_curse_trigger = yes } }
+		job_mage = { save_event_target_as = curse_caster }
+	}
+	else = {
+		random_courtier = {
+			limit = {
+				trait = hedge_witch
+				can_cast_curse_trigger = yes
+			}
+			save_event_target_as = curse_caster
+		}
+	}
+}
+
+# Character scope (the victim): apply the chosen curse (flags on event_target:curse_commissioner)
+curse_apply_chosen_effect = {
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_hexed } }
+		add_trait = curse_hexed
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_withered } }
+		add_trait = curse_withered
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_misfortune } }
+		add_trait = cursed
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_beast } }
+		add_trait = curse_beast
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_toad } }
+		add_trait = curse_toad
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_lycanthropy } }
+		add_trait = curse_lycanthropy
+	}
+	if = {
+		limit = { event_target:curse_commissioner = { has_character_flag = curse_choice_striga } }
+		add_trait = curse_striga
+	}
+}
+
+curse_clear_choice_effect = {
+	clr_character_flag = curse_choice_hexed
+	clr_character_flag = curse_choice_withered
+	clr_character_flag = curse_choice_misfortune
+	clr_character_flag = curse_choice_beast
+	clr_character_flag = curse_choice_toad
+	clr_character_flag = curse_choice_lycanthropy
+	clr_character_flag = curse_choice_striga
+}
+
+# Character scope (the cursed one): the curse is broken, by whoever ROOT is
+curse_lifted_effect = {
+	curse_lift_all_effect = yes
+	add_trait = stressed
+	any_playable_ruler = {
+		limit = { has_opinion_modifier = { who = PREV modifier = opinion_i_cursed_them } }
+		remove_opinion = { modifier = opinion_i_cursed_them who = PREV }
+	}
+}

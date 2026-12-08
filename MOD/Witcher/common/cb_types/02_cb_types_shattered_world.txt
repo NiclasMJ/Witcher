@@ -47,6 +47,7 @@ shattered_world_county_conquest = {
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 
@@ -280,6 +281,7 @@ shattered_invasion = {
 	sort_priority = 1100
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		

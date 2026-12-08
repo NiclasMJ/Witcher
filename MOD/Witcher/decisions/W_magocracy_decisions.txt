@@ -1,0 +1,101 @@
+decisions = {
+	magocracy_take_apprentice = {
+		only_rulers = yes
+
+		potential = {
+			government = magocracy_government
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			wealth = 50
+			custom_tooltip = {
+				text = magocracy_no_apprentice_tt
+				NOT = { any_courtier = { has_character_flag = magocracy_apprentice } }
+			}
+		}
+		effect = {
+			wealth = -50
+			custom_tooltip = { text = magocracy_take_apprentice_tt }
+			hidden_tooltip = {
+				create_character = {
+					random_traits = yes
+					dynasty = random
+					culture = ROOT
+					religion = ROOT
+					age = 16
+					trait = adept
+				}
+				new_character = {
+					set_character_flag = magocracy_apprentice
+					set_character_flag = magocracy_apprentice_training
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { wealth = 100 } }
+		}
+	}
+
+	magocracy_conduct_research = {
+		only_rulers = yes
+
+		potential = {
+			government = magocracy_government
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 40
+			custom_tooltip = {
+				text = magocracy_not_researching_tt
+				NOT = { has_character_modifier = magocracy_researching }
+			}
+		}
+		effect = {
+			wealth = -40
+			custom_tooltip = { text = magocracy_conduct_research_tt }
+			hidden_tooltip = { character_event = { id = magocracy.60 } }
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 NOT = { wealth = 80 } }
+		}
+	}
+}
+
+targetted_decisions = {
+	magocracy_name_apprentice = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			government = magocracy_government
+		}
+		potential = {
+			magocracy_successor_candidate_trigger = yes
+			NOT = { has_character_flag = magocracy_apprentice }
+		}
+		allow = {
+			FROM = { prisoner = no }
+		}
+		effect = {
+			FROM = {
+				any_courtier = {
+					limit = { has_character_flag = magocracy_apprentice }
+					clr_character_flag = magocracy_apprentice
+				}
+			}
+			set_character_flag = magocracy_apprentice
+			opinion = { modifier = opinion_magocracy_master who = FROM }
+			custom_tooltip = { text = magocracy_name_apprentice_tt }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 FROM = { any_courtier = { has_character_flag = magocracy_apprentice } } }
+		}
+	}
+}

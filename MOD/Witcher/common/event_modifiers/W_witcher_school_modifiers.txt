@@ -1,0 +1,13 @@
+# W_witcher_school_events
+# Survived the mutations, waiting to graduate as a witcher
+trial_of_grasses_survivor = {
+	icon = 14
+	health = 1
+	fertility = -0.9
+}
+# A girl claimed by the Law of Surprise, bound to a witcher by destiny
+child_of_destiny = {
+	icon = 14
+	diplomacy = 1
+	learning = 1
+}

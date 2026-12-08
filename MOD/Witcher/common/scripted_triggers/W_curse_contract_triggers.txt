@@ -1,0 +1,88 @@
+# Character scope (the cursed): which kind of curse contract this is. Exclusive, in this order
+cc_type_family_trigger = {
+	has_character_modifier = family_curse_contract_posted
+}
+cc_type_striga_trigger = {
+	NOT = { has_character_modifier = family_curse_contract_posted }
+	trait = curse_striga
+}
+cc_type_wolf_trigger = {
+	NOT = { has_character_modifier = family_curse_contract_posted }
+	NOT = { trait = curse_striga }
+	trait = curse_lycanthropy
+}
+cc_type_beast_trigger = {
+	NOT = { has_character_modifier = family_curse_contract_posted }
+	NOT = { trait = curse_striga }
+	NOT = { trait = curse_lycanthropy }
+	trait = curse_beast
+}
+cc_type_toad_trigger = {
+	NOT = { has_character_modifier = family_curse_contract_posted }
+	NOT = { trait = curse_striga }
+	NOT = { trait = curse_lycanthropy }
+	NOT = { trait = curse_beast }
+	trait = curse_toad
+}
+cc_type_hex_trigger = {
+	NOT = { has_character_modifier = family_curse_contract_posted }
+	NOT = { trait = curse_striga }
+	NOT = { trait = curse_lycanthropy }
+	NOT = { trait = curse_beast }
+	NOT = { trait = curse_toad }
+	OR = {
+		trait = curse_hexed
+		trait = curse_withered
+		trait = cursed
+	}
+}
+# Character scope: a curse a witcher can lift (lycanthropy only once it is known - see the decisions)
+cc_liftable_trigger = {
+	OR = {
+		trait = curse_striga
+		trait = curse_beast
+		trait = curse_toad
+		trait = curse_hexed
+		trait = curse_withered
+		trait = cursed
+	}
+}
+# Character scope: an open curse contract
+cc_open_contract_trigger = {
+	OR = {
+		has_character_modifier = curse_contract_posted
+		has_character_modifier = family_curse_contract_posted
+	}
+	NOT = { has_character_flag = cc_in_progress }
+}
+# Character scope: an AI witcher free to take a curse contract
+cc_available_witcher_trigger = {
+	trait = witcher
+	ai = yes
+	is_adult = yes
+	prisoner = no
+	in_command = no
+	NOT = { trait = incapable }
+	NOT = { trait = wounded }
+	NOT = { has_character_flag = cc_busy }
+	NOT = { has_character_flag = school_witcher_on_path }
+}
+# Witcher scope: the cursed can be killed instead (event_target:cc_cursed)
+cc_can_kill_trigger = {
+	event_target:cc_cursed = {
+		OR = {
+			cc_type_striga_trigger = yes
+			cc_type_wolf_trigger = yes
+		}
+	}
+}
+# Witcher scope: a sorcerer can help (event_target:cc_cursed)
+cc_can_use_sorcery_trigger = {
+	event_target:cc_cursed = {
+		OR = {
+			cc_type_beast_trigger = yes
+			cc_type_toad_trigger = yes
+			cc_type_hex_trigger = yes
+		}
+	}
+}

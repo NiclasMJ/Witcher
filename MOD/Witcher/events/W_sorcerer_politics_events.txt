@@ -1,0 +1,973 @@
+namespace = chapter
+
+##########################################################################
+# Sorcerer politics: the Chapter of Sorcerers, the Lodge of Sorceresses, witch hunts
+#
+# 10-12 : Brotherhood promotions, election of the Head of the Chapter
+# 20-24 : Conclave of the Chapter and its edicts
+# 40-45 : witch hunts
+# 60-65 : the Lodge of Sorceresses at court
+# 70-72 : Lodge recruitment, election, promotions
+# 80-82 : a coup in the Chapter
+##########################################################################
+
+##########################################################################
+# Brotherhood of Sorcerers - promotions
+# Master: 400 standing, 5 years at rank. Chapter: 1000 standing, 10 years at rank, 12 seats.
+##########################################################################
+character_event = {
+	id = chapter.10
+
+	hide_window = yes
+
+	min_age = 20
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = brotherhood_of_sorcerers
+		OR = {
+			AND = {
+				society_rank == 1
+				society_currency >= 400
+				days_at_current_society_rank >= 1825
+			}
+			AND = {
+				society_rank == 2
+				society_currency >= 1000
+				days_at_current_society_rank >= 3650
+				society = {
+					NOT = { any_society_member = { count = 12 society_rank == 3 } }
+				}
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 12
+		modifier = { factor = 0.7 learning = 20 }
+		modifier = { factor = 0.7 trait = ambitious }
+		modifier = { factor = 1.5 trait = content }
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { society_rank == 1 }
+			change_society_currency = -400
+		}
+		else = {
+			change_society_currency = -1000
+		}
+		society_rank_up = 1
+	}
+}
+
+# A Chapter member is elected Head of the Chapter when the seat is empty
+character_event = {
+	id = chapter.11
+
+	hide_window = yes
+
+	min_age = 20
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = brotherhood_of_sorcerers
+		society_rank == 3
+		society = {
+			NOT = { any_society_member = { society_rank == 4 } }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 3
+		modifier = { factor = 0.5 learning = 20 }
+		modifier = { factor = 0.5 learning = 25 }
+		modifier = { factor = 0.7 trait = ambitious }
+		modifier = { factor = 0.7 diplomacy = 15 }
+		modifier = { factor = 2 trait = content }
+		modifier = { factor = 2 trait = shy }
+	}
+
+	option = {
+		name = OK
+		society_rank_up = 1
+		any_playable_ruler = {
+			limit = {
+				ai = no
+				job_mage = { always = yes }
+			}
+			character_event = { id = chapter.12 }
+		}
+	}
+}
+
+# Players with a court mage - a new Head of the Chapter. FROM is the new Head
+character_event = {
+	id = chapter.12
+	desc = EVTDESCchapter.12
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.12
+	}
+}
+
+##########################################################################
+# Conclave of the Chapter
+# The Head of the Chapter convenes the Chapter every few years. The Chapter issues one edict:
+# - Neutrality: no battle or siege spells for 5 years (except Nilfgaard's mages)
+# - Sanctions against a ruler hunting sorcerers
+# - A call for donations to the academies
+##########################################################################
+character_event = {
+	id = chapter.20
+
+	hide_window = yes
+
+	min_age = 20
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = brotherhood_of_sorcerers
+		society_rank == 4
+		OR = {
+			NOT = { has_global_flag = chapter_conclave_held }
+			had_global_flag = { flag = chapter_conclave_held days = 1825 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+	}
+
+	option = {
+		name = OK
+		clr_global_flag = chapter_conclave_held
+		set_global_flag = chapter_conclave_held
+		random_list = {
+			40 = { # Neutrality
+				modifier = { factor = 0 has_global_flag = chapter_edict_neutrality }
+				set_global_flag = chapter_edict_neutrality
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						job_mage = { always = yes }
+					}
+					character_event = { id = chapter.21 }
+				}
+			}
+			60 = { # Sanctions
+				modifier = {
+					factor = 0
+					NOT = {
+						any_playable_ruler = {
+							has_character_modifier = witch_hunts
+							NOT = { has_character_modifier = chapter_sanctions }
+						}
+					}
+				}
+				random_playable_ruler = {
+					limit = {
+						has_character_modifier = witch_hunts
+						NOT = { has_character_modifier = chapter_sanctions }
+					}
+					preferred_limit = { independent = yes }
+					add_character_modifier = { name = chapter_sanctions duration = 1825 }
+					brotherhood_sanctions_effect = yes
+					if = {
+						limit = { job_mage = { is_sorcerer_trigger = yes } }
+						dismiss_sorcerer_court_mage_effect = yes
+					}
+					character_event = { id = chapter.22 }
+				}
+			}
+			40 = { # Donations for the academies
+				any_independent_ruler = {
+					limit = {
+						job_mage = { always = yes }
+						NOT = { has_character_modifier = witch_hunts }
+						NOT = { culture = wilderness }
+					}
+					character_event = { id = chapter.23 }
+				}
+			}
+		}
+	}
+}
+# Players with a court mage - Neutrality edict. FROM is the Head of the Chapter
+character_event = {
+	id = chapter.21
+	desc = EVTDESCchapter.21
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.21
+	}
+}
+# Ruler - Sanctioned by the Chapter. FROM is the Head of the Chapter
+character_event = {
+	id = chapter.22
+	desc = EVTDESCchapter.22
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.22
+	}
+}
+# Independent ruler - The Chapter asks for a donation. FROM is the Head of the Chapter
+character_event = {
+	id = chapter.23
+	desc = EVTDESCchapter.23
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = { # Donate
+		name = EVTOPTAchapter.23
+		trigger = { wealth = 50 }
+		wealth = -50
+		add_character_modifier = { name = chapter_favour duration = 1825 }
+		hidden_tooltip = { brotherhood_favour_effect = yes }
+		custom_tooltip = { text = chapter_favour_opinion_tt }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { scaled_wealth = 1.0 } }
+			modifier = { factor = 2 trait = charitable }
+			modifier = { factor = 0.2 trait = greedy }
+			modifier = { factor = 0.3 religion = eternal_fire }
+		}
+	}
+	option = { # Refuse
+		name = EVTOPTBchapter.23
+		job_mage = { opinion = { modifier = opinion_refused_lodge who = ROOT } }
+		ai_chance = { factor = 60 }
+	}
+}
+# Neutrality edict expires after 5 years
+character_event = {
+	id = chapter.24
+
+	hide_window = yes
+
+	trigger = {
+		society_member_of = brotherhood_of_sorcerers
+		society_rank == 4
+		had_global_flag = { flag = chapter_edict_neutrality days = 1825 }
+	}
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = OK
+		clr_global_flag = chapter_edict_neutrality
+	}
+}
+
+##########################################################################
+# Witch hunts
+# A ruler who proclaimed a witch hunt (decision) has the modifier witch_hunts.
+##########################################################################
+# Sorcerer in a witch hunting realm - flees or is caught
+character_event = {
+	id = chapter.40
+
+	hide_window = yes
+
+	min_age = 16
+	prisoner = no
+
+	trigger = {
+		is_sorcerer_trigger = yes
+		is_ruler = no
+		NOT = { culture = wilderness }
+		OR = {
+			liege = { has_character_modifier = witch_hunts }
+			top_liege = { has_character_modifier = witch_hunts }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 90
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { liege = { has_character_modifier = witch_hunts } }
+			liege = { save_event_target_as = witch_hunter }
+		}
+		else = {
+			top_liege = { save_event_target_as = witch_hunter }
+		}
+		random_list = {
+			60 = { # Flees
+				modifier = { factor = 1.5 intrigue = 12 }
+				modifier = { factor = 1.5 society_member_of = lodge_of_sorceresses }
+				if = {
+					limit = { has_job_title = job_mage }
+					remove_title = job_mage
+				}
+				random_independent_ruler = {
+					limit = {
+						NOT = { has_character_modifier = witch_hunts }
+						NOT = { culture = wilderness }
+						NOT = { religion = eternal_fire }
+						is_landed = yes
+					}
+					preferred_limit = {
+						location = { region = world_the_north }
+					}
+					reverse_banish = ROOT
+				}
+				event_target:witch_hunter = {
+					if = {
+						limit = { ai = no }
+						character_event = { id = chapter.41 }
+					}
+				}
+			}
+			40 = { # Caught
+				imprison = event_target:witch_hunter
+				event_target:witch_hunter = { character_event = { id = chapter.42 } }
+			}
+		}
+	}
+}
+# Witch hunter - The sorcerer fled. FROM is the sorcerer
+character_event = {
+	id = chapter.41
+	desc = EVTDESCchapter.41
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.41
+	}
+}
+# Witch hunter - A sorcerer was caught. FROM is the sorcerer
+character_event = {
+	id = chapter.42
+	desc = EVTDESCchapter.42
+	picture = GFX_evt_witch_burning
+
+	is_triggered_only = yes
+
+	option = { # Burn at the stake
+		name = EVTOPTAchapter.42
+		piety = 50
+		set_character_flag = burned_a_sorcerer
+		hidden_tooltip = { brotherhood_burned_sorcerer_effect = yes }
+		custom_tooltip = { text = burned_sorcerer_tt }
+		FROM = {
+			death = {
+				death_reason = death_execution_burning
+				killer = ROOT
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = cruel }
+			modifier = { factor = 0.2 trait = kind }
+		}
+	}
+	option = { # Keep in the dungeon
+		name = EVTOPTBchapter.42
+		ai_chance = { factor = 40 }
+	}
+	option = { # Let go
+		name = EVTOPTCchapter.42
+		piety = -25
+		FROM = {
+			banish = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3 trait = kind }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}
+# Witch hunter who burned sorcerers - a sorceress comes for revenge
+character_event = {
+	id = chapter.45
+	desc = EVTDESCchapter.45
+	picture = GFX_evt_shadow
+
+	min_age = 16
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		has_character_modifier = witch_hunts
+		has_character_flag = burned_a_sorcerer
+		is_sorcerer_trigger = no
+		OR = {
+			NOT = { has_character_flag = sorceress_revenge_survived }
+			had_character_flag = { flag = sorceress_revenge_survived days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 120
+		modifier = { factor = 0.6 has_character_modifier = chapter_sanctions }
+		modifier = { factor = 0.6 has_character_modifier = lodge_displeasure }
+		modifier = { factor = 0.7 independent = yes }
+		modifier = { factor = 2 any_courtier = { trait = witcher } }
+	}
+
+	immediate = {
+		clr_character_flag = sorceress_revenge_survived
+	}
+
+	option = { # Call the guards
+		name = EVTOPTAchapter.45
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 intrigue = 15 }
+				modifier = { factor = 1.5 job_spymaster = { intrigue = 15 } }
+				modifier = { factor = 2 any_courtier = { trait = witcher prisoner = no } }
+				modifier = { factor = 1.3 trait = brave }
+				modifier = { factor = 1000 has_character_modifier = protection_spell }
+				set_character_flag = sorceress_revenge_survived
+				add_trait = wounded
+				custom_tooltip = { text = sorceress_revenge_survived_tt }
+			}
+			50 = {
+				custom_tooltip = { text = sorceress_revenge_killed_tt }
+				death = { death_reason = death_murder }
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = { # Promise to end the hunts
+		name = EVTOPTBchapter.45
+		trigger = { NOT = { trait = zealous } }
+		remove_character_modifier = witch_hunts
+		clr_character_flag = burned_a_sorcerer
+		clr_character_flag = proclaimed_witch_hunt
+		set_character_flag = sorceress_revenge_survived
+		prestige = -100
+		piety = -100
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = craven } }
+	}
+}
+
+##########################################################################
+# The Lodge of Sorceresses at court
+##########################################################################
+# Ruler - The court sorceress brings a request from the Lodge
+character_event = {
+	id = chapter.60
+	desc = {
+		trigger = { has_character_flag = lodge_agenda_funding }
+		text = EVTDESCchapter.60_funding
+	}
+	desc = {
+		trigger = { has_character_flag = lodge_agenda_meeting }
+		text = EVTDESCchapter.60_meeting
+	}
+	picture = GFX_evt_spymaster
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		has_lodge_court_mage_trigger = yes
+		NOT = { has_character_modifier = witch_hunts }
+		NOT = { has_character_modifier = lodge_favour }
+		NOT = { society_member_of = lodge_of_sorceresses }
+	}
+
+	mean_time_to_happen = {
+		months = 48
+		modifier = { factor = 0.7 independent = yes }
+		modifier = { factor = 0.7 higher_tier_than = DUKE }
+	}
+
+	immediate = {
+		job_mage = { save_event_target_as = lodge_sorceress }
+		random_list = {
+			50 = { set_character_flag = lodge_agenda_funding }
+			50 = { set_character_flag = lodge_agenda_meeting }
+		}
+	}
+
+	option = { # Funding: pay
+		name = EVTOPTAchapter.60
+		trigger = {
+			has_character_flag = lodge_agenda_funding
+			wealth = 75
+		}
+		wealth = -75
+		add_character_modifier = { name = lodge_favour duration = 1825 }
+		event_target:lodge_sorceress = { opinion = { modifier = opinion_supported_lodge who = ROOT } }
+		clr_character_flag = lodge_agenda_funding
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { scaled_wealth = 1.0 } }
+			modifier = { factor = 0.2 trait = greedy }
+		}
+	}
+	option = { # Meeting: host
+		name = EVTOPTBchapter.60
+		trigger = { has_character_flag = lodge_agenda_meeting }
+		add_character_modifier = { name = lodge_favour duration = 1825 }
+		event_target:lodge_sorceress = { opinion = { modifier = opinion_supported_lodge who = ROOT } }
+		random = {
+			chance = 25
+			piety = -50
+		}
+		custom_tooltip = { text = lodge_meeting_rumours_tt }
+		clr_character_flag = lodge_agenda_meeting
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0.2 trait = zealous }
+		}
+	}
+	option = { # Refuse
+		name = EVTOPTCchapter.60
+		add_character_modifier = { name = lodge_displeasure duration = 1825 }
+		event_target:lodge_sorceress = { opinion = { modifier = opinion_refused_lodge who = ROOT } }
+		clr_character_flag = lodge_agenda_funding
+		clr_character_flag = lodge_agenda_meeting
+		ai_chance = { factor = 30 }
+	}
+}
+# Ruler - The spymaster discovers the Lodge
+character_event = {
+	id = chapter.65
+	desc = EVTDESCchapter.65
+	picture = GFX_evt_spymaster
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		has_lodge_court_mage_trigger = yes
+		NOT = { has_character_flag = discovered_the_lodge }
+		NOT = { society_member_of = lodge_of_sorceresses }
+		job_spymaster = { always = yes }
+	}
+
+	mean_time_to_happen = {
+		months = 120
+		modifier = { factor = 0.5 job_spymaster = { intrigue = 15 } }
+		modifier = { factor = 0.7 job_spymaster = { intrigue = 20 } }
+		modifier = { factor = 0.7 trait = paranoid }
+	}
+
+	immediate = {
+		set_character_flag = discovered_the_lodge
+		job_mage = { save_event_target_as = lodge_sorceress }
+	}
+
+	option = { # Dismiss her
+		name = EVTOPTAchapter.65
+		event_target:lodge_sorceress = {
+			opinion = { modifier = opinion_lodge_exposed who = ROOT }
+			remove_title = job_mage
+			banish = yes
+		}
+		add_character_modifier = { name = lodge_displeasure duration = 3650 }
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = paranoid }
+			modifier = { factor = 2 religion = eternal_fire }
+		}
+	}
+	option = { # Keep quiet
+		name = EVTOPTBchapter.65
+		ai_chance = { factor = 40 }
+	}
+	option = { # Blackmail her
+		name = EVTOPTCchapter.65
+		wealth = 50
+		event_target:lodge_sorceress = { opinion = { modifier = opinion_lodge_blackmail who = ROOT } }
+		random = {
+			chance = 30
+			add_character_modifier = { name = lodge_displeasure duration = 3650 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = deceitful }
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 0 trait = honest }
+		}
+	}
+}
+
+##########################################################################
+# Sorcerer society membership: sorceresses belong to the Lodge, sorcerers to the Brotherhood.
+# 73/74 run on game start and load (on_startup), 75/76 catch new sorcerers over time.
+# Sorcerers in other societies (secret cults) are left alone.
+##########################################################################
+character_event = {
+	id = chapter.73
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_female = yes
+		is_sorcerer_trigger = yes
+		is_adult = yes
+		NOT = { culture = wilderness }
+		NOT = { society_member_of = lodge_of_sorceresses }
+		OR = {
+			is_in_society = no
+			society_member_of = brotherhood_of_sorcerers
+			society_member_of = hermetics
+		}
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { is_in_society = yes }
+			leave_society = yes
+		}
+		join_society = lodge_of_sorceresses
+	}
+}
+
+character_event = {
+	id = chapter.74
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_female = no
+		is_sorcerer_trigger = yes
+		is_adult = yes
+		NOT = { culture = wilderness }
+		NOT = { society_member_of = brotherhood_of_sorcerers }
+		OR = {
+			is_in_society = no
+			society_member_of = lodge_of_sorceresses
+			society_member_of = hermetics
+		}
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { is_in_society = yes }
+			leave_society = yes
+		}
+		join_society = brotherhood_of_sorcerers
+	}
+}
+
+character_event = {
+	id = chapter.75
+
+	hide_window = yes
+
+	trigger = {
+		is_female = yes
+		is_sorcerer_trigger = yes
+		is_adult = yes
+		NOT = { culture = wilderness }
+		NOT = { society_member_of = lodge_of_sorceresses }
+		OR = {
+			is_in_society = no
+			society_member_of = brotherhood_of_sorcerers
+			society_member_of = hermetics
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { is_in_society = yes }
+			leave_society = yes
+		}
+		join_society = lodge_of_sorceresses
+	}
+}
+
+character_event = {
+	id = chapter.76
+
+	hide_window = yes
+
+	trigger = {
+		is_female = no
+		is_sorcerer_trigger = yes
+		is_adult = yes
+		NOT = { culture = wilderness }
+		NOT = { society_member_of = brotherhood_of_sorcerers }
+		OR = {
+			is_in_society = no
+			society_member_of = lodge_of_sorceresses
+			society_member_of = hermetics
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { is_in_society = yes }
+			leave_society = yes
+		}
+		join_society = brotherhood_of_sorcerers
+	}
+}
+
+
+##########################################################################
+# Lodge of Sorceresses - election and promotions
+##########################################################################
+character_event = {
+	id = chapter.71
+
+	hide_window = yes
+
+	min_age = 20
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = lodge_of_sorceresses
+		society_rank == 3
+		society = {
+			NOT = { any_society_member = { society_rank == 4 } }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 3
+		modifier = { factor = 0.5 learning = 20 }
+		modifier = { factor = 0.5 learning = 25 }
+		modifier = { factor = 0.7 trait = ambitious }
+		modifier = { factor = 0.7 diplomacy = 15 }
+		modifier = { factor = 2 trait = content }
+		modifier = { factor = 2 trait = shy }
+	}
+
+	option = {
+		name = OK
+		society_rank_up = 1
+	}
+}
+
+character_event = {
+	id = chapter.72
+
+	hide_window = yes
+
+	min_age = 20
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = lodge_of_sorceresses
+		OR = {
+			AND = {
+				society_rank == 1
+				society_currency >= 300
+				days_at_current_society_rank >= 1825
+			}
+			AND = {
+				society_rank == 2
+				society_currency >= 800
+				days_at_current_society_rank >= 3650
+				society = {
+					NOT = { any_society_member = { count = 12 society_rank == 3 } }
+				}
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 12
+		modifier = { factor = 0.7 learning = 20 }
+		modifier = { factor = 0.7 trait = ambitious }
+		modifier = { factor = 1.5 trait = content }
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { society_rank == 1 }
+			change_society_currency = -300
+		}
+		else = {
+			change_society_currency = -800
+		}
+		society_rank_up = 1
+	}
+}
+
+
+##########################################################################
+# A coup in the Chapter
+# An ambitious Chapter member in the service of Nilfgaard tries to seize the Chapter,
+# as Vilgefortz did on Thanedd. At most once every 50 years.
+##########################################################################
+character_event = {
+	id = chapter.80
+
+	hide_window = yes
+
+	min_age = 30
+	capable_only = yes
+	prisoner = no
+
+	trigger = {
+		society_member_of = brotherhood_of_sorcerers
+		society_rank == 3
+		OR = {
+			trait = ambitious
+			trait = deceitful
+		}
+		top_liege = { has_landed_title = e_nilfgaard }
+		society = {
+			any_society_member = {
+				society_rank == 4
+				NOT = { top_liege = { has_landed_title = e_nilfgaard } }
+			}
+		}
+		OR = {
+			NOT = { has_global_flag = chapter_coup }
+			had_global_flag = { flag = chapter_coup days = 18250 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 240
+		modifier = { factor = 0.5 trait = ambitious trait = deceitful }
+		modifier = { factor = 0.7 intrigue = 15 }
+	}
+
+	option = {
+		name = OK
+		clr_global_flag = chapter_coup
+		set_global_flag = chapter_coup
+		save_event_target_as = coup_leader
+		society = {
+			random_society_member = {
+				limit = { society_rank == 4 }
+				save_event_target_as = chapter_head
+			}
+		}
+		random_list = {
+			50 = { # The coup succeeds
+				modifier = { factor = 1.5 intrigue = 15 }
+				modifier = { factor = 0.7 event_target:chapter_head = { intrigue = 15 } }
+				event_target:chapter_head = {
+					random_list = {
+						50 = { death = { death_reason = death_murder killer = event_target:coup_leader } }
+						50 = {
+							society_rank_down = 1
+							banish = yes
+						}
+					}
+				}
+				society = {
+					any_society_member = {
+						limit = {
+							society_rank == 3
+							NOT = { character = event_target:coup_leader }
+							NOT = { top_liege = { has_landed_title = e_nilfgaard } }
+						}
+						random = {
+							chance = 30
+							death = { death_reason = death_murder killer = event_target:coup_leader }
+						}
+					}
+				}
+				society_rank_up = 1
+				e_nilfgaard = {
+					holder_scope = {
+						add_character_modifier = { name = chapter_favour duration = 3650 }
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						OR = {
+							job_mage = { always = yes }
+							has_landed_title = e_nilfgaard
+							independent = yes
+						}
+					}
+					character_event = { id = chapter.81 }
+				}
+			}
+			50 = { # The coup fails
+				add_character_modifier = { name = thanedd_traitor duration = -1 }
+				society_rank_down = 1
+				if = {
+					limit = { has_job_title = job_mage }
+					remove_title = job_mage
+				}
+				e_nilfgaard = {
+					holder_scope = { reverse_banish = event_target:coup_leader }
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						OR = {
+							job_mage = { always = yes }
+							has_landed_title = e_nilfgaard
+							independent = yes
+						}
+					}
+					character_event = { id = chapter.82 }
+				}
+			}
+		}
+	}
+}
+# Players - The coup succeeded. FROM is the coup leader
+character_event = {
+	id = chapter.81
+	desc = EVTDESCchapter.81
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.81
+	}
+}
+# Players - The coup failed. FROM is the coup leader
+character_event = {
+	id = chapter.82
+	desc = EVTDESCchapter.82
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAchapter.82
+	}
+}

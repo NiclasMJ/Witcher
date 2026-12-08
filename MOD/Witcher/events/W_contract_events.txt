@@ -1,0 +1,803 @@
+namespace = contract
+
+##########################################################################
+# Witcher contracts
+#
+# 1-7   : new monster infestations appearing in provinces
+# 100   : a witcher takes on a posted contract
+# 101   : contract fulfilled (province)
+# 102   : contract fulfilled - the ruler decides how to pay (ruler)
+# 110   : witcher wounded
+# 111   : witcher maimed
+# 112   : witcher killed
+# 200   : ruler is asked to post a contract
+#
+# Scope notes: FROM is the ROOT of the event that fired the event. In 102:
+# ROOT = ruler, FROM = province, FROMFROM = witcher
+##########################################################################
+
+##########################################################################
+# Monsters appear
+##########################################################################
+
+# Griffins
+province_event = {
+	id = contract.1
+	desc = EVTDESCcontract.1
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = mountain
+				terrain = hills
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = griffins duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.1
+	}
+}
+
+# Leshens
+province_event = {
+	id = contract.2
+	desc = EVTDESCcontract.2
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		terrain = forest
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = leshens duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.2
+	}
+}
+
+# Endregas
+province_event = {
+	id = contract.3
+	desc = EVTDESCcontract.3
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = forest
+				terrain = plains
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = endregas duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.3
+	}
+}
+
+# Strigas
+province_event = {
+	id = contract.4
+	desc = EVTDESCcontract.4
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = plains
+				terrain = farmlands
+				terrain = forest
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = strigas duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.4
+	}
+}
+
+# Ghouls
+province_event = {
+	id = contract.5
+	desc = EVTDESCcontract.5
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = plains
+				terrain = farmlands
+				terrain = hills
+				terrain = marsh
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		modifier = { factor = 0.3 owner = { war = yes } }
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = ghouls duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.5
+	}
+}
+
+# Basilisks
+province_event = {
+	id = contract.6
+	desc = EVTDESCcontract.6
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = hills
+				terrain = mountain
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = basilisks duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.6
+	}
+}
+
+# Noonwraiths
+province_event = {
+	id = contract.7
+	desc = EVTDESCcontract.7
+	picture = GFX_evt_bloody_man
+	
+	trigger = {
+		owner = { NOT = { culture = wilderness } }
+		NOT = { terrain = magic_tower }
+		OR = {
+				terrain = plains
+				terrain = farmlands
+				terrain = steppe
+			}
+		NOT = { has_monster_infestation_trigger = yes }
+		NOT = { has_province_modifier = monster_purge }
+	}
+	
+	mean_time_to_happen = {
+		months = 3000
+		# Stewardship
+		modifier = { factor = 1.1 owner = { stewardship = 12 } }
+		modifier = { factor = 1.1 owner = { stewardship = 16 } }
+		modifier = { factor = 1.2 owner = { stewardship = 20 } }
+		modifier = { factor = 1.2 owner = { stewardship = 24 } }
+		modifier = { factor = 1.3 owner = { stewardship = 28 } }
+		#Good Modifiers
+		modifier = { factor = 1.5 owner = { demesne_efficiency = 1.0 } }
+		modifier = { factor = 1.5 owner = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary } } }
+		modifier = { factor = 1.3 owner = { trait = diligent } }
+		modifier = { factor = 1.2 owner = { trait = zealous } }
+	}
+	
+	immediate = {
+		add_province_modifier = { name = noonwraiths duration = -1 }
+	}
+	
+	option = {
+		name = EVTOPTAcontract.7
+	}
+}
+
+##########################################################################
+# A witcher takes a contract
+##########################################################################
+# Witcher - Accepts a posted contract in the demesne of his liege
+character_event = {
+	id = contract.100
+	
+	hide_window = yes
+	
+	min_age = 15
+	capable_only = yes
+	prisoner = no
+	
+	trigger = {
+		NOT = { culture = wilderness }
+		trait = witcher
+		in_command = no
+		liege = {
+			any_demesne_province = {
+				has_province_modifier = contract_posted
+				has_monster_infestation_trigger = yes
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 20
+		modifier = { factor = 0.6 trait = diligent }
+		modifier = { factor = 0.6 has_minor_title = title_court_witcher }
+		modifier = { factor = 0.8 trait = brave }
+		modifier = { factor = 1.5 trait = craven }
+		modifier = { factor = 2 trait = slothful }
+		modifier = { factor = 3 has_character_modifier = recent_witcher_work }
+		modifier = { factor = 5 trait = wounded }
+		modifier = { factor = 6 is_maimed_trigger = yes }
+	}
+	
+	option = {
+		name = OK
+		witcher_prepare_for_hunt_effect = yes # Potions from the liege's treasury
+		liege = {
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = contract_posted
+					has_monster_infestation_trigger = yes
+				}
+				# Minor monsters
+				if = {
+					limit = { monster_tier_minor_trigger = yes }
+					random_list = {
+						80 = {
+							modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+							modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+							# Rank in the Order of the Witchers
+							modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+							modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+							modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+							# Potions
+							modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+							modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+							modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+							# Great works
+							modifier = { factor = 1.15 ROOT = { liege = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_training_grounds } } } }
+							# School
+							modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+							modifier = { factor = 1.15 ROOT = { trait = witcher_school_cat } }
+							province_event = { id = contract.101 }
+						}
+						15 = {
+							modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_trait = wounded }
+							owner = { character_event = { id = contract.110 } }
+						}
+						4 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_maimed_trait_effect = yes }
+							owner = { character_event = { id = contract.111 } }
+						}
+						1 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							contract_witcher_death_effect = yes
+						}
+					}
+				}
+				# Medium monsters
+				if = {
+					limit = { monster_tier_medium_trigger = yes }
+					random_list = {
+						65 = {
+							modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+							modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+							# Rank in the Order of the Witchers
+							modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+							modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+							modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+							# Potions
+							modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+							modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+							modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+							# Great works
+							modifier = { factor = 1.15 ROOT = { liege = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_training_grounds } } } }
+							# School
+							modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+							modifier = { factor = 1.15 ROOT = { trait = witcher_school_griffin } }
+							modifier = { factor = 1.15 ROOT = { trait = witcher_school_manticore } }
+							province_event = { id = contract.101 }
+						}
+						22 = {
+							modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_trait = wounded }
+							owner = { character_event = { id = contract.110 } }
+						}
+						8 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_maimed_trait_effect = yes }
+							owner = { character_event = { id = contract.111 } }
+						}
+						5 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							contract_witcher_death_effect = yes
+						}
+					}
+				}
+				# Major monsters
+				if = {
+					limit = { monster_tier_major_trigger = yes }
+					random_list = {
+						45 = {
+							modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+							modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+							# Rank in the Order of the Witchers
+							modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+							modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+							modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+							# Potions
+							modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+							modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+							modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+							# Great works
+							modifier = { factor = 1.15 ROOT = { liege = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_training_grounds } } } }
+							# School
+							modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+							modifier = { factor = 1.2 ROOT = { trait = witcher_school_bear } }
+							modifier = { factor = 1.15 ROOT = { trait = witcher_school_viper } }
+							province_event = { id = contract.101 }
+						}
+						30 = {
+							modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_trait = wounded }
+							owner = { character_event = { id = contract.110 } }
+						}
+						15 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							ROOT = { add_maimed_trait_effect = yes }
+							owner = { character_event = { id = contract.111 } }
+						}
+						10 = {
+							modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+							contract_witcher_death_effect = yes
+						}
+					}
+				}
+			}
+		}
+	}
+}
+# Province - The monster is dead, tell the owner
+# FROM is the witcher
+province_event = {
+	id = contract.101
+	
+	hide_window = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = OK
+		owner = { letter_event = { id = contract.102 } }
+	}
+}
+
+# Ruler - The witcher has done the job and asks for his bounty
+# FROM is the province, FROMFROM is the witcher
+letter_event = {
+	id = contract.102
+	desc = {
+		trigger = { FROM = { has_province_modifier = vampires } }
+		text = EVTDESCcontract.102_vampires
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = werewolves } }
+		text = EVTDESCcontract.102_werewolves
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = kikimoras } }
+		text = EVTDESCcontract.102_kikimoras
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = hellhounds } }
+		text = EVTDESCcontract.102_hellhounds
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = rotfiends } }
+		text = EVTDESCcontract.102_rotfiends
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = drowners } }
+		text = EVTDESCcontract.102_drowners
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = nekkers } }
+		text = EVTDESCcontract.102_nekkers
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = griffins } }
+		text = EVTDESCcontract.102_griffins
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = leshens } }
+		text = EVTDESCcontract.102_leshens
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = endregas } }
+		text = EVTDESCcontract.102_endregas
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = strigas } }
+		text = EVTDESCcontract.102_strigas
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = ghouls } }
+		text = EVTDESCcontract.102_ghouls
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = basilisks } }
+		text = EVTDESCcontract.102_basilisks
+	}
+	desc = {
+		trigger = { FROM = { has_province_modifier = noonwraiths } }
+		text = EVTDESCcontract.102_noonwraiths
+	}
+	
+	is_triggered_only = yes
+	show_from_from = yes
+	
+	option = { # Pay the agreed bounty
+		name = EVTOPTAcontract.102
+		custom_tooltip = { text = contract_pay_tt }
+		hidden_tooltip = {
+			contract_pay_effect = yes
+			contract_finish_effect = yes
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0.3 trait = greedy }
+			modifier = { factor = 0.5 trait = deceitful }
+			modifier = { factor = 2 trait = just }
+			modifier = { factor = 2 trait = honest }
+		}
+	}
+	option = { # Pay generously
+		name = EVTOPTBcontract.102
+		trigger = { scaled_wealth = 0.2 }
+		custom_tooltip = { text = contract_pay_double_tt }
+		hidden_tooltip = {
+			contract_pay_double_effect = yes
+			FROMFROM = {
+				opinion = { modifier = opinion_contract_paid_well who = ROOT }
+				set_character_flag = witcher_stays_because_of_greed
+			}
+			contract_finish_effect = yes
+		}
+		prestige = 10
+		ai_chance = {
+			factor = 15
+			modifier = { factor = 0 NOT = { scaled_wealth = 1.0 } }
+			modifier = { factor = 3 trait = charitable }
+			modifier = { factor = 2 trait = proud }
+			modifier = { factor = 0 trait = greedy }
+			modifier = { factor = 0 trait = content }
+		}
+	}
+	option = { # Pay and mount the trophy in the hall
+		name = EVTOPTCcontract.102
+		trigger = {
+			FROM = {
+				OR = {
+					monster_tier_medium_trigger = yes
+					monster_tier_major_trigger = yes
+				}
+			}
+		}
+		custom_tooltip = { text = contract_trophy_tt }
+		hidden_tooltip = {
+			contract_pay_effect = yes
+			add_character_modifier = { name = monster_trophy_hall duration = 3650 }
+			add_artifact = monster_mutagen
+			contract_finish_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = proud }
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 0 trait = humble }
+		}
+	}
+	option = { # Haggle
+		name = EVTOPTDcontract.102
+		custom_tooltip = { text = contract_haggle_tt }
+		hidden_tooltip = {
+			contract_pay_half_effect = yes
+			random_list = {
+				50 = { FROMFROM = { clr_character_flag = contract_unused_flag } }
+				50 = {
+					FROMFROM = { opinion = { modifier = opinion_contract_haggled who = ROOT } }
+				}
+			}
+			contract_finish_effect = yes
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3 trait = greedy }
+			modifier = { factor = 2 trait = shrewd }
+			modifier = { factor = 0.2 trait = just }
+		}
+	}
+	option = { # Law of Surprise
+		name = EVTOPTFcontract.102
+		trigger = {
+			NOT = { has_character_flag = owes_law_of_surprise }
+			NOT = { has_character_flag = surprise_parent }
+		}
+		custom_tooltip = { text = contract_surprise_tt }
+		hidden_tooltip = {
+			set_character_flag = owes_law_of_surprise
+			FROMFROM = { opinion = { modifier = opinion_law_of_surprise who = ROOT } }
+			contract_finish_effect = yes
+		}
+		ai_chance = {
+			factor = 2
+			modifier = { factor = 5 NOT = { scaled_wealth = 0.1 } }
+			modifier = { factor = 0 age = 55 }
+		}
+	}
+	option = { # Refuse to pay
+		name = EVTOPTEcontract.102
+		custom_tooltip = { text = contract_stiff_tt }
+		prestige = -20
+		hidden_tooltip = {
+			FROMFROM = {
+				opinion = { modifier = opinion_contract_stiffed who = ROOT }
+				character_event = { id = witcher.3 }
+			}
+			contract_finish_effect = yes
+		}
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 4 trait = greedy }
+			modifier = { factor = 3 trait = cruel }
+			modifier = { factor = 2 trait = deceitful }
+			modifier = { factor = 0 trait = just }
+			modifier = { factor = 0 trait = honest }
+		}
+	}
+}
+
+##########################################################################
+# Things go wrong
+##########################################################################
+# Ruler - Witcher wounded
+# FROM is the witcher
+character_event = {
+	id = contract.110
+	desc = EVTDESCcontract.110
+	picture = GFX_evt_courier
+	
+	is_triggered_only = yes
+	
+	option = { # Pay for a healer
+		name = EVTOPTAcontract.110
+		wealth = -10
+		FROM = {
+			remove_trait = wounded
+			opinion = { modifier = opinion_contract_healed who = ROOT }
+		}
+		ai_chance = { factor = 50 modifier = { factor = 0 NOT = { scaled_wealth = 0.1 } } }
+	}
+	option = { # Let him rest
+		name = EVTOPTBcontract.110
+		ai_chance = { factor = 50 }
+	}
+}
+# Ruler - Witcher maimed
+# FROM is the witcher
+character_event = {
+	id = contract.111
+	desc = EVTDESCcontract.111
+	picture = GFX_evt_bloody_man
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAcontract.111
+	}
+}
+# Ruler - Witcher killed
+# FROM is the witcher
+character_event = {
+	id = contract.112
+	desc = EVTDESCcontract.112
+	picture = GFX_evt_bloody_man
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAcontract.112
+	}
+	option = { # Pay for the funeral
+		name = EVTOPTBcontract.112
+		wealth = -5
+		prestige = 5
+	}
+}
+
+##########################################################################
+# Ruler is asked to post a contract
+##########################################################################
+character_event = {
+	id = contract.200
+	desc = EVTDESCcontract.200
+	picture = GFX_evt_courtiers_talking
+	
+	min_age = 15
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+	
+	trigger = {
+		NOT = { culture = wilderness }
+		NOT = { any_courtier = { trait = witcher } }
+		any_demesne_province = {
+			has_monster_infestation_trigger = yes
+			NOT = { has_province_modifier = contract_posted }
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 18
+		modifier = { factor = 0.7 trait = just }
+		modifier = { factor = 0.7 trait = charitable }
+		modifier = { factor = 1.5 trait = slothful }
+	}
+	
+	option = { # Post a contract
+		name = EVTOPTAcontract.200
+		wealth = -5
+		contract_post_effect = yes
+		ai_chance = {
+			factor = 70
+			modifier = { factor = 0 NOT = { scaled_wealth = 0.1 } }
+			modifier = { factor = 0.5 trait = greedy }
+		}
+	}
+	option = { # Let the militia deal with it
+		name = EVTOPTBcontract.200
+		random_list = {
+			40 = {
+				random_demesne_province = {
+					limit = {
+						has_monster_infestation_trigger = yes
+						NOT = { has_province_modifier = contract_posted }
+					}
+					remove_monster_infestation_effect = yes
+					add_province_modifier = { name = monster_purge duration = 365 hidden = yes }
+				}
+				prestige = 5
+			}
+			60 = {
+				wealth = -10
+				prestige = -10
+			}
+		}
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = { # Ignore it
+		name = EVTOPTCcontract.200
+		ai_chance = { factor = 10 }
+	}
+}

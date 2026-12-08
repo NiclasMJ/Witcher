@@ -1,0 +1,88 @@
+# Curses - see W_curse_events.txt. Transformation curses change the portrait (interface/portrait_properties, frames 27+).
+
+# Lycanthropy: secret. ROOT is the viewer, FROM the lycanthrope
+curse_lycanthropy = {
+	customizer = no
+	random = no
+	is_visible = {
+		OR = {
+			character = FROM
+			trait = curse_lycanthropy
+			FROM = { has_character_flag = lycanthrope_exposed }
+			FROM = { has_opinion_modifier = { who = ROOT modifier = opinion_knows_my_secret } }
+			AND = {
+				trait = witcher
+				at_location = FROM
+			}
+		}
+	}
+	combat_rating = 20
+	martial = 1
+	health = 1
+}
+# The wolf form, on full moon nights - shows the werewolf portrait
+lycanthrope_wolf_form = {
+	customizer = no
+	random = no
+	combat_rating = 60
+	diplomacy = -5
+	stewardship = -5
+	learning = -5
+}
+curse_beast = {
+	customizer = no
+	random = no
+	combat_rating = 30
+	health = 1
+	diplomacy = -3
+	general_opinion = -10
+	sex_appeal_opinion = -30
+}
+curse_toad = {
+	customizer = no
+	random = no
+	combat_rating = -20
+	diplomacy = -5
+	martial = -3
+	general_opinion = -20
+	sex_appeal_opinion = -50
+}
+curse_striga = {
+	customizer = no
+	random = no
+	cannot_inherit = yes
+	cannot_marry = yes
+	combat_rating = 50
+	diplomacy = -10
+	general_opinion = -20
+}
+curse_hexed = {
+	customizer = no
+	random = no
+	diplomacy = -1
+	martial = -1
+	stewardship = -1
+	intrigue = -1
+	learning = -1
+	health = -0.5
+	fertility = -0.2
+}
+curse_withered = {
+	customizer = no
+	random = no
+	health = -2
+	fertility = -0.5
+	diplomacy = -1
+	sex_appeal_opinion = -20
+}
+# A heart turned to stone (Gaunter O'Dimm)
+curse_heart_of_stone = {
+	customizer = no
+	random = no
+	health = 3
+	combat_rating = 40
+	diplomacy = -3
+	fertility = -0.5
+	sex_appeal_opinion = -20
+	immortal = yes # Olgierd von Everec: cannot die of age or illness
+}

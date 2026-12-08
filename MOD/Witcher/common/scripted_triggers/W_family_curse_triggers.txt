@@ -1,0 +1,5 @@
+# Character scope: the character's dynasty lies under a family curse
+has_family_curse_trigger = {
+	is_lowborn = no
+	has_dynasty_flag = fcurse_any
+}

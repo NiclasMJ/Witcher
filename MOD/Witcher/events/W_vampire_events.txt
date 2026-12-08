@@ -1,0 +1,391 @@
+namespace = vampire
+
+##########################################################################
+# Higher vampires (non-playable)
+#  1     : the Thirst - a vampire courtier feeds
+#  10    : a courtier found drained - the host investigates
+#  11    : the vampire is revealed - drive it out, spare it, or destroy it
+#  12    : frenzy - the vampire loses control in the hall
+#  20    : a witcher at court senses the vampire
+#  30    : a new higher vampire arrives (rare, keeps the number up)
+##########################################################################
+
+# The Thirst - a vampire courtier feeds (hidden)
+character_event = {
+	id = vampire.1
+
+	hide_window = yes
+
+	trigger = {
+		trait = higher_vampire
+		is_ruler = no
+		prisoner = no
+		NOT = { has_character_flag = vampire_revealed }
+		NOT = { has_character_flag = vampire_abstinent }
+		host = {
+			is_ruler = yes
+			NOT = { trait = higher_vampire }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+		modifier = { factor = 0.5 has_character_flag = vampire_volatile }
+	}
+
+	option = {
+		name = OK
+		host = { save_event_target_as = vampire_host }
+		random_list = {
+			70 = { # Feeds discreetly in the villages
+				event_target:vampire_host = {
+					capital_scope = { add_province_modifier = { name = mysterious_deaths duration = 365 } }
+				}
+			}
+			22 = { # A courtier is found drained
+				event_target:vampire_host = {
+					random_courtier = {
+						limit = {
+							is_adult = yes
+							NOT = { trait = higher_vampire }
+							NOT = { trait = witcher }
+							NOT = { is_close_relative = event_target:vampire_host }
+						}
+						save_event_target_as = vampire_victim
+						death = { death_reason = death_murder_unknown }
+					}
+				}
+				if = {
+					limit = { event_target:vampire_victim = { always = yes } }
+					event_target:vampire_host = { character_event = { id = vampire.10 days = 2 } }
+				}
+			}
+			8 = { # Frenzy - in public: everyone will know
+				modifier = { factor = 3 has_character_flag = vampire_volatile }
+				set_character_flag = vampire_revealed
+				set_character_flag = vampire_exposed_publicly
+				event_target:vampire_host = {
+					random_courtier = {
+						limit = {
+							is_adult = yes
+							NOT = { trait = higher_vampire }
+							NOT = { is_close_relative = event_target:vampire_host }
+						}
+						death = { death_reason = death_murder_unknown }
+					}
+					random_courtier = {
+						limit = {
+							is_adult = yes
+							NOT = { trait = higher_vampire }
+							NOT = { is_close_relative = event_target:vampire_host }
+						}
+						death = { death_reason = death_murder_unknown }
+					}
+					character_event = { id = vampire.12 days = 1 }
+				}
+			}
+		}
+	}
+}
+
+# Host - A courtier found drained. FROM is the vampire (not known to the host)
+character_event = {
+	id = vampire.10
+	desc = EVTDESCvampire.10
+	picture = GFX_evt_death
+
+	is_triggered_only = yes
+
+	option = { # Investigate
+		name = EVTOPTAvampire.10
+		custom_tooltip = { text = vampire_investigate_tt }
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+					modifier = { factor = 1.5 job_spymaster = { intrigue = 15 } }
+					modifier = { factor = 2 any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+					modifier = { factor = 1.3 intrigue = 15 }
+					modifier = { factor = 1.3 any_courtier = { is_sorcerer_trigger = yes } }
+					FROM = { set_character_flag = vampire_revealed }
+					set_character_flag = knows_of_the_unseen_kin
+					character_event = { id = vampire.11 days = 3 }
+				}
+				65 = {
+					character_event = { id = vampire.13 days = 3 }
+				}
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = { # Blame wild beasts and bury the body
+		name = EVTOPTBvampire.10
+		prestige = -5
+		ai_chance = { factor = 30 }
+	}
+}
+
+# Host - The vampire is revealed. FROM is the vampire
+character_event = {
+	id = vampire.11
+	desc = {
+		trigger = { FROM = { has_character_flag = vampire_healer } }
+		text = EVTDESCvampire.11_healer
+	}
+	desc = {
+		trigger = { FROM = { NOT = { has_character_flag = vampire_healer } } }
+		text = EVTDESCvampire.11
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = { opinion = { modifier = opinion_knows_my_secret who = ROOT } }
+	}
+
+	option = { # Drive it out
+		name = EVTOPTAvampire.11
+		piety = 20
+		FROM = {
+			opinion = { modifier = opinion_drove_out_vampire who = ROOT }
+			banish = yes
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = { # Let it stay - in exchange for its services
+		name = EVTOPTBvampire.11
+		add_character_modifier = { name = harbours_a_vampire duration = -1 }
+		add_character_modifier = { name = vampire_ally duration = 3650 }
+		FROM = { opinion = { modifier = opinion_spared_vampire who = ROOT } }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0 trait = zealous }
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+	option = { # Destroy it
+		name = EVTOPTCvampire.11
+		custom_tooltip = { text = vampire_destroy_tt }
+		random_list = {
+			30 = { # The vampire is destroyed
+				modifier = { factor = 1.5 any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+				modifier = { factor = 1.5 any_courtier = { trait = witcher society_rank > 2 } }
+				modifier = { factor = 1.3 any_courtier = { trait = witcher trait = master_warrior } }
+				modifier = { factor = 1.3 has_artifact = witcher_decoction }
+				modifier = { factor = 1.3 any_courtier = { is_sorcerer_trigger = yes } }
+				prestige = 100
+				FROM = { death = { death_reason = death_murder killer = ROOT } }
+			}
+			70 = { # It escapes, leaving bodies behind
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						NOT = { trait = higher_vampire }
+					}
+					preferred_limit = { trait = witcher }
+					death = { death_reason = death_murder_unknown }
+				}
+				random = {
+					chance = 30
+					add_trait = wounded
+				}
+				FROM = { banish = yes }
+			}
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 any_courtier = { trait = witcher } }
+			modifier = { factor = 2 trait = zealous }
+		}
+	}
+}
+
+# Host - Frenzy in the hall. FROM is the vampire
+character_event = {
+	id = vampire.12
+	desc = EVTDESCvampire.12
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_character_flag = knows_of_the_unseen_kin
+	}
+
+	option = { # Hunt it down
+		name = EVTOPTAvampire.12
+		custom_tooltip = { text = vampire_destroy_tt }
+		random_list = {
+			25 = { # The vampire is destroyed
+				modifier = { factor = 1.5 any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+				modifier = { factor = 1.5 any_courtier = { trait = witcher society_rank > 2 } }
+				modifier = { factor = 1.3 any_courtier = { trait = witcher trait = master_warrior } }
+				modifier = { factor = 1.3 has_artifact = witcher_decoction }
+				modifier = { factor = 1.3 any_courtier = { is_sorcerer_trigger = yes } }
+				prestige = 100
+				FROM = { death = { death_reason = death_murder killer = ROOT } }
+			}
+			75 = { # It escapes, leaving bodies behind
+				random_courtier = {
+					limit = {
+						is_adult = yes
+						NOT = { trait = higher_vampire }
+					}
+					preferred_limit = { trait = witcher }
+					death = { death_reason = death_murder_unknown }
+				}
+				random = {
+					chance = 30
+					add_trait = wounded
+				}
+				FROM = { banish = yes }
+			}
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { # Let it flee into the night
+		name = EVTOPTBvampire.12
+		prestige = -20
+		FROM = { banish = yes }
+		ai_chance = { factor = 40 }
+	}
+}
+
+# Host - The investigation found nothing. FROM is the vampire
+character_event = {
+	id = vampire.13
+	desc = EVTDESCvampire.13
+	picture = GFX_evt_council
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAvampire.13
+	}
+}
+
+# Player - A witcher at court senses a higher vampire
+character_event = {
+	id = vampire.20
+	desc = EVTDESCvampire.20
+	picture = GFX_evt_shadow
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		ai = no
+		NOT = { trait = higher_vampire }
+		any_courtier = {
+			trait = witcher
+			prisoner = no
+			NOT = { has_character_flag = school_witcher_on_path }
+		}
+		any_courtier = {
+			trait = higher_vampire
+			is_ruler = no
+			prisoner = no
+			NOT = { has_character_flag = vampire_revealed }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 24
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				trait = witcher
+				prisoner = no
+				NOT = { has_character_flag = school_witcher_on_path }
+			}
+			save_event_target_as = vampire_sensing_witcher
+		}
+		random_courtier = {
+			limit = {
+				trait = higher_vampire
+				is_ruler = no
+				prisoner = no
+				NOT = { has_character_flag = vampire_revealed }
+			}
+			save_event_target_as = sensed_vampire
+		}
+	}
+
+	option = { # Confront it
+		name = EVTOPTAvampire.20
+		set_character_flag = knows_of_the_unseen_kin
+		event_target:sensed_vampire = {
+			set_character_flag = vampire_revealed
+			opinion = { modifier = opinion_knows_my_secret who = ROOT }
+			opinion = { modifier = opinion_knows_my_secret who = event_target:vampire_sensing_witcher }
+			character_event = { id = vampire.21 }
+		}
+	}
+	option = { # Say nothing - for now
+		name = EVTOPTBvampire.20
+	}
+}
+# Hidden - The sensed vampire is revealed to its host (so that FROM is the vampire in vampire.11)
+character_event = {
+	id = vampire.21
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		name = OK
+		host = { character_event = { id = vampire.11 } }
+	}
+}
+
+# A new higher vampire arrives, from somewhere beyond the Conjunction (hidden, keeps their number up)
+character_event = {
+	id = vampire.30
+
+	hide_window = yes
+
+	only_independent = yes
+
+	trigger = {
+		NOT = { culture = wilderness }
+		higher_tier_than = COUNT
+		unseen_kin = { num_of_society_members < 4 }
+		OR = {
+			NOT = { has_global_flag = higher_vampire_arrived }
+			had_global_flag = { flag = higher_vampire_arrived days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1200
+	}
+
+	option = {
+		name = OK
+		clr_global_flag = higher_vampire_arrived
+		set_global_flag = higher_vampire_arrived
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = ROOT
+			religion = ROOT
+			age = 35
+			trait = higher_vampire
+		}
+		new_character = {
+			random = {
+				chance = 25
+				set_character_flag = vampire_volatile
+			}
+			random = {
+				chance = 15
+				set_character_flag = vampire_abstinent
+			}
+			join_society = unseen_kin
+		}
+	}
+}

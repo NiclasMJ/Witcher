@@ -1,0 +1,72 @@
+# W_contract_events / W_contract_decisions
+# New monster infestations (province modifiers) and contract related modifiers.
+# The older infestations (vampires, werewolves, kikimoras, hellhounds, rotfiends, drowners, nekkers)
+# live in W_event_modifiers.txt
+
+# ------------------------------------------------
+# Monster infestations
+# ------------------------------------------------
+griffins = {
+	icon = 31
+	local_revolt_risk = 0.03
+	local_tax_modifier = -0.15
+	garrison_size = -0.05
+	levy_size = -0.05
+}
+leshens = {
+	icon = 31
+	local_revolt_risk = 0.02
+	local_tax_modifier = -0.15
+	local_build_cost_modifier = 0.25
+	local_build_time_modifier = 0.25
+}
+endregas = {
+	icon = 31
+	local_revolt_risk = 0.02
+	local_tax_modifier = -0.1
+	levy_size = -0.05
+}
+strigas = {
+	icon = 31
+	local_revolt_risk = 0.04
+	local_tax_modifier = -0.2
+	garrison_size = -0.05
+}
+ghouls = {
+	icon = 31
+	local_revolt_risk = 0.02
+	local_tax_modifier = -0.1
+	garrison_size = -0.05
+}
+basilisks = {
+	icon = 31
+	local_revolt_risk = 0.03
+	local_tax_modifier = -0.25
+	levy_size = -0.1
+}
+noonwraiths = {
+	icon = 31
+	local_revolt_risk = 0.03
+	local_tax_modifier = -0.2
+	levy_size = -0.05
+}
+
+# ------------------------------------------------
+# Contracts
+# ------------------------------------------------
+# A contract has been posted on the notice board of the province
+contract_posted = {
+	icon = 14
+	local_revolt_risk = -0.01
+}
+# Trophy of a slain monster, mounted in the ruler's hall
+monster_trophy_hall = {
+	icon = 14
+	monthly_character_prestige = 0.1
+	diplomacy = 1
+}
+# A witcher with a reputation for killing the worst monsters
+famed_monster_slayer = {
+	icon = 14
+	monthly_character_prestige = 0.05
+}

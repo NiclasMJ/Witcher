@@ -1,0 +1,15 @@
+# W_black_sun_events
+opinion_black_sun_quarry = {
+	opinion = -50
+}
+opinion_hid_black_sun_girl = {
+	opinion = -40
+	months = 240
+}
+opinion_gave_me_away = {
+	opinion = -100
+}
+opinion_denounced_the_hunt = {
+	opinion = -20
+	months = 240
+}

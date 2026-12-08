@@ -1,0 +1,83 @@
+spriteTypes = {
+	# Alchemy - W_alchemy_artifacts.txt
+	spriteType = {
+		name = "GFX_potion_swallow"
+		texturefile = "gfx/interface/inventory/artifacts/potion_swallow.dds"
+	}
+	spriteType = {
+		name = "GFX_potion_swallow_small"
+		texturefile = "gfx/interface/inventory/artifacts/potion_swallow_small.dds"
+	}
+	spriteType = {
+		name = "GFX_potion_thunderbolt"
+		texturefile = "gfx/interface/inventory/artifacts/potion_thunderbolt.dds"
+	}
+	spriteType = {
+		name = "GFX_potion_thunderbolt_small"
+		texturefile = "gfx/interface/inventory/artifacts/potion_thunderbolt_small.dds"
+	}
+	spriteType = {
+		name = "GFX_potion_white_honey"
+		texturefile = "gfx/interface/inventory/artifacts/potion_white_honey.dds"
+	}
+	spriteType = {
+		name = "GFX_potion_white_honey_small"
+		texturefile = "gfx/interface/inventory/artifacts/potion_white_honey_small.dds"
+	}
+	spriteType = {
+		name = "GFX_witcher_blade_oil"
+		texturefile = "gfx/interface/inventory/artifacts/witcher_blade_oil.dds"
+	}
+	spriteType = {
+		name = "GFX_witcher_blade_oil_small"
+		texturefile = "gfx/interface/inventory/artifacts/witcher_blade_oil_small.dds"
+	}
+	spriteType = {
+		name = "GFX_witcher_decoction"
+		texturefile = "gfx/interface/inventory/artifacts/witcher_decoction.dds"
+	}
+	spriteType = {
+		name = "GFX_witcher_decoction_small"
+		texturefile = "gfx/interface/inventory/artifacts/witcher_decoction_small.dds"
+	}
+	spriteType = {
+		name = "GFX_healing_elixir"
+		texturefile = "gfx/interface/inventory/artifacts/healing_elixir.dds"
+	}
+	spriteType = {
+		name = "GFX_healing_elixir_small"
+		texturefile = "gfx/interface/inventory/artifacts/healing_elixir_small.dds"
+	}
+	spriteType = {
+		name = "GFX_alchemical_poison"
+		texturefile = "gfx/interface/inventory/artifacts/alchemical_poison.dds"
+	}
+	spriteType = {
+		name = "GFX_alchemical_poison_small"
+		texturefile = "gfx/interface/inventory/artifacts/alchemical_poison_small.dds"
+	}
+	spriteType = {
+		name = "GFX_love_philter"
+		texturefile = "gfx/interface/inventory/artifacts/love_philter.dds"
+	}
+	spriteType = {
+		name = "GFX_love_philter_small"
+		texturefile = "gfx/interface/inventory/artifacts/love_philter_small.dds"
+	}
+	spriteType = {
+		name = "GFX_monster_mutagen"
+		texturefile = "gfx/interface/inventory/artifacts/monster_mutagen.dds"
+	}
+	spriteType = {
+		name = "GFX_monster_mutagen_small"
+		texturefile = "gfx/interface/inventory/artifacts/monster_mutagen_small.dds"
+	}
+	spriteType = {
+		name = "GFX_dancing_star_bombs"
+		texturefile = "gfx/interface/inventory/artifacts/dancing_star_bombs.dds"
+	}
+	spriteType = {
+		name = "GFX_dancing_star_bombs_small"
+		texturefile = "gfx/interface/inventory/artifacts/dancing_star_bombs_small.dds"
+	}
+}

@@ -1,0 +1,20 @@
+# W_witcher_school_events
+# Held by a witcher toward the ruler who owes him the Law of Surprise. Also used to find the witcher again.
+opinion_law_of_surprise = {
+	opinion = 10
+}
+opinion_broke_law_of_surprise = {
+	opinion = -60
+	months = 240
+}
+opinion_kept_law_of_surprise = {
+	opinion = 30
+	months = 120
+}
+opinion_gave_me_to_witchers = {
+	opinion = -30
+}
+opinion_school_quarrel = {
+	opinion = -20
+	months = 60
+}

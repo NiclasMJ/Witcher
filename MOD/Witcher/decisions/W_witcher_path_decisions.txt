@@ -1,0 +1,125 @@
+decisions = {
+	witcher_hide_season_events = {
+		only_rulers = yes
+		ai_check_interval = 120
+		
+		potential = {
+			government = witcher_school_government
+			ai = no
+			NOT = { has_character_flag = witcher_season_events_hidden }
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			set_character_flag = witcher_season_events_hidden
+			custom_tooltip = { text = witcher_hide_season_events_tt }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	witcher_show_season_events = {
+		only_rulers = yes
+		ai_check_interval = 120
+		
+		potential = {
+			government = witcher_school_government
+			ai = no
+			has_character_flag = witcher_season_events_hidden
+		}
+		allow = {
+			always = yes
+		}
+		effect = {
+			clr_character_flag = witcher_season_events_hidden
+			custom_tooltip = { text = witcher_show_season_events_tt }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	witcher_take_contract = {
+		only_rulers = yes
+
+		potential = {
+			government = witcher_school_government
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			in_command = no
+			NOT = { trait = incapable }
+			custom_tooltip = {
+				text = witcher_not_on_the_path_tt
+				NOT = { has_character_modifier = on_the_path }
+			}
+			custom_tooltip = {
+				text = witcher_monsters_somewhere_tt
+				any_playable_ruler = {
+					any_demesne_province = { has_monster_infestation_trigger = yes }
+				}
+			}
+		}
+		effect = {
+			add_character_modifier = { name = on_the_path duration = 120 }
+			custom_tooltip = { text = witcher_take_contract_tt }
+			hidden_tooltip = { character_event = { id = witcher_path.10 } }
+		}
+		ai_will_do = {
+			factor = 0.1
+			modifier = { factor = 0 trait = wounded }
+			modifier = { factor = 0 war = yes }
+		}
+	}
+
+	witcher_seek_children = {
+		only_rulers = yes
+
+		potential = {
+			government = witcher_school_government
+		}
+		allow = {
+			prisoner = no
+			wealth = 100
+			custom_tooltip = {
+				text = witcher_seek_children_cooldown_tt
+				OR = {
+					NOT = { has_character_flag = witcher_sought_children }
+					had_character_flag = { flag = witcher_sought_children days = 1095 }
+				}
+			}
+		}
+		effect = {
+			wealth = -100
+			clr_character_flag = witcher_sought_children
+			set_character_flag = witcher_sought_children
+			custom_tooltip = { text = witcher_seek_children_tt }
+			hidden_tooltip = {
+				save_event_target_as = witcher_mentor
+				# 2 to 5 boys
+				witcher_school_take_foundling_effect = yes
+				witcher_school_take_foundling_effect = yes
+				random_list = {
+					40 = { clr_character_flag = witcher_no_extra_foundlings } # Just the two
+					30 = { witcher_school_take_foundling_effect = yes }
+					20 = {
+						witcher_school_take_foundling_effect = yes
+						witcher_school_take_foundling_effect = yes
+					}
+					10 = {
+						witcher_school_take_foundling_effect = yes
+						witcher_school_take_foundling_effect = yes
+						witcher_school_take_foundling_effect = yes
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+		}
+	}
+}

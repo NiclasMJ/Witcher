@@ -1,0 +1,90 @@
+targetted_decisions = {
+	# Regis, the barber-surgeon: a higher vampire who abstains, and heals
+	consult_the_barber_surgeon = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			any_courtier = {
+				has_character_flag = vampire_healer
+				prisoner = no
+			}
+		}
+		potential = {
+			can_be_healed_by_alchemy_trigger = yes
+		}
+		allow = {
+			FROM = {
+				any_courtier = {
+					has_character_flag = vampire_healer
+					prisoner = no
+					OR = {
+						NOT = { has_character_flag = vampire_healed_recently }
+						had_character_flag = { flag = vampire_healed_recently days = 365 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				random_courtier = {
+					limit = { has_character_flag = vampire_healer }
+					clr_character_flag = vampire_healed_recently
+					set_character_flag = vampire_healed_recently
+				}
+			}
+			healing_elixir_effect = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOR = {
+					is_close_relative = FROM
+					any_spouse = { character = FROM }
+				}
+			}
+		}
+	}
+	consult_the_barber_surgeon_self = {
+		filter = self
+		ai_target_filter = self
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			any_courtier = {
+				has_character_flag = vampire_healer
+				prisoner = no
+			}
+		}
+		potential = {
+			can_be_healed_by_alchemy_trigger = yes
+		}
+		allow = {
+			FROM = {
+				any_courtier = {
+					has_character_flag = vampire_healer
+					prisoner = no
+					OR = {
+						NOT = { has_character_flag = vampire_healed_recently }
+						had_character_flag = { flag = vampire_healed_recently days = 365 }
+					}
+				}
+			}
+		}
+		effect = {
+			FROM = {
+				random_courtier = {
+					limit = { has_character_flag = vampire_healer }
+					clr_character_flag = vampire_healed_recently
+					set_character_flag = vampire_healed_recently
+				}
+			}
+			healing_elixir_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+}

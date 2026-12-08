@@ -1,0 +1,89 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+EVTDESCcurse_contract.10_family;[cc_witcher.GetTitledFirstName] has come about the curse on your house. [cc_witcher.GetSheHe] spends a night in the family crypt, and comes back up at dawn. 'Something down there feeds on your blood,' [cc_witcher.GetSheHe] says. 'I can kill it. It will try to kill me first.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.10_striga;[cc_witcher.GetTitledFirstName] has come about [cc_cursed.GetFirstName]. [cc_witcher.GetSheHe] listens to the story, looks at the scratches on the crypt door, and nods. 'A striga. I can lift the curse: a night in the crypt, until the third cock-crow. Or I can kill her. Killing is surer.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.10_wolf;[cc_witcher.GetTitledFirstName] has come about [cc_cursed.GetFirstName]. 'Lycanthropy,' [cc_witcher.GetSheHe] says. 'There are cures - rare herbs, the right words, a full moon and a great deal of luck. Or there is silver. Silver always works.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.10_beast;[cc_witcher.GetTitledFirstName] has come about [cc_cursed.GetFirstName]. [cc_witcher.GetSheHe] studies the beast for a long time. 'This curse is old-fashioned,' [cc_witcher.GetSheHe] says at last. 'It breaks on true love, as such curses do. If there is none, a sorcerer may force it - for a price.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.10_toad;[cc_witcher.GetTitledFirstName] has come about [cc_cursed.GetFirstName]. [cc_witcher.GetSheHe] looks at the toad. The toad looks back. 'I have seen worse,' says [cc_witcher.GetSheHe]. 'I can try to break it - or we pay a sorcerer to unravel it properly.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.10_hex;[cc_witcher.GetTitledFirstName] has come about [cc_cursed.GetFirstName]. [cc_witcher.GetSheHe] walks the halls with [cc_witcher.GetHerHis] medallion trembling. 'A hex. Somewhere in this castle there is a focus - a bag of bones, a doll, a ring. I can find it and burn it. A sorcerer could also unravel it.';;;;;;;;;;;;;x
+EVTOPTAcurse_contract.10;Do it the witcher's way.;;;;;;;;;;;;;x
+EVTOPTBcurse_contract.10;Kill it.;;;;;;;;;;;;;x
+EVTOPTCcurse_contract.10;Pay a sorcerer to help.;;;;;;;;;;;;;x
+EVTOPTDcurse_contract.10;I have changed my mind. Leave.;;;;;;;;;;;;;x
+cc_method_lift_tt;Try to lift the curse. Some curses are harder than others, and a failure can hurt the witcher;;;;;;;;;;;;;x
+cc_method_kill_tt;Kill the cursed. Sure work - but the cursed will die;;;;;;;;;;;;;x
+cc_method_sorcery_tt;Pay 100 gold for a sorcerer to unravel the curse with the witcher's help. Good odds, but the curse may strike back;;;;;;;;;;;;;x
+cc_dismiss_tt;The contract is called off;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_dead;The work is over - and so is [cc_witcher.GetTitledFirstName]. The curse was stronger than the witcher: [cc_witcher.GetSheHe] was found at dawn, dead. The curse on [cc_cursed.GetFirstName] remains.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_hurt;[cc_witcher.GetTitledFirstName] has come back - limping, bloodied, and empty-handed. The curse on [cc_cursed.GetFirstName] remains. 'It was stronger than I thought,' is all the witcher says.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_hexed;[cc_witcher.GetTitledFirstName] failed - and worse, the curse leapt at [cc_witcher.GetHerHim] as it broke free. The curse on [cc_cursed.GetFirstName] remains, and now the witcher bears a hex of [cc_witcher.GetHerHis] own.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_failed;[cc_witcher.GetTitledFirstName] tried everything [cc_witcher.GetSheHe] knew, and nothing worked. The curse on [cc_cursed.GetFirstName] remains. The witcher shrugs. 'Not every curse can be broken.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_killed;It is done. [cc_witcher.GetTitledFirstName] came out at dawn with a bloody silver sword. What was once [cc_cursed.GetFirstName] lies dead. The witcher asks for the fee in a flat voice.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_family;[cc_witcher.GetTitledFirstName] came up from the crypt at dawn, covered in grave dirt and worse. 'It is dead,' [cc_witcher.GetSheHe] says. 'Your blood is your own again.' The curse on your house is broken.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_striga;[cc_witcher.GetTitledFirstName] spent the night in the crypt. Towards dawn the screaming stopped, and when the third cock crowed, a frightened, filthy girl came out: [cc_cursed.GetFirstName], human again.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_wolf;[cc_witcher.GetTitledFirstName] spent the full moon with [cc_cursed.GetFirstName] in a circle of herbs and silver. In the morning, the wolf was gone - for good. The curse is lifted.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_beast;[cc_witcher.GetTitledFirstName] did what was needed, and on the next morning the beast was gone. [cc_cursed.GetFirstName] stood in its place, human, and weeping. The curse is lifted.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_toad;Whatever [cc_witcher.GetTitledFirstName] did, it worked: there was a flash, a smell of marsh water - and [cc_cursed.GetFirstName] stood there, human, wet, and very embarrassed. The curse is lifted.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.11_lifted_hex;[cc_witcher.GetTitledFirstName] found the focus behind a loose stone in [cc_cursed.GetFirstName]'s chamber - a bundle of hair, bones and wax - and burned it in the courtyard. The curse is lifted.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.11;Pay what was agreed.;;;;;;;;;;;;;x
+EVTOPTBcurse_contract.11;Pay double. You have earned it.;;;;;;;;;;;;;x
+EVTOPTCcurse_contract.11;Half of that is plenty.;;;;;;;;;;;;;x
+EVTOPTDcurse_contract.11;Pay a mutant? Get out of my castle.;;;;;;;;;;;;;x
+EVTOPTEcurse_contract.11;Here is something for your trouble.;;;;;;;;;;;;;x
+EVTOPTFcurse_contract.11;Then you get nothing.;;;;;;;;;;;;;x
+cc_pay_tt;Pay the witcher's fee: 150 gold for a curse on the house, 50 for a kill, 100 otherwise;;;;;;;;;;;;;x
+cc_pay_double_tt;Pay the witcher's fee twice over;;;;;;;;;;;;;x
+cc_haggle_tt;Pay half the fee. The witcher may resent it;;;;;;;;;;;;;x
+cc_refuse_tt;The witcher will not forget this;;;;;;;;;;;;;x
+EVTDESCcurse_contract.12;A witcher came to the court of [cc_giver.GetTitledFirstName] - for you. You do not remember much of what happened, but when it was over, the curse was gone.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.12;Free, at last.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_family;[cc_giver.GetTitledFirstName] meets you in the hall of [cc_giver.GetHerHis] ancestors. 'A curse on my blood,' [cc_giver.GetSheHe] says. 'The search says it has a heart - in the family crypt.' The air down the stairs smells of old graves.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_striga;[cc_giver.GetTitledFirstName] receives you in secret. The child, [cc_cursed.GetFirstName], is a striga: locked in the crypt by day, and by night... the guards no longer volunteer for the night watch.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_wolf;[cc_giver.GetTitledFirstName] receives you in secret. [cc_cursed.GetFirstName] is a werewolf, and the full moon is close. 'I want [cc_cursed.GetHerHim] cured,' [cc_giver.GetSheHe] says. 'If that is possible.';;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_beast;[cc_giver.GetTitledFirstName] has posted a contract for [cc_cursed.GetFirstName], cursed into the shape of a beast. It - [cc_cursed.GetSheHe] - watches you from the shadows of the hall, with very human eyes.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_toad;[cc_giver.GetTitledFirstName] has posted a contract for [cc_cursed.GetFirstName], who has been turned into a toad - a large, angry and surprisingly eloquent toad.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.21_hex;[cc_giver.GetTitledFirstName] has posted a contract for [cc_cursed.GetFirstName], who wastes away under a hex. Your medallion has been trembling since you rode through the gate.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.21;Examine the cursed.;;;;;;;;;;;;;x
+EVTOPTBcurse_contract.21;Question the household.;;;;;;;;;;;;;x
+EVTOPTCcurse_contract.21;I know this kind of curse.;;;;;;;;;;;;;x
+EVTOPTDcurse_contract.21;Drink the potions and coat the blade.;;;;;;;;;;;;;x
+cc_prepare_tt;If you learn enough, you will be better prepared;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_family;The heart of the curse lies in the crypt: something old, which has fed on this house for generations. You will have to go down and kill it.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_striga;There are two ways. A night in the crypt until the third cock-crow, and the girl may be human again - if you survive the night. Or a silver sword. Surer, quicker - and she dies.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_wolf;There are two ways. A cure: rare herbs, the right words, a full moon, a great deal of luck. Or silver.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_beast;This curse breaks on true love. If there is someone who truly loves [cc_cursed.GetFirstName], it can be done. If not, a sorcerer may force it - at [cc_giver.GetTitledFirstName]'s expense.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_toad;You could try to break it yourself. Or a sorcerer could unravel it properly - at [cc_giver.GetTitledFirstName]'s expense.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.22_hex;Somewhere there is a focus: find it and burn it, and the hex dies with it. Or a sorcerer could unravel it - at [cc_giver.GetTitledFirstName]'s expense.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.22;Lift the curse.;;;;;;;;;;;;;x
+EVTOPTBcurse_contract.22;Kill it.;;;;;;;;;;;;;x
+EVTOPTCcurse_contract.22;Send for a sorcerer.;;;;;;;;;;;;;x
+EVTOPTDcurse_contract.22;This is not worth it. Walk away.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_dead;This curse was stronger than you. The last thing you see is the dark, and something in it that smiles.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_hurt;You barely made it out alive. Bloodied, limping, and the curse on [cc_cursed.GetFirstName] remains. Not every contract can be won.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_hexed;You failed - and as the curse broke free, it leapt at you. Now you bear a hex of your own.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_failed;You tried everything you knew, and nothing worked. The curse on [cc_cursed.GetFirstName] remains. Not every curse can be broken.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_killed;It is done. What was once [cc_cursed.GetFirstName] lies dead at your feet. You wipe your silver sword and go to collect the fee.;;;;;;;;;;;;;x
+EVTDESCcurse_contract.23_lifted;It is done. The curse on [cc_cursed.GetFirstName] is lifted, and [cc_giver.GetTitledFirstName] is waiting with the fee.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.23;The fee, as agreed.;;;;;;;;;;;;;x
+EVTOPTBcurse_contract.23;That was harder than expected. The price has gone up.;;;;;;;;;;;;;x
+EVTOPTCcurse_contract.23;Keep your money.;;;;;;;;;;;;;x
+EVTOPTDcurse_contract.23;Nothing more to do here.;;;;;;;;;;;;;x
+cc_take_fee_tt;150 gold for a curse on a house, 50 for a kill, 100 otherwise;;;;;;;;;;;;;x
+cc_witcher_haggle_tt;You may get half again as much - or annoy your client;;;;;;;;;;;;;x
+EVTDESCcurse_contract.25;You ride from town to town, but nobody has posted a contract to lift a curse. Plenty of people are cursed, no doubt - but they would rather not say so.;;;;;;;;;;;;;x
+EVTOPTAcurse_contract.25;Back on the road.;;;;;;;;;;;;;x
+post_curse_contract;Post a Curse Contract;;;;;;;;;;;;;x
+post_curse_contract_desc;Post a contract for a witcher to lift this curse. A witcher will come - in time.;;;;;;;;;;;;;x
+post_curse_contract_self;Post a Curse Contract;;;;;;;;;;;;;x
+post_curse_contract_self_desc;Post a contract for a witcher to lift the curse on you. A witcher will come - in time.;;;;;;;;;;;;;x
+post_family_curse_contract;Post a Contract: the Family Crypt;;;;;;;;;;;;;x
+post_family_curse_contract_desc;The curse on your house has a heart, deep in the family crypt. Post a contract for a witcher to kill it.;;;;;;;;;;;;;x
+witcher_take_curse_contract;Take a Curse Contract;;;;;;;;;;;;;x
+witcher_take_curse_contract_desc;Somewhere, someone has posted a contract to lift a curse. Find it.;;;;;;;;;;;;;x
+cc_posted_tt;A witcher will come for the contract - your own, if you have one at court. The fee will be 100 gold to lift the curse, or 50 to kill the cursed;;;;;;;;;;;;;x
+cc_posted_family_tt;A witcher will come for the contract. The fee will be 150 gold;;;;;;;;;;;;;x
+cc_contracts_posted_tt;Someone has posted a contract to lift a curse;;;;;;;;;;;;;x
+cc_take_contract_tt;Set out to find a posted curse contract;;;;;;;;;;;;;x
+curse_contract_posted;Curse Contract Posted;;;;;;;;;;;;;x
+curse_contract_posted_desc;A contract has been posted for a witcher to lift this curse.;;;;;;;;;;;;;x
+family_curse_contract_posted;Contract: the Family Crypt;;;;;;;;;;;;;x
+family_curse_contract_posted_desc;A contract has been posted for a witcher to kill the heart of the family curse.;;;;;;;;;;;;;x

@@ -1,0 +1,58 @@
+targetted_decisions = {
+	# Give a boy of your court to a witcher, to be trained and to undergo the Trial of the Grasses
+	send_child_to_witcher_school = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+		
+		from_potential = {
+			is_playable = yes
+			NOT = { culture = wilderness }
+			any_courtier = {
+				trait = witcher
+				prisoner = no
+			}
+		}
+		potential = {
+			can_become_witcher_trainee_trigger = yes
+			OR = {
+				is_child_of = FROM
+				guardian = { character = FROM }
+				AND = {
+					liege = { character = FROM }
+					is_lowborn = yes
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				prisoner = no
+				NOT = { trait = incapable }
+			}
+		}
+		effect = {
+			FROM = {
+				random_courtier = {
+					limit = {
+						trait = witcher
+						prisoner = no
+					}
+					save_event_target_as = witcher_mentor
+				}
+			}
+			custom_tooltip = { text = send_child_to_witcher_school_tt }
+			hidden_tooltip = {
+				make_witcher_trainee_effect = yes
+				if = {
+					limit = { is_child_of = FROM }
+					opinion = { modifier = opinion_gave_me_to_witchers who = FROM }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 0 is_child_of = FROM }
+			modifier = { factor = 0 NOT = { is_lowborn = yes } }
+		}
+	}
+}

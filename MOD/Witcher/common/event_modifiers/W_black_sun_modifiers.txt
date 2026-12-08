@@ -1,0 +1,12 @@
+# W_black_sun_events
+black_sun_tower = {
+	icon = 31
+	health = -0.5
+	diplomacy = -2
+	intrigue = 1
+}
+black_sun_let_go = {
+	icon = 9
+	diplomacy = 2
+	monthly_character_piety = 0.5
+}

@@ -1,0 +1,8 @@
+# Born under the Black Sun (W_black_sun_events)
+black_sun_child = {
+	customizer = no
+	random = no
+	intrigue = 1
+	martial = 1
+	general_opinion = -5
+}

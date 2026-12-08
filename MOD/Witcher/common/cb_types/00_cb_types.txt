@@ -16,6 +16,7 @@ claim = {
 	sort_priority = 1000
 	
 	can_use = {	
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		FROM = { NOT = { has_landed_title = d_thanedd } }
@@ -292,6 +293,7 @@ other_claim = {
 	sort_priority = 900
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			mercenary = no
 		}
@@ -738,6 +740,7 @@ claim_on_liege = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		FROM = {
@@ -1882,6 +1885,7 @@ claim_all = {
 	sort_priority = 1100
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -2062,6 +2066,7 @@ change_seniority_succession_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM	
 		}
@@ -2281,6 +2286,7 @@ change_primogeniture_succession_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM	
 		}
@@ -2502,6 +2508,7 @@ change_feudal_elective_succession_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM	
 		}
@@ -2747,6 +2754,7 @@ invasion = {
 	sort_priority = 2000
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -3105,6 +3113,7 @@ tribal_invasion = {
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 	}
@@ -3627,6 +3636,7 @@ bid_for_independence = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -3918,6 +3928,7 @@ depose_liege = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		# always = no # v2.21 - Disabled - not working well
@@ -4123,6 +4134,7 @@ overthrow_ruler = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		FROM = {
@@ -4354,6 +4366,7 @@ overthrow_ruler_no_calls = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		FROM = {
@@ -4528,6 +4541,7 @@ change_gavelkind_succession_law = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM	
 		}
@@ -4744,6 +4758,7 @@ lower_crown_authority_law = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -4930,6 +4945,7 @@ lower_tribal_organization_law = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -5122,6 +5138,7 @@ coastal_republic = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			OR = {
 				is_merchant_republic = yes
@@ -5292,6 +5309,7 @@ coastal_county_republic = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			OR = {
 				is_merchant_republic = yes
@@ -5810,6 +5828,7 @@ cb_faction_independence = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 			mercenary = no
@@ -6141,6 +6160,7 @@ embargo_cb = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			independent = yes
 			NOT = { has_embargo = FROM }
@@ -6379,6 +6399,7 @@ seize_trade_post = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			OR = {
 				is_merchant_republic = yes
@@ -6669,6 +6690,7 @@ peasant_revolt = {
 	is_independence = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -6850,6 +6872,7 @@ religious_revolt = {
 	check_de_jure_tier = DUKE
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = { has_character_flag = religious_revolter }
@@ -7011,6 +7034,7 @@ liberation_revolt = {
 	is_independence = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = { has_character_flag = nationalist_rebel }
@@ -7166,6 +7190,7 @@ duchy_adventure = {
 	check_de_jure_tier = DUKE # this scans all dejure duchies for the counties which are held by or vassals(or below) of selected character
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = { has_character_flag = duchy_adventurer }
@@ -7532,6 +7557,7 @@ dejure_county_claim = {
 
 	infamy_modifier = 0.5
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { has_landed_title = d_thanedd } }
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -7800,6 +7826,7 @@ dejure_barony_claim = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { has_landed_title = d_thanedd } }
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -7959,6 +7986,7 @@ other_dejure_barony_claim = {
 	is_permanent = no
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		always = no # Obsolete, disabled
@@ -8028,6 +8056,7 @@ other_dejure_county_claim = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { has_landed_title = d_thanedd } }
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
@@ -8643,6 +8672,7 @@ rivalry_cb = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -8795,6 +8825,7 @@ tributary_cb = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -9241,6 +9272,7 @@ free_tributary_cb = {
 	sort_priority = 1100
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -9633,6 +9665,7 @@ cb_install_khan = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -9775,6 +9808,7 @@ nomad_dispute = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -9932,6 +9966,7 @@ cb_liberate_nomad_duchy = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -10193,6 +10228,7 @@ cb_minor_clan_revolt = {
 	is_independence = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 
@@ -10336,6 +10372,7 @@ nomad_subjugation = {
 	sort_priority = 1100
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 	}
@@ -10382,6 +10419,7 @@ nomad_subjugation = {
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			OR = {
 				ai = yes
@@ -10688,6 +10726,7 @@ nomad_invasion = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 
@@ -10929,6 +10968,7 @@ nomad_expansion = {
 	allowed_to_target_tributaries = no
 	
 	can_use = {		
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 	}
@@ -10959,6 +10999,7 @@ nomad_expansion = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			is_nomadic = yes
 			NOT = { same_realm = FROM }
@@ -11179,6 +11220,7 @@ increase_council_power_war = { # Started from faction
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -11359,6 +11401,7 @@ nomad_humiliate_cb = {
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		
@@ -11658,6 +11701,7 @@ powerful_vassal_takeover_war = { # Started from faction
 	}
 
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		

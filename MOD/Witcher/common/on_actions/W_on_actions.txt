@@ -596,5 +596,6 @@ on_law_vote_passed = {
 on_war_started = {
 	events = {
 		witcher_path.50 # Witchers do not wage wars of conquest
+		witcher_keep.1 # The AI does not attack Kaer Morhen
 	}
 }

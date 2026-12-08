@@ -1,0 +1,13 @@
+# W_witcher_school_events
+death_trial_of_grasses = {
+	long_desc = "DEATH_TRIAL_OF_GRASSES"
+	
+	sound_list = {
+		female = {
+			"death_female_illness_01"
+		}
+		male = {
+			"death_male_illness_01"
+		}
+	}
+}

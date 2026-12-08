@@ -1,0 +1,91 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+EVTDESCwitcher_path.11_vampires;The Path has led you to [contract_province.GetName]. Something drinks the blood of the villagers at night. The bodies are pale and the wounds are on the neck - a vampire.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_werewolves;The Path has led you to [contract_province.GetName]. The victims were torn apart under the full moon, and the tracks are those of a wolf - a wolf that walks on two legs.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_kikimoras;The Path has led you to [contract_province.GetName]. Workers have vanished in the old mines, and something chitters in the dark. A kikimora nest, without a doubt.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_hellhounds;The Path has led you to [contract_province.GetName]. Spectral hounds with burning eyes have been seen at the crossroads. Hellhounds.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_rotfiends;The Path has led you to [contract_province.GetName]. The stench gives them away even before the bodies do: rotfiends, feeding on the dead of the last battle.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_drowners;The Path has led you to [contract_province.GetName]. Fishermen have been dragged into the water and the nets are full of slime. Drowners - a whole pack of them.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_nekkers;The Path has led you to [contract_province.GetName]. Small, filthy and in great numbers: nekkers have dug their warren under the woods and come out at night.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_griffins;The Path has led you to [contract_province.GetName]. Sheep, horses, and a shepherd, all taken from above. The feathers and the claw marks leave no doubt: a griffin.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_leshens;The Path has led you to [contract_province.GetName]. The forest itself has turned against the villagers. Crows watch from every tree. A leshen has claimed these woods.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_endregas;The Path has led you to [contract_province.GetName]. Giant insects burrow under the fields, and the farmers are afraid to sow. Endregas, and a queen somewhere below.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_strigas;The Path has led you to [contract_province.GetName]. A princess, cursed in the womb, rises from her crypt at night. Everyone knows the old story - and now everyone knows it is true.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_ghouls;The Path has led you to [contract_province.GetName]. The graves have been dug open from below. Ghouls feed on the dead here, and they are getting hungry for the living.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_basilisks;The Path has led you to [contract_province.GetName]. Stone figures stand along the road, in poses of terror. A basilisk hunts in these hills.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.11_noonwraiths;The Path has led you to [contract_province.GetName]. At the hottest hour of the day, the harvesters see a pale woman in the fields, and those she touches do not wake. A noonwraith.;;;;;;;;;;;;;x
+witcher_school_government;Witcher School;;;;;;;;;;;;;x
+witcher_school_government_desc;A witcher school, ruled from its keep by the master of the school. Witchers do not wage wars of conquest - those who do lose the respect of the Order. When the master dies, the best witcher at the keep takes over.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.11;Question the villagers.;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.11;Examine the tracks and the victims.;;;;;;;;;;;;;x
+EVTOPTCwitcher_path.11;Consult the bestiary.;;;;;;;;;;;;;x
+EVTOPTDwitcher_path.11;No time to waste. Hunt it.;;;;;;;;;;;;;x
+witcher_path_prepare_tt;You may learn what you need to prepare for the fight;;;;;;;;;;;;;x
+EVTDESCwitcher_path.12;You know where it lairs. Night is falling. You sit down, unpack your potions and your oils, and draw the silver sword.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.12;Drink the potions, coat the blade.;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.12;Steel and silver will do.;;;;;;;;;;;;;x
+witcher_path_potions_tt;Use the potions, oils and decoctions in your treasury - they will help, at the cost of toxicity;;;;;;;;;;;;;x
+EVTDESCwitcher_path.13_success;The fight was short and brutal. When it was over, the monster lay dead at your feet, and you were still standing - covered in blood, most of it not yours.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.13_wounded;The monster was stronger than you expected. You had to retreat, bleeding, and it is still out there.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.13_maimed;The monster nearly killed you. You escaped with your life, but not with your body whole.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.13_killed;The monster was too much, even for a witcher. Every witcher knows that one day, the Path ends like this.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.13;Such is the Path.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.14_contract;You bring the monster's head to [contract_giver.GetTitledName], who posted the contract on the notice board. Now there is the matter of the fee.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.14_villagers;There was no contract, only frightened villagers. They gather what coin they can to thank you.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.14;The agreed fee, as written on the notice.;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.14;The job was harder than it looked. The price has gone up.;;;;;;;;;;;;;x
+EVTOPTCwitcher_path.14;Keep your money.;;;;;;;;;;;;;x
+EVTOPTDwitcher_path.14;It will do.;;;;;;;;;;;;;x
+witcher_path_fee_tt;Receive the fee: 15, 30 or 60 gold depending on the monster;;;;;;;;;;;;;x
+witcher_path_haggle_tt;Receive the fee, and maybe more - or anger the contract giver;;;;;;;;;;;;;x
+witcher_path_waive_tt;The contract giver will think much better of you;;;;;;;;;;;;;x
+EVTDESCwitcher_path.15;You followed rumours for days, but the monster has moved on, or never existed. The Path is like that, sometimes.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.15;Back to the keep, then.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.20;Winter has come to the keep. The snow closes the passes, and the witchers are home until the spring. How will you spend the long nights?;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.20;To the training grounds. Winter is for training.;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.20;Rest, and mend your wounds.;;;;;;;;;;;;;x
+EVTOPTCwitcher_path.20;Bring out the vodka. Tell me your stories.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.25;Spring has come to the mountains, and the passes are open again. The witchers are restless: the Path is calling, and the monsters will not kill themselves. Who goes out this year?;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.25;All of you. Go, and come back in the autumn.;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.25;One of you stays to train the boys.;;;;;;;;;;;;;x
+EVTOPTCwitcher_path.25;Nobody goes this year.;;;;;;;;;;;;;x
+witcher_spring_all_tt;Every witcher able to travel sets out on the Path until the autumn;;;;;;;;;;;;;x
+witcher_spring_one_stays_tt;Every witcher able to travel sets out, except one, who stays to train the trainees;;;;;;;;;;;;;x
+EVTDESCwitcher_path.26;Autumn. One by one, the witchers ride back up the valley, with new scars, new stories and the school's share of their earnings.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.26_mutagen;Autumn. One by one, the witchers ride back up the valley with new scars, new stories and the school's share of their earnings. One of them even brings back a mutagen, carefully wrapped in oilcloth.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.26_child;Autumn. One by one, the witchers ride back up the valley - and one of them is not alone. A small boy rides in front of him: a child of surprise, claimed by the old law. He will go to the Trials.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.26_loss;Autumn. One by one, the witchers ride back up the valley, with scars, stories and the school's share of their earnings. But not all of them. The keep waits, and waits, and one of them does not come back.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.26;Welcome home.;;;;;;;;;;;;;x
+witcher_hide_season_events;Stop Reporting the Witchers' Travels;;;;;;;;;;;;;x
+witcher_hide_season_events_desc;You do not need to be told every time the witchers leave in spring and come back in autumn.;;;;;;;;;;;;;x
+witcher_hide_season_events_tt;Every spring, all witchers able to travel will set out without asking you, and their return in the autumn will not be reported. Earnings, losses and finds still happen;;;;;;;;;;;;;x
+witcher_show_season_events;Report the Witchers' Travels;;;;;;;;;;;;;x
+witcher_show_season_events_desc;Be told when the witchers leave in spring and come back in autumn, and decide who goes.;;;;;;;;;;;;;x
+witcher_show_season_events_tt;You will choose who sets out in spring, and be told what happened when they come back in autumn;;;;;;;;;;;;;x
+EVTDESCwitcher_path.40;Torches in the valley. A mob of peasants, led by fanatics and a few knights who should know better, is marching on the keep. 'Mutants!' they shout. 'Child-thieves!' It has happened before, and the keep still bears the scars.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.40;To the walls!;;;;;;;;;;;;;x
+EVTOPTBwitcher_path.40;Give them gold, and they will go home.;;;;;;;;;;;;;x
+EVTOPTCwitcher_path.40;Let me talk to them.;;;;;;;;;;;;;x
+EVTDESCwitcher_path.51;Witchers kill monsters. They do not march on their neighbours for land. Word of your war has spread, and the Order of the Witchers is ashamed of you.;;;;;;;;;;;;;x
+EVTOPTAwitcher_path.51;The code is for those who can afford it.;;;;;;;;;;;;;x
+witcher_take_contract;Take a Contract;;;;;;;;;;;;;x
+witcher_take_contract_desc;Set out on the Path: find a contract, track the monster, and kill it - for a fee.;;;;;;;;;;;;;x
+witcher_take_contract_tt;Set out to find a contract. You will investigate, prepare and fight the monster yourself;;;;;;;;;;;;;x
+witcher_not_on_the_path_tt;Not already on the Path;;;;;;;;;;;;;x
+witcher_monsters_somewhere_tt;Monsters are plaguing some land;;;;;;;;;;;;;x
+witcher_seek_children;Seek Children for the Trials;;;;;;;;;;;;;x
+witcher_seek_children_desc;Send word to the villages: the school takes in orphans and unwanted boys. Most will die in the Trial of the Grasses; the survivors will be witchers.;;;;;;;;;;;;;x
+witcher_seek_children_tt;2 to 5 boys join the keep as your trainees;;;;;;;;;;;;;x
+witcher_seek_children_cooldown_tt;You have not sought children in the last 3 years;;;;;;;;;;;;;x
+on_the_path;On the Path;;;;;;;;;;;;;x
+on_the_path_desc;Away from the keep, hunting monsters.;;;;;;;;;;;;;x
+on_the_path_season;On the Path;;;;;;;;;;;;;x
+on_the_path_season_desc;Away from the keep for the season, hunting monsters. Back in the autumn.;;;;;;;;;;;;;x
+witcher_winter_training;Winter Training;;;;;;;;;;;;;x
+witcher_winter_training_desc;Trained through the winter at the keep.;;;;;;;;;;;;;x
+witcher_keep_mob_timer;;;;;;;;;;;;;;x
+witcher_keep_mob_timer_desc;;;;;;;;;;;;;;x
+witcher_keep_sacked;Keep Attacked;;;;;;;;;;;;;x
+witcher_keep_sacked_desc;A mob has attacked and looted the keep.;;;;;;;;;;;;;x
+broke_the_witcher_code;Broke the Witcher Code;;;;;;;;;;;;;x
+broke_the_witcher_code_desc;Waged a war of conquest, against the code of the witchers.;;;;;;;;;;;;;x
+opinion_witcher_winter_stories;Winter Stories;;;;;;;;;;;;;x

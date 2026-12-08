@@ -1,0 +1,37 @@
+# W_empire_decisions
+founder_of_great_sea = {
+	icon = 14
+	global_tax_modifier = 0.05
+	martial = 1
+	monthly_character_prestige = 0.5
+}
+founder_of_far_north = {
+	icon = 14
+	global_tax_modifier = 0.1
+	diplomacy = 1
+	monthly_character_prestige = 0.5
+}
+founder_of_blue_mountains = {
+	icon = 14
+	martial = 2
+	global_levy_size = 0.1
+	monthly_character_prestige = 0.5
+}
+founder_of_pontar = {
+	icon = 14
+	intrigue = 2
+	plot_discovery_chance = 0.2
+	monthly_character_prestige = 0.5
+}
+founder_of_free_south = {
+	icon = 14
+	vassal_opinion = 10
+	global_revolt_risk = -0.01
+	monthly_character_prestige = 0.5
+}
+founder_of_eternal_fire = {
+	icon = 14
+	monthly_character_piety = 1
+	church_opinion = 20
+	monthly_character_prestige = 0.5
+}

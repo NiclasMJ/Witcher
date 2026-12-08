@@ -1,0 +1,668 @@
+namespace = black_sun
+
+##########################################################################
+# The Curse of the Black Sun
+#  1-4   : the eclipse, and the sorcerers' prophecy (on a player; then every player)
+#  10-11 : girls born under the Black Sun (on_birth, within 270 days of the eclipse)
+#  20-25 : the sorcerers hunt them: the guardian decides
+#  30-31 : she comes of age
+#  40-44 : the Shrike: her revenge on the sorcerer who hunted her
+# Global flags: black_sun_window (girls born now are marked), black_sun_seen
+# Girl flags: black_sun_true (secret: she really is touched), black_sun_hunted, black_sun_protected,
+#             black_sun_vengeance, black_sun_watched, black_sun_grown, black_sun_shrike
+# Event targets: bs_girl, bs_guardian, bs_hunter
+##########################################################################
+
+# The eclipse
+character_event = {
+	id = black_sun.1
+	hide_window = yes
+
+	only_playable = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_global_flag = black_sun_window }
+		OR = {
+			NOT = { has_global_flag = black_sun_seen }
+			had_global_flag = { flag = black_sun_seen days = 36500 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 240
+	}
+
+	immediate = {
+		clr_global_flag = black_sun_seen
+		set_global_flag = black_sun_seen
+		set_global_flag = black_sun_window
+		character_event = { id = black_sun.2 days = 270 }
+		any_player = {
+			character_event = { id = black_sun.3 }
+			character_event = { id = black_sun.4 days = 45 }
+		}
+	}
+}
+
+# Hidden - the year of the Black Sun is over
+character_event = {
+	id = black_sun.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_global_flag = black_sun_window
+	}
+}
+
+# Every player - the sun goes black
+character_event = {
+	id = black_sun.3
+	desc = EVTDESCblack_sun.3
+	picture = GFX_evt_comet
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAblack_sun.3
+		custom_tooltip = { text = black_sun_window_tt }
+	}
+}
+
+# Every player - the sorcerers' prophecy
+character_event = {
+	id = black_sun.4
+	desc = EVTDESCblack_sun.4
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	option = { # Support the sorcerers
+		name = EVTOPTAblack_sun.4
+		brotherhood_favour_effect = yes
+		set_character_flag = black_sun_supports_hunt
+	}
+	option = { # Denounce the hunt
+		name = EVTOPTBblack_sun.4
+		prestige = 50
+		brotherhood_of_sorcerers = {
+			any_society_member = {
+				opinion = { modifier = opinion_denounced_the_hunt who = ROOT }
+			}
+		}
+	}
+	option = { # Say nothing
+		name = EVTOPTCblack_sun.4
+	}
+}
+
+# A girl is born under the Black Sun (on_birth: ROOT is the child)
+character_event = {
+	id = black_sun.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = black_sun_window
+		is_female = yes
+		is_lowborn = no
+	}
+
+	immediate = {
+		random = {
+			chance = 40
+			add_trait = black_sun_child
+			random = {
+				chance = 25
+				set_character_flag = black_sun_true
+			}
+			if = {
+				limit = { father = { ai = no } }
+				father = { character_event = { id = black_sun.11 } }
+			}
+			else_if = {
+				limit = { mother = { ai = no } }
+				mother = { character_event = { id = black_sun.11 } }
+			}
+		}
+	}
+}
+
+# Parent (player) - a daughter born under the Black Sun. FROM is the girl
+character_event = {
+	id = black_sun.11
+	desc = EVTDESCblack_sun.11
+	picture = GFX_evt_birth
+
+	is_triggered_only = yes
+
+	option = { # She is my daughter
+		name = EVTOPTAblack_sun.11
+	}
+	option = { # Keep it secret
+		name = EVTOPTBblack_sun.11
+		FROM = { set_character_flag = black_sun_hidden }
+		custom_tooltip = { text = black_sun_hidden_tt }
+	}
+}
+
+# The hunt: a sorcerer comes for the girl (ROOT is the girl)
+character_event = {
+	id = black_sun.20
+	hide_window = yes
+
+	trigger = {
+		trait = black_sun_child
+		NOT = { age = 16 }
+		is_ruler = no
+		NOT = { has_character_flag = black_sun_hunted }
+		host = {
+			is_ruler = yes
+			NOT = { culture = wilderness }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 48
+		modifier = { factor = 3 has_character_flag = black_sun_hidden }
+		modifier = { factor = 0.5 host = { has_character_flag = black_sun_supports_hunt } }
+	}
+
+	immediate = {
+		save_event_target_as = bs_girl
+		host = { save_event_target_as = bs_guardian }
+		brotherhood_of_sorcerers = {
+			random_society_member = {
+				limit = {
+					ai = yes
+					is_adult = yes
+					prisoner = no
+					NOT = { trait = incapable }
+					NOT = { character = event_target:bs_guardian }
+				}
+				save_event_target_as = bs_hunter
+			}
+		}
+		if = {
+			limit = { event_target:bs_hunter = { always = yes } }
+			if = {
+				limit = { event_target:bs_guardian = { ai = no } }
+				event_target:bs_guardian = { character_event = { id = black_sun.21 } }
+			}
+			else = { # The AI guardian decides
+				random_list = {
+					35 = {
+						modifier = { factor = 2 event_target:bs_guardian = { has_character_flag = black_sun_supports_hunt } }
+						modifier = { factor = 0.3 event_target:bs_guardian = { is_close_relative = event_target:bs_girl } }
+						modifier = { factor = 2 event_target:bs_guardian = { is_sorcerer_trigger = yes } }
+						black_sun_hand_over_effect = yes
+					}
+					45 = {
+						modifier = { factor = 2 event_target:bs_guardian = { is_close_relative = event_target:bs_girl } }
+						modifier = { factor = 1.5 event_target:bs_guardian = { trait = kind } }
+						black_sun_refuse_effect = yes
+					}
+					15 = {
+						black_sun_send_away_effect = yes
+					}
+					5 = {
+						modifier = { factor = 0 event_target:bs_guardian = { NOT = { trait = cruel } } }
+						black_sun_kill_effect = yes
+					}
+				}
+			}
+		}
+		else = {
+			set_character_flag = black_sun_hunted
+		}
+	}
+}
+
+# Guardian (player) - the sorcerer's demand. FROM is the girl
+character_event = {
+	id = black_sun.21
+	desc = EVTDESCblack_sun.21
+	picture = GFX_evt_courtiers_talking
+
+	is_triggered_only = yes
+
+	option = { # Hand her over
+		name = EVTOPTAblack_sun.21
+		custom_tooltip = { text = black_sun_hand_over_tt }
+		event_target:bs_girl = { black_sun_hand_over_effect = yes }
+	}
+	option = { # Refuse
+		name = EVTOPTBblack_sun.21
+		custom_tooltip = { text = black_sun_refuse_tt }
+		event_target:bs_girl = { black_sun_refuse_effect = yes }
+		hidden_tooltip = {
+			random = {
+				chance = 35
+				character_event = { id = black_sun.24 days = 365 random = 365 }
+			}
+		}
+	}
+	option = { # Have her examined
+		name = EVTOPTCblack_sun.21
+		trigger = {
+			OR = {
+				is_sorcerer_trigger = yes
+				any_courtier = {
+					is_sorcerer_trigger = yes
+					prisoner = no
+					NOT = { character = event_target:bs_hunter }
+				}
+			}
+		}
+		custom_tooltip = { text = black_sun_examine_tt }
+		character_event = { id = black_sun.22 days = 7 }
+	}
+	option = { # Send her away in secret
+		name = EVTOPTDblack_sun.21
+		custom_tooltip = { text = black_sun_send_away_tt }
+		event_target:bs_girl = { black_sun_send_away_effect = yes }
+	}
+	option = { # Kill her yourself
+		name = EVTOPTEblack_sun.21
+		trigger = {
+			OR = {
+				trait = cruel
+				trait = paranoid
+				trait = zealous
+			}
+		}
+		event_target:bs_girl = { black_sun_kill_effect = yes }
+	}
+}
+
+# Guardian (player) - the examination
+character_event = {
+	id = black_sun.22
+	desc = {
+		trigger = { event_target:bs_girl = { NOT = { has_character_flag = black_sun_true } } }
+		text = EVTDESCblack_sun.22_cleared
+	}
+	desc = {
+		trigger = { event_target:bs_girl = { has_character_flag = black_sun_true } }
+		text = EVTDESCblack_sun.22_true
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	option = { # Cleared - send the sorcerer away
+		name = EVTOPTAblack_sun.22
+		trigger = { event_target:bs_girl = { NOT = { has_character_flag = black_sun_true } } }
+		prestige = 25
+		event_target:bs_girl = {
+			set_character_flag = black_sun_hunted
+			set_character_flag = black_sun_protected
+		}
+	}
+	option = { # Touched - keep her, and watch her
+		name = EVTOPTBblack_sun.22
+		trigger = { event_target:bs_girl = { has_character_flag = black_sun_true } }
+		custom_tooltip = { text = black_sun_watched_tt }
+		event_target:bs_girl = {
+			black_sun_refuse_effect = yes
+			set_character_flag = black_sun_watched
+		}
+	}
+	option = { # Touched - give her to the sorcerer after all
+		name = EVTOPTCblack_sun.22
+		trigger = { event_target:bs_girl = { has_character_flag = black_sun_true } }
+		custom_tooltip = { text = black_sun_hand_over_tt }
+		event_target:bs_girl = { black_sun_hand_over_effect = yes }
+	}
+}
+
+# Hidden (guardian) - the sorcerer sends assassins after all
+character_event = {
+	id = black_sun.24
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		event_target:bs_girl = {
+			is_alive = yes
+			host = { character = ROOT }
+		}
+		event_target:bs_hunter = { is_alive = yes }
+	}
+
+	immediate = {
+		random_list = {
+			40 = {
+				modifier = { factor = 0.6 intrigue = 12 }
+				modifier = { factor = 0.6 any_courtier = { trait = witcher } }
+				modifier = { factor = 0.6 event_target:bs_girl = { has_character_flag = black_sun_watched } }
+				set_character_flag = bs_assassins_won
+				event_target:bs_girl = { death = { death_reason = death_murder_unknown } }
+			}
+			60 = {
+				set_character_flag = bs_assassins_failed
+				event_target:bs_girl = { set_character_flag = black_sun_vengeance }
+			}
+		}
+		if = {
+			limit = { ai = no }
+			character_event = { id = black_sun.25 }
+		}
+		else = {
+			clr_character_flag = bs_assassins_won
+			clr_character_flag = bs_assassins_failed
+		}
+	}
+}
+
+# Guardian (player) - the assassins
+character_event = {
+	id = black_sun.25
+	desc = {
+		trigger = { has_character_flag = bs_assassins_won }
+		text = EVTDESCblack_sun.25_won
+	}
+	desc = {
+		trigger = { has_character_flag = bs_assassins_failed }
+		text = EVTDESCblack_sun.25_failed
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAblack_sun.25
+		event_target:bs_hunter = {
+			reverse_opinion = { modifier = opinion_murder_attempt who = ROOT }
+		}
+		clr_character_flag = bs_assassins_won
+		clr_character_flag = bs_assassins_failed
+	}
+}
+
+# She comes of age (ROOT is the girl)
+character_event = {
+	id = black_sun.30
+	hide_window = yes
+
+	min_age = 16
+
+	trigger = {
+		trait = black_sun_child
+		NOT = { has_character_flag = black_sun_grown }
+	}
+
+	mean_time_to_happen = {
+		months = 6
+	}
+
+	immediate = {
+		set_character_flag = black_sun_grown
+		if = {
+			limit = { has_character_flag = black_sun_true }
+			random_list = {
+				50 = {
+					modifier = { factor = 2 has_character_flag = black_sun_watched }
+					add_trait = source
+					set_character_flag = bs_grew_source
+				}
+				50 = {
+					add_trait = possessed
+					if = {
+						limit = { NOT = { trait = kind } }
+						add_trait = cruel
+					}
+					set_character_flag = bs_grew_dark
+				}
+			}
+		}
+		if = {
+			limit = { has_character_flag = black_sun_vengeance }
+			set_character_flag = black_sun_shrike
+			if = {
+				limit = {
+					NOT = { trait = kind }
+					NOT = { trait = cruel }
+				}
+				add_trait = cruel
+			}
+			if = {
+				limit = { NOT = { trait = wroth } NOT = { trait = patient } }
+				add_trait = wroth
+			}
+			if = {
+				limit = { NOT = { trait = ambitious } NOT = { trait = content } }
+				add_trait = ambitious
+			}
+		}
+		if = {
+			limit = {
+				host = {
+					ai = no
+					NOT = { character = ROOT }
+				}
+			}
+			host = { character_event = { id = black_sun.31 } }
+		}
+	}
+}
+
+# Guardian (player) - she has come of age. FROM is the girl
+character_event = {
+	id = black_sun.31
+	desc = {
+		trigger = { FROM = { has_character_flag = bs_grew_source } }
+		text = EVTDESCblack_sun.31_true_source
+	}
+	desc = {
+		trigger = { FROM = { has_character_flag = bs_grew_dark } }
+		text = EVTDESCblack_sun.31_true_dark
+	}
+	desc = {
+		trigger = {
+			FROM = {
+				NOT = { has_character_flag = bs_grew_source }
+				NOT = { has_character_flag = bs_grew_dark }
+				has_character_flag = black_sun_shrike
+			}
+		}
+		text = EVTDESCblack_sun.31_shrike
+	}
+	desc = {
+		trigger = {
+			FROM = {
+				NOT = { has_character_flag = bs_grew_source }
+				NOT = { has_character_flag = bs_grew_dark }
+				NOT = { has_character_flag = black_sun_shrike }
+			}
+		}
+		text = EVTDESCblack_sun.31_ordinary
+	}
+	picture = GFX_evt_courtiers_talking
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAblack_sun.31
+	}
+}
+
+# The Shrike: she comes for the sorcerer who hunted her (ROOT is the girl, now grown)
+character_event = {
+	id = black_sun.40
+	hide_window = yes
+
+	min_age = 18
+	prisoner = no
+
+	trigger = {
+		has_character_flag = black_sun_shrike
+		has_character_flag = black_sun_vengeance
+		NOT = { has_character_flag = black_sun_revenge_tried }
+	}
+
+	mean_time_to_happen = {
+		months = 60
+		modifier = { factor = 0.7 trait = wroth }
+	}
+
+	immediate = {
+		set_character_flag = black_sun_revenge_tried
+		save_event_target_as = bs_girl
+		brotherhood_of_sorcerers = {
+			random_society_member = {
+				limit = { has_opinion_modifier = { who = ROOT modifier = opinion_black_sun_quarry } }
+				save_event_target_as = bs_hunter
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:bs_hunter = { always = yes } } }
+			random_playable_ruler = {
+				limit = { has_opinion_modifier = { who = ROOT modifier = opinion_black_sun_quarry } }
+				save_event_target_as = bs_hunter
+			}
+		}
+		if = {
+			limit = { event_target:bs_hunter = { always = yes } }
+			if = {
+				limit = { event_target:bs_hunter = { ai = no } }
+				event_target:bs_hunter = { character_event = { id = black_sun.41 } }
+			}
+			else_if = {
+				limit = { ai = no }
+				character_event = { id = black_sun.42 }
+			}
+			else = {
+				black_sun_revenge_roll_effect = yes
+				black_sun_revenge_apply_effect = yes
+			}
+		}
+	}
+}
+
+# Sorcerer (player) - the Shrike has come. FROM is she
+character_event = {
+	id = black_sun.41
+	desc = EVTDESCblack_sun.41
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	option = { # The witcher
+		name = EVTOPTAblack_sun.41
+		trigger = {
+			host = {
+				any_courtier = {
+					trait = witcher
+					prisoner = no
+				}
+			}
+		}
+		custom_tooltip = { text = black_sun_lesser_evil_tt }
+		FROM = {
+			random_list = {
+				70 = { set_character_flag = bs_rev_she_dies }
+				30 = { set_character_flag = bs_rev_hunter_dies }
+			}
+		}
+		character_event = { id = black_sun.43 days = 3 }
+	}
+	option = { # Hide in the tower
+		name = EVTOPTBblack_sun.41
+		prestige = -75
+		custom_tooltip = { text = black_sun_hide_tt }
+		FROM = { clr_character_flag = black_sun_revenge_tried }
+	}
+	option = { # Face her
+		name = EVTOPTCblack_sun.41
+		FROM = {
+			random_list = {
+				50 = {
+					modifier = { factor = 1.3 ROOT = { learning = 15 } }
+					modifier = { factor = 1.3 ROOT = { martial = 12 } }
+					set_character_flag = bs_rev_she_dies
+				}
+				50 = { set_character_flag = bs_rev_hunter_dies }
+			}
+		}
+		character_event = { id = black_sun.43 days = 1 }
+	}
+}
+
+# She (player) - you have found him
+character_event = {
+	id = black_sun.42
+	desc = EVTDESCblack_sun.42
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = { # Strike
+		name = EVTOPTAblack_sun.42
+		black_sun_revenge_roll_effect = yes
+		character_event = { id = black_sun.44 days = 3 }
+	}
+	option = { # Let it go
+		name = EVTOPTBblack_sun.42
+		clr_character_flag = black_sun_vengeance
+		add_character_modifier = { name = black_sun_let_go duration = -1 }
+	}
+}
+
+# Sorcerer (player) - the result. FROM is she
+character_event = {
+	id = black_sun.43
+	desc = {
+		trigger = { FROM = { has_character_flag = bs_rev_she_dies } }
+		text = EVTDESCblack_sun.43_she_dies
+	}
+	desc = {
+		trigger = { FROM = { has_character_flag = bs_rev_hunter_dies } }
+		text = EVTDESCblack_sun.43_you_die
+	}
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAblack_sun.43
+		FROM = {
+			if = {
+				limit = { has_character_flag = bs_rev_she_dies }
+				clr_character_flag = bs_rev_she_dies
+				death = { death_reason = death_murder }
+			}
+		}
+		if = {
+			limit = { FROM = { has_character_flag = bs_rev_hunter_dies } }
+			FROM = { clr_character_flag = bs_rev_hunter_dies }
+			death = { death_reason = death_murder }
+		}
+	}
+}
+
+# She (player) - the result
+character_event = {
+	id = black_sun.44
+	desc = {
+		trigger = { has_character_flag = bs_rev_hunter_dies }
+		text = EVTDESCblack_sun.44_hunter_dies
+	}
+	desc = {
+		trigger = { has_character_flag = bs_rev_she_fails }
+		text = EVTDESCblack_sun.44_she_fails
+	}
+	desc = {
+		trigger = { has_character_flag = bs_rev_she_dies }
+		text = EVTDESCblack_sun.44_she_dies
+	}
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAblack_sun.44
+		black_sun_revenge_apply_effect = yes
+	}
+}

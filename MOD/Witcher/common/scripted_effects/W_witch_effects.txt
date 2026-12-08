@@ -1,0 +1,203 @@
+# Ruler scope: the witch names her price (flags witch_price_*). witch_at_court: your own witch; witch_ladies: the Ladies of the Wood
+witch_roll_price_effect = {
+	clr_character_flag = witch_price_gold
+	clr_character_flag = witch_price_hair
+	clr_character_flag = witch_price_years
+	clr_character_flag = witch_price_beauty
+	clr_character_flag = witch_price_favour
+	clr_character_flag = witch_price_child
+	random_list = {
+		30 = {
+			modifier = { factor = 3 has_character_flag = witch_at_court }
+			modifier = { factor = 0 has_character_flag = witch_ladies }
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+			set_character_flag = witch_price_gold
+		}
+		20 = {
+			modifier = { factor = 0 has_character_flag = witch_ladies }
+			set_character_flag = witch_price_hair
+		}
+		15 = {
+			set_character_flag = witch_price_years
+		}
+		15 = {
+			modifier = { factor = 0 has_character_flag = witch_at_court }
+			modifier = { factor = 0 has_character_flag = witch_ladies }
+			set_character_flag = witch_price_beauty
+		}
+		20 = {
+			modifier = { factor = 2 has_character_flag = witch_ladies }
+			modifier = { factor = 0.3 has_character_flag = witch_at_court }
+			set_character_flag = witch_price_favour
+		}
+		25 = {
+			modifier = { factor = 0 NOT = { has_character_flag = witch_ladies } }
+			modifier = { factor = 0 NOT = { any_courtier = { witch_payable_child_trigger = yes } } }
+			set_character_flag = witch_price_child
+		}
+	}
+}
+
+# Ruler scope: pay the price named
+witch_pay_price_effect = {
+	if = {
+		limit = { has_character_flag = witch_price_gold }
+		wealth = -50
+	}
+	if = {
+		limit = { has_character_flag = witch_price_hair }
+		set_character_flag = witch_has_my_hair
+	}
+	if = {
+		limit = { has_character_flag = witch_price_years }
+		add_character_modifier = { name = witch_took_years duration = 3650 }
+	}
+	if = {
+		limit = { has_character_flag = witch_price_beauty }
+		if = {
+			limit = { trait = fair }
+			remove_trait = fair
+		}
+		else = {
+			add_character_modifier = { name = witch_took_beauty duration = -1 }
+		}
+	}
+	if = {
+		limit = { has_character_flag = witch_price_favour }
+		set_character_flag = witch_debt
+	}
+	if = {
+		limit = { has_character_flag = witch_price_child }
+		random_courtier = {
+			limit = { witch_payable_child_trigger = yes }
+			death = { death_reason = death_vanished }
+		}
+	}
+}
+
+# Ruler scope: the service asked for (flags witch_service_*). Event targets: the_witch, witch_rival, witch_cursed
+witch_perform_service_effect = {
+	if = {
+		limit = { has_character_flag = witch_service_curse }
+		event_target:witch_rival = { save_event_target_as = curse_target }
+		event_target:the_witch = { save_event_target_as = curse_caster }
+		clr_character_flag = commissioned_curse
+		set_character_flag = commissioned_curse
+		character_event = { id = curse.1 }
+	}
+	if = {
+		limit = { has_character_flag = witch_service_family }
+		event_target:witch_rival = { save_event_target_as = fcurse_target }
+		event_target:the_witch = { save_event_target_as = curse_caster }
+		clr_character_flag = commissioned_family_curse
+		set_character_flag = commissioned_family_curse
+		character_event = { id = family_curse.2 }
+	}
+	if = {
+		limit = { has_character_flag = witch_service_cure }
+		random_list = {
+			55 = {
+				modifier = { factor = 1.4 has_character_flag = witch_ladies }
+				modifier = { factor = 1.2 event_target:the_witch = { learning = 15 } }
+				modifier = { factor = 0.7 event_target:witch_cursed = { trait = curse_heart_of_stone } }
+				set_character_flag = witch_cure_ok
+			}
+			45 = { set_character_flag = witch_cure_fail }
+		}
+		character_event = { id = witch.4 }
+	}
+	if = {
+		limit = { has_character_flag = witch_service_love }
+		add_character_modifier = { name = witch_love_charm duration = 730 }
+	}
+	if = {
+		limit = { has_character_flag = witch_service_child }
+		if = {
+			limit = { is_female = no }
+			random_spouse = {
+				limit = { witch_can_conceive_trigger = yes }
+				impregnate = ROOT
+			}
+		}
+		else = {
+			random_spouse = {
+				limit = { is_female = no }
+				ROOT = { impregnate = PREV }
+			}
+		}
+	}
+	if = {
+		limit = { has_character_flag = witch_service_sight }
+		any_courtier = {
+			limit = {
+				trait = curse_lycanthropy
+				NOT = { has_character_flag = lycanthrope_exposed }
+			}
+			set_character_flag = lycanthrope_exposed
+			ROOT = { set_character_flag = witch_saw_something }
+		}
+		any_courtier = {
+			limit = {
+				has_character_flag = black_sun_true
+				NOT = { has_character_flag = black_sun_watched }
+			}
+			set_character_flag = black_sun_watched
+			ROOT = { set_character_flag = witch_saw_something }
+		}
+		any_courtier = {
+			limit = { has_character_flag = fcurse_wolf_carrier }
+			ROOT = { set_character_flag = witch_saw_something }
+		}
+		character_event = { id = witch.4 }
+	}
+	if = {
+		limit = { has_character_flag = witch_service_invite }
+		event_target:the_witch = { set_character_flag = court_witch }
+	}
+}
+
+# Ruler scope: the witch from the woods goes back to the woods (unless she is your court witch, or was invited)
+witch_leave_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = witch_at_court }
+			NOT = { has_character_flag = witch_service_invite }
+		}
+		event_target:the_witch = { death = { death_reason = death_vanished } }
+	}
+	clr_character_flag = witch_service_curse
+	clr_character_flag = witch_service_family
+	clr_character_flag = witch_service_cure
+	clr_character_flag = witch_service_love
+	clr_character_flag = witch_service_child
+	clr_character_flag = witch_service_sight
+	clr_character_flag = witch_service_invite
+	clr_character_flag = witch_price_gold
+	clr_character_flag = witch_price_hair
+	clr_character_flag = witch_price_years
+	clr_character_flag = witch_price_beauty
+	clr_character_flag = witch_price_favour
+	clr_character_flag = witch_price_child
+	clr_character_flag = witch_at_court
+	clr_character_flag = witch_ladies
+}
+
+# Ruler scope: a hedge witch comes to live at court
+witch_create_court_witch_effect = {
+	create_character = {
+		random_traits = yes
+		female = yes
+		age = 55
+		dynasty = NONE
+		culture = ROOT
+		religion = ROOT
+		trait = hedge_witch
+		attributes = {
+			learning = 9
+			intrigue = 6
+		}
+	}
+	new_character = {
+		set_character_flag = court_witch
+	}
+}

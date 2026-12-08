@@ -1,0 +1,5 @@
+# W_witcher_path_events
+opinion_witcher_winter_stories = {
+	opinion = 15
+	months = 12
+}

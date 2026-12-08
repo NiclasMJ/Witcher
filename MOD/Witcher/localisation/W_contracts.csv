@@ -1,0 +1,79 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+EVTDESCcontract.1;A griffin has built its nest in the crags of [Root.GetName]. It took sheep, then shepherds, and last week a hunting party that went after it. Villagers won't leave their homes after dawn now.;;;;;;;;;;;;;x
+EVTOPTAcontract.1;Someone has to deal with this beast.;;;;;;;;;;;;;x
+griffins;Griffin Nest;;;;;;;;;;;;;x
+griffins_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.2;Woodcutters in [Root.GetName] talk about a leshen—an old forest spirit with a skull face that controls wolves and crows. People say trees move at night and paths close behind you. Nobody goes into the woods anymore.;;;;;;;;;;;;;x
+EVTOPTAcontract.2;Stay out of the woods.;;;;;;;;;;;;;x
+leshens;Leshen Haunting;;;;;;;;;;;;;x
+leshens_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.3;Endrega swarms have turned up in [Root.GetName]. The giant bugs dig into the ground and sting farmers and travelers with venom, and their queen keeps the brood growing.;;;;;;;;;;;;;x
+EVTOPTAcontract.3;Farmers can't work the fields like this.;;;;;;;;;;;;;x
+endregas;Endrega Swarm;;;;;;;;;;;;;x
+endregas_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.4;Bad rumors are coming out of [Root.GetName]. People talk about a striga—a cursed girl born from a dark union who leaves her crypt at night and eats whoever she catches.;;;;;;;;;;;;;x
+EVTOPTAcontract.4;A curse like this is serious.;;;;;;;;;;;;;x
+strigas;Striga Curse;;;;;;;;;;;;;x
+strigas_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.5;Graves in [Root.GetName] are open and empty. Ghouls came for the dead, and sometimes for the living, dragging bodies away. Locals blame the old battlefields.;;;;;;;;;;;;;x
+EVTOPTAcontract.5;Bury the dead right—and drive the creatures out.;;;;;;;;;;;;;x
+ghouls;Ghoul Infestation;;;;;;;;;;;;;x
+ghouls_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.6;A basilisk was spotted near [Root.GetName]. Its venom and gaze turn people and animals to stone. The roads are lined with stone figures that used to be people.;;;;;;;;;;;;;x
+EVTOPTAcontract.6;Warn the travelers.;;;;;;;;;;;;;x
+basilisks;Basilisk Lair;;;;;;;;;;;;;x
+basilisks_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.7;Harvesters in [Root.GetName] have started disappearing at noon. A noonwraith—the ghost of a woman who died in the fields—haunts the midday heat. Those who see her come back sick, or don't come back at all.;;;;;;;;;;;;;x
+EVTOPTAcontract.7;Nobody works the fields at noon.;;;;;;;;;;;;;x
+noonwraiths;Noonwraith Haunting;;;;;;;;;;;;;x
+noonwraiths_desc;;;;;;;;;;;;;;x
+EVTDESCcontract.102_vampires;Honored [Root.GetTitledName],\n\nThe vampire haunting [From.GetName] is dead. [FromFrom.GetFullName] cut off its head and burned the body the old way, so it won't come back.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_werewolves;Honored [Root.GetTitledName],\n\nThe beast of [From.GetName] is dead. [FromFrom.GetFullName] tracked the werewolf to its den and found a man at the end of the hunt.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_kikimoras;Honored [Root.GetTitledName],\n\nThe kikimora in [From.GetName] is gone. [FromFrom.GetFullName] dug it out of its nest and wiped out the brood.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_hellhounds;Honored [Root.GetTitledName],\n\nThe hellhounds of [From.GetName] are dead. [FromFrom.GetFullName] fought them off at the crossroads, and the night flames are gone.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_rotfiends;Honored [Root.GetTitledName],\n\nThe rotfiends poisoning [From.GetName] are cleared out. [FromFrom.GetFullName] burned the bodies and the field they came from.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_drowners;Honored [Root.GetTitledName],\n\nThe drowners at [From.GetName] are dealt with. [FromFrom.GetFullName] waded into the water and came back with a sack of heads.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_nekkers;Honored [Root.GetTitledName],\n\nThe nekkers in [From.GetName] are cleared out. [FromFrom.GetFullName] took the whole warren, so villagers can finally sleep.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_griffins;Honored [Root.GetTitledName],\n\nThe griffin of [From.GetName] is down. [FromFrom.GetFullName] lured it from its nest and brought it down. The body is something to see.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_leshens;Honored [Root.GetTitledName],\n\nThe leshen of [From.GetName] is gone. [FromFrom.GetFullName] found its totem, broke the roots tying it down, and walked out of the woods at dawn.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_endregas;Honored [Root.GetTitledName],\n\nThe endrega swarm in [From.GetName] is wiped out. [FromFrom.GetFullName] found the queen's tunnels and cleared out the brood.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_strigas;Honored [Root.GetTitledName],\n\nThe striga of [From.GetName] is handled. [FromFrom.GetFullName] waited in the crypt all night, and by morning the curse ended one way or another.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_ghouls;Honored [Root.GetTitledName],\n\nThe ghouls in [From.GetName] are put down. [FromFrom.GetFullName] cleared the graveyard and filled in the burrows.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_basilisks;Honored [Root.GetTitledName],\n\nThe basilisk of [From.GetName] is dead. [FromFrom.GetFullName] fought it with mirror-bright steel and brought back proof.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTDESCcontract.102_noonwraiths;Honored [Root.GetTitledName],\n\nThe noonwraith of [From.GetName] is banished. [FromFrom.GetFullName] met her in the fields at midday and sent her back to the grave.\n\nThe bounty on the board is due now.;;;;;;;;;;;;;x
+EVTOPTAcontract.102;Pay the agreed bounty.;;;;;;;;;;;;;x
+EVTOPTBcontract.102;Pay double. This job earned it.;;;;;;;;;;;;;x
+EVTOPTCcontract.102;Pay up, and mount the head in my hall.;;;;;;;;;;;;;x
+EVTOPTDcontract.102;Prices went up since we last talked. I'm paying half.;;;;;;;;;;;;;x
+EVTOPTEcontract.102;I won't pay for work peasants should've handled.;;;;;;;;;;;;;x
+contract_pay_tt;Pay the bounty: 15, 30, or 60 gold based on the monster.;;;;;;;;;;;;;x
+contract_pay_double_tt;Pay double the bounty and gain the witcher's favor.;;;;;;;;;;;;;x
+contract_trophy_tt;Pay the bounty and get a trophy for prestige and diplomacy, plus a monster mutagen for alchemists.;;;;;;;;;;;;;x
+contract_haggle_tt;Pay half the bounty. The witcher might hold a grudge.;;;;;;;;;;;;;x
+contract_stiff_tt;Pay nothing. The witcher will get angry and leave your court.;;;;;;;;;;;;;x
+EVTDESCcontract.110;[From.GetFullName] got hurt hunting monsters on your land. [From.GetSheHe] crawled back bleeding, and the contract isn't done yet.;;;;;;;;;;;;;x
+EVTOPTAcontract.110;Call for a healer.;;;;;;;;;;;;;x
+EVTOPTBcontract.110;Let [From.GetHerHim] rest.;;;;;;;;;;;;;x
+EVTDESCcontract.111;[From.GetFullName] came back from the hunt badly hurt. The monster is still out there, and [From.GetSheHe] won't be fighting it anytime soon.;;;;;;;;;;;;;x
+EVTOPTAcontract.111;A steep price.;;;;;;;;;;;;;x
+EVTDESCcontract.112;[From.GetFullName] went out to fight monsters on your land and didn't come back. A search party found the body, and the monsters are still loose.;;;;;;;;;;;;;x
+EVTOPTAcontract.112;Another person dead.;;;;;;;;;;;;;x
+EVTOPTBcontract.112;Give [From.GetHerHim] a proper burial.;;;;;;;;;;;;;x
+EVTDESCcontract.200;Villagers from [Root.GetName] came to the hall with their elder. Monsters are wrecking their land, and soldiers couldn't stop them. They heard witchers take paid contracts and want a notice posted in the market square.;;;;;;;;;;;;;x
+EVTOPTAcontract.200;Post a contract for a witcher.;;;;;;;;;;;;;x
+EVTOPTBcontract.200;Let the militia handle it.;;;;;;;;;;;;;x
+EVTOPTCcontract.200;Monsters happen. They'll have to deal with it.;;;;;;;;;;;;;x
+contract_posted;Contract Posted;;;;;;;;;;;;;x
+contract_posted_desc;A contract went up on the board. Witchers will come for the pay.;;;;;;;;;;;;;x
+monster_trophy_hall;Monster Trophy;;;;;;;;;;;;;x
+monster_trophy_hall_desc;A slain monster's head hangs in the great hall.;;;;;;;;;;;;;x
+famed_monster_slayer;Famed Monster Slayer;;;;;;;;;;;;;x
+famed_monster_slayer_desc;This witcher killed a monster everyone in the region feared.;;;;;;;;;;;;;x
+opinion_contract_paid_well;Paid Well;;;;;;;;;;;;;x
+opinion_contract_haggled;Haggled Over Bounty;;;;;;;;;;;;;x
+opinion_contract_stiffed;Refused to Pay Bounty;;;;;;;;;;;;;x
+opinion_contract_healed;Paid for Healer;;;;;;;;;;;;;x
+post_witcher_contract;Post a Witcher Contract;;;;;;;;;;;;;x
+post_witcher_contract_desc;Monsters are ruining my land. A notice on the board brings witchers for a fee, and they rarely fall for the same trick twice.;;;;;;;;;;;;;x
+post_contract_tt;Post a contract in a monster-plagued province. A witcher will come to handle it for a bounty.;;;;;;;;;;;;;x
+contract_no_infestation_tt;A province in your demesne has monsters and no posted contract.;;;;;;;;;;;;;x

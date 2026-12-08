@@ -1,0 +1,622 @@
+namespace = curse_contract
+
+##########################################################################
+# Witcher curse contracts
+#  1     : an AI witcher answers a posted curse contract (on the cursed; MTTH)
+#  10-12 : the contract giver is a player: choose the method, then pay
+#  20-25 : the witcher is a player (decision witcher_take_curse_contract)
+# Event targets: cc_witcher, cc_cursed, cc_giver
+# Witcher flags: cc_busy, cc_prepared, cc_method_<lift/kill/sorcery>, cc_result_<lifted/killed/failed/hurt/hexed/dead>
+##########################################################################
+
+# A witcher answers the contract (ROOT is the cursed)
+character_event = {
+	id = curse_contract.1
+	hide_window = yes
+
+	trigger = {
+		cc_open_contract_trigger = yes
+		OR = {
+			is_ruler = yes
+			host = { always = yes }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 6
+		modifier = { factor = 0.5 host = { any_courtier = { cc_available_witcher_trigger = yes } } }
+	}
+
+	option = {
+		name = OK
+		save_event_target_as = cc_cursed
+		if = {
+			limit = { is_ruler = yes }
+			save_event_target_as = cc_giver
+		}
+		else = {
+			host = { save_event_target_as = cc_giver }
+		}
+		event_target:cc_giver = {
+			random_courtier = {
+				limit = { cc_available_witcher_trigger = yes }
+				save_event_target_as = cc_witcher
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:cc_witcher = { always = yes } } }
+			witcher_order = {
+				random_society_member = {
+					limit = { cc_available_witcher_trigger = yes }
+					save_event_target_as = cc_witcher
+				}
+			}
+		}
+		if = {
+			limit = { event_target:cc_witcher = { always = yes } }
+			set_character_flag = cc_in_progress
+			event_target:cc_witcher = { set_character_flag = cc_busy }
+			if = {
+				limit = { event_target:cc_giver = { ai = no } }
+				event_target:cc_giver = { character_event = { id = curse_contract.10 } }
+			}
+			else = { # Nobody is watching: the witcher does the job
+				event_target:cc_witcher = {
+					random_list = {
+						60 = { set_character_flag = cc_method_lift }
+						30 = {
+							modifier = { factor = 0 NOT = { cc_can_kill_trigger = yes } }
+							modifier = { factor = 2 event_target:cc_giver = { trait = cruel } }
+							modifier = { factor = 0.3 event_target:cc_giver = { is_close_relative = event_target:cc_cursed } }
+							set_character_flag = cc_method_kill
+						}
+						30 = {
+							modifier = { factor = 0 NOT = { cc_can_use_sorcery_trigger = yes } }
+							modifier = { factor = 0 event_target:cc_giver = { NOT = { wealth = 100 } } }
+							set_character_flag = cc_method_sorcery
+							event_target:cc_giver = { wealth = -100 }
+						}
+					}
+					curse_contract_resolve_effect = yes
+					if = {
+						limit = {
+							OR = {
+								has_character_flag = cc_result_lifted
+								has_character_flag = cc_result_killed
+							}
+						}
+						curse_contract_fee_effect = yes
+					}
+				}
+				if = {
+					limit = {
+						ai = no
+						event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+					}
+					character_event = { id = curse_contract.12 }
+				}
+				event_target:cc_witcher = { curse_contract_apply_effect = yes }
+			}
+		}
+	}
+}
+
+# Giver (player) - the witcher has come
+character_event = {
+	id = curse_contract.10
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_family_trigger = yes } }
+		text = EVTDESCcurse_contract.10_family
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_striga_trigger = yes } }
+		text = EVTDESCcurse_contract.10_striga
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_wolf_trigger = yes } }
+		text = EVTDESCcurse_contract.10_wolf
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_beast_trigger = yes } }
+		text = EVTDESCcurse_contract.10_beast
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_toad_trigger = yes } }
+		text = EVTDESCcurse_contract.10_toad
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_hex_trigger = yes } }
+		text = EVTDESCcurse_contract.10_hex
+	}
+	picture = GFX_evt_courtiers_talking
+
+	is_triggered_only = yes
+
+	option = { # The witcher's way
+		name = EVTOPTAcurse_contract.10
+		custom_tooltip = { text = cc_method_lift_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_lift
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.11 days = 7 random = 7 }
+	}
+	option = { # Kill it
+		name = EVTOPTBcurse_contract.10
+		trigger = { event_target:cc_witcher = { cc_can_kill_trigger = yes } }
+		custom_tooltip = { text = cc_method_kill_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_kill
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.11 days = 7 random = 7 }
+	}
+	option = { # A sorcerer's help
+		name = EVTOPTCcurse_contract.10
+		trigger = {
+			event_target:cc_witcher = { cc_can_use_sorcery_trigger = yes }
+			wealth = 100
+		}
+		wealth = -100
+		custom_tooltip = { text = cc_method_sorcery_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_sorcery
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.11 days = 7 random = 7 }
+	}
+	option = { # Send the witcher away
+		name = EVTOPTDcurse_contract.10
+		custom_tooltip = { text = cc_dismiss_tt }
+		event_target:cc_witcher = { curse_contract_cancel_effect = yes }
+		event_target:cc_cursed = {
+			remove_character_modifier = curse_contract_posted
+			remove_character_modifier = family_curse_contract_posted
+		}
+	}
+}
+
+# Giver (player) - the result, and the pay
+character_event = {
+	id = curse_contract.11
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_dead } }
+		text = EVTDESCcurse_contract.11_dead
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = {
+				has_character_flag = cc_result_hurt
+				NOT = { has_character_flag = cc_result_dead }
+			}
+		}
+		text = EVTDESCcurse_contract.11_hurt
+	}
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_hexed } }
+		text = EVTDESCcurse_contract.11_hexed
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = {
+				has_character_flag = cc_result_failed
+				NOT = { has_character_flag = cc_result_hurt }
+				NOT = { has_character_flag = cc_result_hexed }
+				NOT = { has_character_flag = cc_result_dead }
+			}
+		}
+		text = EVTDESCcurse_contract.11_failed
+	}
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_killed } }
+		text = EVTDESCcurse_contract.11_killed
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_family_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_family
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_striga_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_striga
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_wolf_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_wolf
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_beast_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_beast
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_toad_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_toad
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_lifted }
+			event_target:cc_cursed = { cc_type_hex_trigger = yes }
+		}
+		text = EVTDESCcurse_contract.11_lifted_hex
+	}
+	picture = GFX_evt_courtiers_talking
+
+	is_triggered_only = yes
+
+	option = { # Pay the agreed fee
+		name = EVTOPTAcurse_contract.11
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		custom_tooltip = { text = cc_pay_tt }
+		event_target:cc_witcher = {
+			curse_contract_fee_effect = yes
+			curse_contract_apply_effect = yes
+		}
+	}
+	option = { # Pay double
+		name = EVTOPTBcurse_contract.11
+		trigger = {
+			event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } }
+			scaled_wealth = 0.2
+		}
+		custom_tooltip = { text = cc_pay_double_tt }
+		prestige = 15
+		event_target:cc_witcher = {
+			curse_contract_fee_effect = yes
+			curse_contract_fee_effect = yes
+			opinion = { modifier = opinion_contract_paid_well who = ROOT }
+			curse_contract_apply_effect = yes
+		}
+	}
+	option = { # Haggle
+		name = EVTOPTCcurse_contract.11
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		custom_tooltip = { text = cc_haggle_tt }
+		event_target:cc_witcher = {
+			curse_contract_half_fee_effect = yes
+			random = {
+				chance = 50
+				opinion = { modifier = opinion_contract_haggled who = ROOT }
+			}
+			curse_contract_apply_effect = yes
+		}
+	}
+	option = { # Refuse to pay
+		name = EVTOPTDcurse_contract.11
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		custom_tooltip = { text = cc_refuse_tt }
+		prestige = -20
+		event_target:cc_witcher = {
+			opinion = { modifier = opinion_contract_stiffed who = ROOT }
+			curse_contract_apply_effect = yes
+		}
+	}
+	option = { # Failed - pay for the trouble
+		name = EVTOPTEcurse_contract.11
+		trigger = {
+			event_target:cc_witcher = { has_character_flag = cc_result_failed }
+			event_target:cc_witcher = { NOT = { has_character_flag = cc_result_dead } }
+		}
+		wealth = -25
+		event_target:cc_witcher = {
+			wealth = 25
+			curse_contract_apply_effect = yes
+		}
+	}
+	option = { # Failed - nothing
+		name = EVTOPTFcurse_contract.11
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_failed } }
+		event_target:cc_witcher = { curse_contract_apply_effect = yes }
+	}
+}
+
+# The cursed (a player, at someone else's court) - a witcher lifted the curse
+character_event = {
+	id = curse_contract.12
+	desc = EVTDESCcurse_contract.12
+	picture = GFX_evt_recovery
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse_contract.12
+	}
+}
+
+# Witcher (player) - find a posted curse contract (decision witcher_take_curse_contract)
+character_event = {
+	id = curse_contract.20
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		name = OK
+		random_playable_ruler = {
+			limit = {
+				NOT = { character = ROOT }
+				OR = {
+					cc_open_contract_trigger = yes
+					any_courtier = { cc_open_contract_trigger = yes }
+				}
+			}
+			preferred_limit = { capital_scope = { region = world_the_north } }
+			save_event_target_as = cc_giver
+			if = {
+				limit = { cc_open_contract_trigger = yes }
+				save_event_target_as = cc_cursed
+			}
+			else = {
+				random_courtier = {
+					limit = { cc_open_contract_trigger = yes }
+					save_event_target_as = cc_cursed
+				}
+			}
+		}
+		if = {
+			limit = { event_target:cc_cursed = { always = yes } }
+			save_event_target_as = cc_witcher
+			set_character_flag = cc_busy
+			event_target:cc_cursed = { set_character_flag = cc_in_progress }
+			character_event = { id = curse_contract.21 days = 10 random = 10 }
+		}
+		else = {
+			character_event = { id = curse_contract.25 }
+		}
+	}
+}
+
+# Witcher (player) - arrival and investigation
+character_event = {
+	id = curse_contract.21
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_family_trigger = yes } }
+		text = EVTDESCcurse_contract.21_family
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_striga_trigger = yes } }
+		text = EVTDESCcurse_contract.21_striga
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_wolf_trigger = yes } }
+		text = EVTDESCcurse_contract.21_wolf
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_beast_trigger = yes } }
+		text = EVTDESCcurse_contract.21_beast
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_toad_trigger = yes } }
+		text = EVTDESCcurse_contract.21_toad
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_hex_trigger = yes } }
+		text = EVTDESCcurse_contract.21_hex
+	}
+	picture = GFX_evt_courtiers_talking
+
+	is_triggered_only = yes
+
+	option = { # Examine the cursed
+		name = EVTOPTAcurse_contract.21
+		random = {
+			chance = 50
+			modifier = { factor = 1.5 learning = 12 }
+			set_character_flag = cc_prepared
+		}
+		custom_tooltip = { text = cc_prepare_tt }
+		character_event = { id = curse_contract.22 days = 3 }
+	}
+	option = { # Question the household
+		name = EVTOPTBcurse_contract.21
+		random = {
+			chance = 50
+			modifier = { factor = 1.4 diplomacy = 12 }
+			modifier = { factor = 1.3 intrigue = 12 }
+			set_character_flag = cc_prepared
+		}
+		custom_tooltip = { text = cc_prepare_tt }
+		character_event = { id = curse_contract.22 days = 3 }
+	}
+	option = { # The bestiary
+		name = EVTOPTCcurse_contract.21
+		trigger = {
+			OR = {
+				any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary }
+				learning = 16
+			}
+		}
+		set_character_flag = cc_prepared
+		character_event = { id = curse_contract.22 days = 3 }
+	}
+	option = { # Potions and oils
+		name = EVTOPTDcurse_contract.21
+		trigger = {
+			OR = {
+				has_artifact = potion_swallow
+				has_artifact = potion_thunderbolt
+				has_artifact = witcher_blade_oil
+				has_artifact = witcher_decoction
+			}
+		}
+		custom_tooltip = { text = witcher_path_potions_tt }
+		hidden_tooltip = { witcher_self_prepare_effect = yes }
+		character_event = { id = curse_contract.22 days = 1 }
+	}
+}
+
+# Witcher (player) - how to break it
+character_event = {
+	id = curse_contract.22
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_family_trigger = yes } }
+		text = EVTDESCcurse_contract.22_family
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_striga_trigger = yes } }
+		text = EVTDESCcurse_contract.22_striga
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_wolf_trigger = yes } }
+		text = EVTDESCcurse_contract.22_wolf
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_beast_trigger = yes } }
+		text = EVTDESCcurse_contract.22_beast
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_toad_trigger = yes } }
+		text = EVTDESCcurse_contract.22_toad
+	}
+	desc = {
+		trigger = { event_target:cc_cursed = { cc_type_hex_trigger = yes } }
+		text = EVTDESCcurse_contract.22_hex
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = { # The witcher's way
+		name = EVTOPTAcurse_contract.22
+		custom_tooltip = { text = cc_method_lift_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_lift
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.23 days = 2 }
+	}
+	option = { # Kill it
+		name = EVTOPTBcurse_contract.22
+		trigger = { event_target:cc_witcher = { cc_can_kill_trigger = yes } }
+		custom_tooltip = { text = cc_method_kill_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_kill
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.23 days = 2 }
+	}
+	option = { # A sorcerer's help
+		name = EVTOPTCcurse_contract.22
+		trigger = {
+			event_target:cc_witcher = { cc_can_use_sorcery_trigger = yes }
+		}
+		event_target:cc_giver = { wealth = -100 }
+		custom_tooltip = { text = cc_method_sorcery_tt }
+		event_target:cc_witcher = {
+			set_character_flag = cc_method_sorcery
+			curse_contract_resolve_effect = yes
+		}
+		character_event = { id = curse_contract.23 days = 2 }
+	}
+	option = { # Walk away
+		name = EVTOPTDcurse_contract.22
+		curse_contract_cancel_effect = yes
+	}
+}
+
+# Witcher (player) - the result, and the pay
+character_event = {
+	id = curse_contract.23
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_dead } }
+		text = EVTDESCcurse_contract.23_dead
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = {
+				has_character_flag = cc_result_hurt
+				NOT = { has_character_flag = cc_result_dead }
+			}
+		}
+		text = EVTDESCcurse_contract.23_hurt
+	}
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_hexed } }
+		text = EVTDESCcurse_contract.23_hexed
+	}
+	desc = {
+		trigger = {
+			event_target:cc_witcher = {
+				has_character_flag = cc_result_failed
+				NOT = { has_character_flag = cc_result_hurt }
+				NOT = { has_character_flag = cc_result_hexed }
+				NOT = { has_character_flag = cc_result_dead }
+			}
+		}
+		text = EVTDESCcurse_contract.23_failed
+	}
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_killed } }
+		text = EVTDESCcurse_contract.23_killed
+	}
+	desc = {
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_lifted } }
+		text = EVTDESCcurse_contract.23_lifted
+	}
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	option = { # Take the fee
+		name = EVTOPTAcurse_contract.23
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		custom_tooltip = { text = cc_take_fee_tt }
+		curse_contract_fee_effect = yes
+		curse_contract_apply_effect = yes
+	}
+	option = { # Haggle
+		name = EVTOPTBcurse_contract.23
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		custom_tooltip = { text = cc_witcher_haggle_tt }
+		curse_contract_fee_effect = yes
+		random_list = {
+			50 = {
+				modifier = { factor = 1.5 diplomacy = 12 }
+				modifier = { factor = 1.3 intrigue = 12 }
+				curse_contract_half_fee_effect = yes
+			}
+			50 = {
+				event_target:cc_giver = { opinion = { modifier = opinion_contract_haggled who = ROOT } }
+			}
+		}
+		curse_contract_apply_effect = yes
+	}
+	option = { # Waive the fee
+		name = EVTOPTCcurse_contract.23
+		trigger = { event_target:cc_witcher = { OR = { has_character_flag = cc_result_lifted has_character_flag = cc_result_killed } } }
+		prestige = 25
+		event_target:cc_giver = { opinion = { modifier = opinion_contract_paid_well who = ROOT } }
+		curse_contract_apply_effect = yes
+	}
+	option = { # It did not work
+		name = EVTOPTDcurse_contract.23
+		trigger = { event_target:cc_witcher = { has_character_flag = cc_result_failed } }
+		curse_contract_apply_effect = yes
+	}
+}
+
+# Witcher (player) - no curse contracts posted anywhere
+character_event = {
+	id = curse_contract.25
+	desc = EVTDESCcurse_contract.25
+	picture = GFX_evt_mysterious_forest
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAcurse_contract.25
+		remove_character_modifier = on_the_path
+	}
+}

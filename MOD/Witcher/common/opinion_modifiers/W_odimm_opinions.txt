@@ -1,0 +1,15 @@
+# W_odimm_events
+opinion_bound_by_a_wish = {
+	opinion = 100
+}
+opinion_heart_of_stone = {
+	opinion = -30
+	months = 240
+}
+opinion_suspected_of_murder = {
+	opinion = -60
+	months = 240
+}
+opinion_gave_away_our_child = {
+	opinion = -100
+}

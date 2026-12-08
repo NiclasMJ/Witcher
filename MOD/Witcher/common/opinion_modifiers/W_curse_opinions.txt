@@ -1,0 +1,13 @@
+# W_curse_events
+# Held by a victim who knows who cursed them
+opinion_cursed_me = {
+	opinion = -75
+}
+# Held by the curser toward the victim (and the other way): links them, so the victim can confront the curser
+opinion_i_cursed_them = {
+	opinion = -5
+}
+opinion_lifted_my_curse = {
+	opinion = 40
+	months = 120
+}

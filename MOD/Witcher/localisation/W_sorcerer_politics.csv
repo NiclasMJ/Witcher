@@ -1,0 +1,86 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+brotherhood_of_sorcerers;Brotherhood of Sorcerers;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_desc;The sorcerers of the North belong to the Brotherhood. It is governed by the Chapter, whose members sit on Thanedd and make the rules every mage is bound to follow - in theory. The sorceresses have long since gone their own way, in the Lodge.;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_1_male;Mage;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_2_male;Master Sorcerer;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_3_male;Member of the Chapter;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_4_male;Head of the Chapter;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_1_female;Sorceress;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_2_female;Master Sorceress;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_3_female;Member of the Chapter;;;;;;;;;;;;;x
+brotherhood_of_sorcerers_rank_4_female;Head of the Chapter;;;;;;;;;;;;;x
+currency_name_brotherhood_of_sorcerers;Standing;;;;;;;;;;;;;x
+lodge_of_sorceresses;Lodge of Sorceresses;;;;;;;;;;;;;x
+lodge_of_sorceresses_desc;The sorceresses of the North, bound together in a secret circle. They have decided that the fate of the world is too important to be left to kings - or to the men of the Chapter. They advise, they arrange marriages, they make and unmake alliances - and sometimes kings.;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_1_male;Initiate;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_2_male;Sister of the Lodge;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_3_male;Elder of the Lodge;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_4_male;Mistress of the Lodge;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_1_female;Initiate;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_2_female;Sister of the Lodge;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_3_female;Elder of the Lodge;;;;;;;;;;;;;x
+lodge_of_sorceresses_rank_4_female;Mistress of the Lodge;;;;;;;;;;;;;x
+currency_name_lodge_of_sorceresses;Influence;;;;;;;;;;;;;x
+witch_hunts;Witch Hunts;;;;;;;;;;;;;x
+witch_hunts_desc;Sorcerers are hunted down in this ruler's lands, and those who are caught are burned.;;;;;;;;;;;;;x
+chapter_favour;Favour of the Chapter;;;;;;;;;;;;;x
+chapter_favour_desc;The Chapter of Sorcerers looks kindly upon this ruler.;;;;;;;;;;;;;x
+chapter_sanctions;Sanctioned by the Chapter;;;;;;;;;;;;;x
+chapter_sanctions_desc;The Chapter has forbidden every mage to serve this ruler.;;;;;;;;;;;;;x
+lodge_favour;Favour of the Lodge;;;;;;;;;;;;;x
+lodge_favour_desc;The Lodge of Sorceresses counts this ruler among its friends.;;;;;;;;;;;;;x
+lodge_displeasure;Displeasure of the Lodge;;;;;;;;;;;;;x
+lodge_displeasure_desc;This ruler has crossed the Lodge of Sorceresses.;;;;;;;;;;;;;x
+thanedd_traitor;Traitor of Thanedd;;;;;;;;;;;;;x
+thanedd_traitor_desc;Betrayed the Chapter of Sorcerers in a failed coup.;;;;;;;;;;;;;x
+opinion_chapter_favour;Favoured by the Chapter;;;;;;;;;;;;;x
+opinion_chapter_sanctions;Sanctioned by the Chapter;;;;;;;;;;;;;x
+opinion_witch_hunter;Witch Hunter;;;;;;;;;;;;;x
+opinion_burned_a_sorcerer;Burned a Sorcerer;;;;;;;;;;;;;x
+opinion_supported_lodge;Supported the Lodge;;;;;;;;;;;;;x
+opinion_refused_lodge;Refused the Sorcerers;;;;;;;;;;;;;x
+opinion_lodge_exposed;Exposed Me;;;;;;;;;;;;;x
+opinion_lodge_blackmail;Blackmailed Me;;;;;;;;;;;;;x
+chapter_neutrality_edict_tt;The Chapter has not forbidden mages to take part in war (Nilfgaardian mages ignore the Chapter);;;;;;;;;;;;;x
+EVTDESCchapter.12;The Chapter of Sorcerers has a new Head: [From.GetFullName]. Every mage of the North now answers, at least in name, to [From.GetHerHim].;;;;;;;;;;;;;x
+EVTOPTAchapter.12;Noted.;;;;;;;;;;;;;x
+EVTDESCchapter.21;The Chapter of Sorcerers has met in conclave on Thanedd. Its edict: no mage of the Brotherhood shall use magic on the battlefield or against the walls of a castle for the next five years. Your court mage has made it clear that the edict will be obeyed.;;;;;;;;;;;;;x
+EVTOPTAchapter.21;Sorcerers and their rules...;;;;;;;;;;;;;x
+EVTDESCchapter.22;The Chapter of Sorcerers has met in conclave on Thanedd and has condemned your hunting of sorcerers. No mage of the Brotherhood will serve you, and every sorcerer of the North now counts you as an enemy.;;;;;;;;;;;;;x
+EVTOPTAchapter.22;Let them come. The stakes are ready.;;;;;;;;;;;;;x
+EVTDESCchapter.23;The Chapter of Sorcerers has met in conclave on Thanedd. Your court mage brings a letter from [From.GetFullName], Head of the Chapter: the academies of Aretuza and Ban Ard need funds, and the Chapter would be grateful to the rulers who help.;;;;;;;;;;;;;x
+EVTOPTAchapter.23;The Chapter shall have 50 gold.;;;;;;;;;;;;;x
+EVTOPTBchapter.23;Let the sorcerers pay for their own schools.;;;;;;;;;;;;;x
+chapter_favour_opinion_tt;Every sorcerer of the Brotherhood and the Lodge will think better of you;;;;;;;;;;;;;x
+EVTDESCchapter.41;Your soldiers came for [From.GetFullName], but the sorcerer was gone. Witnesses speak of a flash of light and the smell of ozone - a portal.;;;;;;;;;;;;;x
+EVTOPTAchapter.41;Find [From.GetHerHim]!;;;;;;;;;;;;;x
+EVTDESCchapter.42;Your witch hunters have caught [From.GetFullName], who practised the forbidden arts within your realm. Bound in dimeritium shackles, the sorcerer cannot use magic, and now awaits your judgement.;;;;;;;;;;;;;x
+EVTOPTAchapter.42;Burn the witch!;;;;;;;;;;;;;x
+EVTOPTBchapter.42;Keep [From.GetHerHim] in the dungeon.;;;;;;;;;;;;;x
+EVTOPTCchapter.42;Let [From.GetHerHim] go - and never come back.;;;;;;;;;;;;;x
+burned_sorcerer_tt;Every sorcerer of the Brotherhood and the Lodge will hate you. The sorcerers may seek revenge;;;;;;;;;;;;;x
+EVTDESCchapter.45;You wake in the night. The candles have lit themselves, and a woman stands at the foot of your bed. 'You burned my sister,' she says. The air crackles with magic.;;;;;;;;;;;;;x
+EVTOPTAchapter.45;Guards! GUARDS!;;;;;;;;;;;;;x
+EVTOPTBchapter.45;Wait! I will end the hunts, I swear it!;;;;;;;;;;;;;x
+sorceress_revenge_survived_tt;You may survive, wounded - more likely with a witcher at court, a skilled spymaster or a protection spell;;;;;;;;;;;;;x
+sorceress_revenge_killed_tt;You may die;;;;;;;;;;;;;x
+EVTDESCchapter.60_funding;[lodge_sorceress.GetFullName] asks to speak with you alone. 'Certain friends of mine,' [lodge_sorceress.GetSheHe] says, 'are working for the good of the North. They need gold - 75 crowns - and they never forget those who help them.';;;;;;;;;;;;;x
+EVTDESCchapter.60_meeting;[lodge_sorceress.GetFullName] asks to speak with you alone. 'Certain friends of mine need a discreet place to meet. Your castle would be ideal. No one would know - and they never forget those who help them.';;;;;;;;;;;;;x
+EVTOPTAchapter.60;Here is the gold.;;;;;;;;;;;;;x
+EVTOPTBchapter.60;Your friends are welcome here.;;;;;;;;;;;;;x
+EVTOPTCchapter.60;I do not deal with secret societies.;;;;;;;;;;;;;x
+lodge_meeting_rumours_tt;Rumours of witches meeting in your castle may reach the priests (piety loss);;;;;;;;;;;;;x
+EVTDESCchapter.65;Your spymaster has made a discovery: [lodge_sorceress.GetFullName], your court mage, belongs to a secret circle of sorceresses - the Lodge. They meet in secret, correspond in code, and discuss the affairs of kings. Yours included.;;;;;;;;;;;;;x
+EVTOPTAchapter.65;Get that witch out of my court!;;;;;;;;;;;;;x
+EVTOPTBchapter.65;Say nothing. Knowledge is power.;;;;;;;;;;;;;x
+EVTOPTCchapter.65;Let us see how much [lodge_sorceress.GetSheHe] will pay for my silence.;;;;;;;;;;;;;x
+EVTDESCchapter.81;Terrible news from Thanedd. During the conclave, [From.GetFullName] and sorcerers in the service of Nilfgaard seized the island. The Head of the Chapter has fallen, members of the Chapter were murdered, and [From.GetFullName] now leads what remains of it. The Emperor's influence over the mages of the North has never been greater.;;;;;;;;;;;;;x
+EVTOPTAchapter.81;Can no one be trusted?;;;;;;;;;;;;;x
+EVTDESCchapter.82;News from Thanedd. During the conclave, [From.GetFullName] tried to seize the Chapter on behalf of Nilfgaard, but the plot was uncovered. The traitor fled through a portal, and is said to have found refuge at the Emperor's court.;;;;;;;;;;;;;x
+EVTOPTAchapter.82;Treachery everywhere.;;;;;;;;;;;;;x
+proclaim_witch_hunt;Proclaim a Witch Hunt;;;;;;;;;;;;;x
+proclaim_witch_hunt_desc;Sorcerers are a danger to the realm and to the faith. Hunt them down, and let the fires cleanse the land.;;;;;;;;;;;;;x
+proclaim_witch_hunt_tt;Sorcerers in your realm will flee or be caught. Every sorcerer of the Brotherhood and the Lodge will hate you, and the Chapter may sanction you;;;;;;;;;;;;;x
+end_witch_hunt;End the Witch Hunt;;;;;;;;;;;;;x
+end_witch_hunt_desc;The hunts have gone on long enough.;;;;;;;;;;;;;x
+witch_hunt_one_year_tt;The witch hunt has lasted at least a year;;;;;;;;;;;;;x

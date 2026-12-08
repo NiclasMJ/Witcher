@@ -1,0 +1,136 @@
+# Province scope: remove every monster infestation
+remove_monster_infestation_effect = {
+	remove_province_modifier = vampires
+	remove_province_modifier = werewolves
+	remove_province_modifier = kikimoras
+	remove_province_modifier = hellhounds
+	remove_province_modifier = rotfiends
+	remove_province_modifier = drowners
+	remove_province_modifier = nekkers
+	remove_province_modifier = griffins
+	remove_province_modifier = leshens
+	remove_province_modifier = endregas
+	remove_province_modifier = strigas
+	remove_province_modifier = ghouls
+	remove_province_modifier = basilisks
+	remove_province_modifier = noonwraiths
+}
+
+# Province scope, ROOT = witcher: the witcher is killed unless protected by a spell.
+# If protected the contract is fulfilled instead (contract.101).
+contract_witcher_death_effect = {
+	if = {
+		limit = { ROOT = { NOT = { has_character_modifier = protection_spell } } }
+		ROOT = { death = { death_reason = death_monsters } }
+		owner = { character_event = { id = contract.112 } }
+	}
+	if = {
+		limit = { ROOT = { has_character_modifier = protection_spell } }
+		province_event = { id = contract.101 }
+	}
+}
+
+# Used in contract.102 (ROOT = ruler, FROM = province, FROMFROM = witcher)
+# Closes the contract: monsters are gone, the notice is taken down, the witcher is marked as having worked.
+contract_finish_effect = {
+	FROM = {
+		remove_monster_infestation_effect = yes
+		remove_province_modifier = contract_posted
+		add_province_modifier = { name = monster_purge duration = 365 hidden = yes }
+	}
+	FROMFROM = {
+		add_blood_splatter_effect = yes
+		add_character_modifier = { name = recent_witcher_work duration = 180 hidden = yes }
+	}
+}
+
+# Used in contract.102. Full bounty: 15 / 30 / 60 gold according to the monster's tier.
+# The witcher also earns experience in the Order of the Witchers.
+contract_pay_effect = {
+	if = {
+		limit = { FROM = { monster_tier_minor_trigger = yes } }
+		wealth = -15
+		FROMFROM = {
+			wealth = 15
+			add_society_currency_tiny_effect = yes
+		}
+	}
+	if = {
+		limit = { FROM = { monster_tier_medium_trigger = yes } }
+		wealth = -30
+		FROMFROM = {
+			wealth = 30
+			add_society_currency_minor_effect = yes
+		}
+	}
+	if = {
+		limit = { FROM = { monster_tier_major_trigger = yes } }
+		wealth = -60
+		FROMFROM = {
+			wealth = 60
+			add_society_currency_medium_effect = yes
+			add_character_modifier = { name = famed_monster_slayer duration = 3650 }
+		}
+	}
+}
+
+# Double bounty
+contract_pay_double_effect = {
+	if = {
+		limit = { FROM = { monster_tier_minor_trigger = yes } }
+		wealth = -30
+		FROMFROM = {
+			wealth = 30
+			add_society_currency_tiny_effect = yes
+		}
+	}
+	if = {
+		limit = { FROM = { monster_tier_medium_trigger = yes } }
+		wealth = -60
+		FROMFROM = {
+			wealth = 60
+			add_society_currency_minor_effect = yes
+		}
+	}
+	if = {
+		limit = { FROM = { monster_tier_major_trigger = yes } }
+		wealth = -120
+		FROMFROM = {
+			wealth = 120
+			add_society_currency_medium_effect = yes
+			add_character_modifier = { name = famed_monster_slayer duration = 3650 }
+		}
+	}
+}
+
+# Half bounty (haggling)
+contract_pay_half_effect = {
+	if = {
+		limit = { FROM = { monster_tier_minor_trigger = yes } }
+		wealth = -8
+		FROMFROM = { wealth = 8 }
+	}
+	if = {
+		limit = { FROM = { monster_tier_medium_trigger = yes } }
+		wealth = -15
+		FROMFROM = { wealth = 15 }
+	}
+	if = {
+		limit = { FROM = { monster_tier_major_trigger = yes } }
+		wealth = -30
+		FROMFROM = { wealth = 30 }
+	}
+}
+
+# Ruler scope: post a contract in one monster-ridden province of the demesne.
+# Also sets invited_witcher so that witchers prefer to come to this court (see witcher.3 / witcher.301)
+contract_post_effect = {
+	random_demesne_province = {
+		limit = {
+			has_monster_infestation_trigger = yes
+			NOT = { has_province_modifier = contract_posted }
+		}
+		add_province_modifier = { name = contract_posted duration = 540 }
+	}
+	set_character_flag = invited_witcher
+}

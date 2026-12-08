@@ -1,0 +1,2171 @@
+namespace = culture_flavour
+
+##########################################################################
+# Per-culture flavour events
+# Each event fires at most once every 10 years per ruler (flag cf_<id>).
+##########################################################################
+
+# Raiding season
+character_event = {
+	id = culture_flavour.1
+	desc = EVTDESCculture_flavour.1
+	picture = GFX_evt_longships_at_sea_oldgods
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = skellige
+		NOT = { culture = wilderness }
+		war = no
+		is_adult = yes
+		OR = {
+			NOT = { has_character_flag = cf_1 }
+			had_character_flag = { flag = cf_1 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	immediate = {
+		clr_character_flag = cf_1
+		set_character_flag = cf_1
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.1
+		random_list = {
+			70 = {
+				wealth = 50
+				prestige = 50
+			}
+			30 = {
+				prestige = 20
+				add_trait = wounded
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.1
+		wealth = 20
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.1
+		prestige = -20
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Drinking contest
+character_event = {
+	id = culture_flavour.2
+	desc = EVTDESCculture_flavour.2
+	picture = GFX_evt_viking_throneroom_oldgods
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = skellige
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_2 }
+			had_character_flag = { flag = cf_2 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_2
+		set_character_flag = cf_2
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.2
+		random_list = {
+			60 = { prestige = 30 }
+			40 = {
+				prestige = -15
+				random = {
+					chance = 30
+					add_trait = drunkard
+				}
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0.2 trait = temperate }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.2
+		prestige = -10
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Priestesses of Freya
+character_event = {
+	id = culture_flavour.3
+	desc = EVTDESCculture_flavour.3
+	picture = GFX_evt_hellenic_temple
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = skellige
+		NOT = { culture = wilderness }
+		religion = freya
+		wealth = 30
+		OR = {
+			NOT = { has_character_flag = cf_3 }
+			had_character_flag = { flag = cf_3 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_3
+		set_character_flag = cf_3
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.3
+		wealth = -30
+		piety = 25
+		add_character_modifier = { name = freya_blessing duration = 1825 }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.3
+		piety = -15
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Wine harvest
+character_event = {
+	id = culture_flavour.10
+	desc = {
+		trigger = { has_character_flag = toussaint_vintage_good }
+		text = EVTDESCculture_flavour.10_good
+	}
+	desc = {
+		trigger = { has_character_flag = toussaint_vintage_bad }
+		text = EVTDESCculture_flavour.10_bad
+	}
+	picture = GFX_evt_peasants
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = toussaint
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_10 }
+			had_character_flag = { flag = cf_10 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 48
+	}
+
+	immediate = {
+		clr_character_flag = cf_10
+		set_character_flag = cf_10
+		random_list = {
+			60 = { set_character_flag = toussaint_vintage_good }
+			40 = { set_character_flag = toussaint_vintage_bad }
+		}
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.10
+		trigger = {
+			has_character_flag = toussaint_vintage_good
+		}
+		wealth = -20
+		prestige = 20
+		capital_scope = { add_province_modifier = { name = fine_vintage duration = 1095 } }
+		clr_character_flag = toussaint_vintage_good
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.10
+		trigger = {
+			has_character_flag = toussaint_vintage_good
+		}
+		wealth = 60
+		clr_character_flag = toussaint_vintage_good
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.10
+		trigger = {
+			has_character_flag = toussaint_vintage_bad
+			wealth = 40
+		}
+		wealth = -40
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		clr_character_flag = toussaint_vintage_bad
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTDculture_flavour.10
+		trigger = {
+			has_character_flag = toussaint_vintage_bad
+		}
+		capital_scope = { add_province_modifier = { name = spoiled_vintage duration = 730 } }
+		clr_character_flag = toussaint_vintage_bad
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Knight-errant
+character_event = {
+	id = culture_flavour.11
+	desc = EVTDESCculture_flavour.11
+	picture = GFX_evt_knight_kneeling
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = toussaint
+		NOT = { culture = wilderness }
+		any_courtier = {
+			is_female = no
+			is_adult = yes
+			NOT = { age = 30 }
+			is_ruler = no
+			prisoner = no
+			martial = 8
+		}
+		OR = {
+			NOT = { has_character_flag = cf_11 }
+			had_character_flag = { flag = cf_11 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	immediate = {
+		clr_character_flag = cf_11
+		set_character_flag = cf_11
+		random_courtier = {
+			limit = {
+				is_female = no
+				is_adult = yes
+				NOT = { age = 30 }
+				is_ruler = no
+				prisoner = no
+				martial = 8
+			}
+			save_event_target_as = knight_errant
+		}
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.11
+		event_target:knight_errant = {
+			random_list = {
+				60 = {
+					add_character_modifier = { name = knight_errant_glory duration = -1 }
+					opinion = { modifier = opinion_honoured_tradition who = ROOT }
+				}
+				30 = { add_trait = wounded }
+				10 = { death = { death_reason = death_battle } }
+			}
+		}
+		prestige = 15
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.11
+		event_target:knight_errant = { opinion = { modifier = opinion_scorned_tradition who = ROOT } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Masked ball
+character_event = {
+	id = culture_flavour.12
+	desc = EVTDESCculture_flavour.12
+	picture = GFX_evt_fancy_feast
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = toussaint
+		NOT = { culture = wilderness }
+		wealth = 15
+		OR = {
+			NOT = { has_character_flag = cf_12 }
+			had_character_flag = { flag = cf_12 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	immediate = {
+		clr_character_flag = cf_12
+		set_character_flag = cf_12
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.12
+		wealth = -40
+		prestige = 30
+		add_character_modifier = { name = toussaint_masked_ball duration = 730 }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 60 } }
+			modifier = { factor = 0.3 trait = shy }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.12
+		wealth = -15
+		prestige = 10
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.12
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Remembering Calanthe
+character_event = {
+	id = culture_flavour.20
+	desc = EVTDESCculture_flavour.20
+	picture = GFX_evt_feast
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = cintran
+		NOT = { culture = wilderness }
+		wealth = 20
+		OR = {
+			NOT = { has_character_flag = cf_20 }
+			had_character_flag = { flag = cf_20 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_20
+		set_character_flag = cf_20
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.20
+		wealth = -20
+		prestige = 30
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 30 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.20
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Suitors for the princess
+character_event = {
+	id = culture_flavour.21
+	desc = EVTDESCculture_flavour.21
+	picture = GFX_evt_throne_room
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = cintran
+		NOT = { culture = wilderness }
+		any_child = {
+			is_female = yes
+			is_married = no
+			is_betrothed = no
+			age = 15
+			NOT = { age = 25 }
+			host = { character = ROOT }
+		}
+		OR = {
+			NOT = { has_character_flag = cf_21 }
+			had_character_flag = { flag = cf_21 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_21
+		set_character_flag = cf_21
+		random_child = {
+			limit = {
+				is_female = yes
+				is_married = no
+				is_betrothed = no
+				age = 15
+				NOT = { age = 25 }
+				host = { character = ROOT }
+			}
+			save_event_target_as = cintran_daughter
+		}
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.21
+		event_target:cintran_daughter = { opinion = { modifier = opinion_honoured_tradition who = ROOT } }
+		prestige = -10
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.21
+		prestige = 20
+		event_target:cintran_daughter = { opinion = { modifier = opinion_scorned_tradition who = ROOT } }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+}
+
+# Skellige warrior
+character_event = {
+	id = culture_flavour.22
+	desc = EVTDESCculture_flavour.22
+	picture = GFX_evt_vikings_arriving_oldgods
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = cintran
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_22 }
+			had_character_flag = { flag = cf_22 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_22
+		set_character_flag = cf_22
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.22
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = skellige
+			religion = freya
+			female = no
+			age = 30
+			trait = skilled_warrior
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.22
+		prestige = -5
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# New vein
+character_event = {
+	id = culture_flavour.30
+	desc = EVTDESCculture_flavour.30
+	picture = GFX_evt_weaponsmith
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = koviri
+		NOT = { culture = wilderness }
+		any_demesne_province = {
+			OR = {
+				terrain = mountain
+				terrain = hills
+			}
+		}
+		OR = {
+			NOT = { has_character_flag = cf_30 }
+			had_character_flag = { flag = cf_30 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_30
+		set_character_flag = cf_30
+		random_demesne_province = {
+			limit = {
+				OR = {
+					terrain = mountain
+					terrain = hills
+				}
+			}
+			save_event_target_as = new_vein
+		}
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.30
+		event_target:new_vein = { add_province_modifier = { name = kovir_rich_vein duration = 3650 } }
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.30
+		wealth = 80
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = greedy }
+		}
+	}
+}
+
+# Merchant guilds
+character_event = {
+	id = culture_flavour.31
+	desc = EVTDESCculture_flavour.31
+	picture = GFX_evt_market
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = koviri
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_31 }
+			had_character_flag = { flag = cf_31 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_31
+		set_character_flag = cf_31
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.31
+		add_character_modifier = { name = kovir_guild_privileges duration = 1825 }
+		prestige = -10
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.31
+		add_character_modifier = { name = kovir_guild_resentment duration = 730 }
+		prestige = 20
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Neutrality
+character_event = {
+	id = culture_flavour.32
+	desc = EVTDESCculture_flavour.32
+	picture = GFX_evt_council
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = koviri
+		NOT = { culture = wilderness }
+		war = no
+		OR = {
+			NOT = { has_character_flag = cf_32 }
+			had_character_flag = { flag = cf_32 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_32
+		set_character_flag = cf_32
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.32
+		add_character_modifier = { name = kovir_neutrality duration = 1825 }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.32
+		wealth = -50
+		prestige = 40
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 0 NOT = { wealth = 100 } }
+		}
+	}
+}
+
+# Oxenfurt scholar
+character_event = {
+	id = culture_flavour.40
+	desc = EVTDESCculture_flavour.40
+	picture = GFX_evt_library
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = redanian
+		NOT = { culture = wilderness }
+		wealth = 20
+		OR = {
+			NOT = { has_character_flag = cf_40 }
+			had_character_flag = { flag = cf_40 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_40
+		set_character_flag = cf_40
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.40
+		wealth = -20
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = redanian
+			religion = ROOT
+			female = no
+			age = 50
+			attributes = {
+				learning = 14
+			}
+			trait = scholar
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.40
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Spy network
+character_event = {
+	id = culture_flavour.41
+	desc = EVTDESCculture_flavour.41
+	picture = GFX_evt_spymaster
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = redanian
+		NOT = { culture = wilderness }
+		wealth = 40
+		OR = {
+			NOT = { has_character_flag = cf_41 }
+			had_character_flag = { flag = cf_41 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_41
+		set_character_flag = cf_41
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.41
+		wealth = -40
+		add_character_modifier = { name = redanian_intelligence duration = 1825 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 60 } }
+			modifier = { factor = 2 trait = paranoid }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.41
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Eternal Fire preachers
+character_event = {
+	id = culture_flavour.42
+	desc = EVTDESCculture_flavour.42
+	picture = GFX_evt_witch_burning
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = redanian
+		NOT = { culture = wilderness }
+		NOT = { religion = eternal_fire }
+		OR = {
+			NOT = { has_character_flag = cf_42 }
+			had_character_flag = { flag = cf_42 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_42
+		set_character_flag = cf_42
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.42
+		capital_scope = { add_province_modifier = { name = fire_preachers duration = 1095 } }
+		any_vassal = {
+			limit = { religion = eternal_fire }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.42
+		prestige = 10
+		any_vassal = {
+			limit = { religion = eternal_fire }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = tolerant }
+		}
+	}
+}
+
+# Blue Stripes
+character_event = {
+	id = culture_flavour.50
+	desc = EVTDESCculture_flavour.50
+	picture = GFX_evt_large_army
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = temerian
+		NOT = { culture = wilderness }
+		wealth = 50
+		OR = {
+			NOT = { has_character_flag = cf_50 }
+			had_character_flag = { flag = cf_50 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_50
+		set_character_flag = cf_50
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.50
+		wealth = -50
+		add_character_modifier = { name = blue_stripes duration = 3650 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 80 } }
+			modifier = { factor = 2 war = yes }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.50
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Non-human quarter riot
+character_event = {
+	id = culture_flavour.51
+	desc = EVTDESCculture_flavour.51
+	picture = GFX_evt_burning_house
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = temerian
+		NOT = { culture = wilderness }
+		trait = human_race
+		OR = {
+			NOT = { has_character_flag = cf_51 }
+			had_character_flag = { flag = cf_51 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_51
+		set_character_flag = cf_51
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.51
+		prestige = 10
+		any_vassal = {
+			limit = { trait = racist }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 3 trait = tolerant }
+			modifier = { factor = 0 trait = racist }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.51
+		capital_scope = { add_province_modifier = { name = riot_damage duration = 730 } }
+		any_vassal = {
+			limit = { trait = tolerant }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 3 trait = racist }
+			modifier = { factor = 0 trait = tolerant }
+		}
+	}
+}
+
+# Bear hunt in the Blue Mountains
+character_event = {
+	id = culture_flavour.60
+	desc = EVTDESCculture_flavour.60
+	picture = GFX_evt_moonlit_mountains_hf
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = kaedweni
+		NOT = { culture = wilderness }
+		is_adult = yes
+		OR = {
+			NOT = { has_character_flag = cf_60 }
+			had_character_flag = { flag = cf_60 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_60
+		set_character_flag = cf_60
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.60
+		random_list = {
+			50 = { prestige = 40 }
+			30 = { prestige = 10 }
+			20 = {
+				add_trait = wounded
+				prestige = 10
+			}
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 trait = brave }
+			modifier = { factor = 0.2 trait = craven }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.60
+		prestige = -10
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Frontier garrisons
+character_event = {
+	id = culture_flavour.61
+	desc = EVTDESCculture_flavour.61
+	picture = GFX_evt_mountaintop_castle_hf
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = kaedweni
+		NOT = { culture = wilderness }
+		wealth = 30
+		OR = {
+			NOT = { has_character_flag = cf_61 }
+			had_character_flag = { flag = cf_61 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_61
+		set_character_flag = cf_61
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.61
+		wealth = -30
+		add_character_modifier = { name = kaedweni_frontier_garrisons duration = 1825 }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.61
+		prestige = -10
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Dwarven builders
+character_event = {
+	id = culture_flavour.70
+	desc = EVTDESCculture_flavour.70
+	picture = GFX_evt_weaponsmith
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = aedirnian
+		NOT = { culture = wilderness }
+		wealth = 30
+		OR = {
+			NOT = { has_character_flag = cf_70 }
+			had_character_flag = { flag = cf_70 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_70
+		set_character_flag = cf_70
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.70
+		wealth = -30
+		capital_scope = { add_province_modifier = { name = mahakam_craftsmen duration = 1825 } }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 trait = racist }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.70
+		any_vassal = {
+			limit = { trait = racist }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Elves of the Valley of Flowers
+character_event = {
+	id = culture_flavour.71
+	desc = EVTDESCculture_flavour.71
+	picture = GFX_evt_mysterious_forest
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = aedirnian
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_71 }
+			had_character_flag = { flag = cf_71 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_71
+		set_character_flag = cf_71
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.71
+		prestige = -10
+		add_character_modifier = { name = elven_goodwill duration = 1825 }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 3 trait = tolerant }
+			modifier = { factor = 0 trait = racist }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.71
+		prestige = 10
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 3 trait = racist }
+		}
+	}
+}
+
+# Partisan militias
+character_event = {
+	id = culture_flavour.80
+	desc = EVTDESCculture_flavour.80
+	picture = GFX_evt_peasants
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = lyrian
+		NOT = { culture = wilderness }
+		wealth = 25
+		OR = {
+			NOT = { has_character_flag = cf_80 }
+			had_character_flag = { flag = cf_80 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_80
+		set_character_flag = cf_80
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.80
+		wealth = -25
+		add_character_modifier = { name = lyrian_militias duration = 1825 }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.80
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Rivian tensions
+character_event = {
+	id = culture_flavour.81
+	desc = EVTDESCculture_flavour.81
+	picture = GFX_evt_burning_house
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = lyrian
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_81 }
+			had_character_flag = { flag = cf_81 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_81
+		set_character_flag = cf_81
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.81
+		wealth = -20
+		prestige = 10
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 30 } }
+			modifier = { factor = 3 trait = tolerant }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.81
+		capital_scope = { add_province_modifier = { name = riot_damage duration = 730 } }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 3 trait = racist }
+		}
+	}
+}
+
+# Brokilon arrows
+character_event = {
+	id = culture_flavour.90
+	desc = EVTDESCculture_flavour.90
+	picture = GFX_evt_death_murder_unknown_arrow
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		OR = {
+			culture = verdenian
+			culture = cidarian
+		}
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_90 }
+			had_character_flag = { flag = cf_90 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_90
+		set_character_flag = cf_90
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.90
+		capital_scope = { add_province_modifier = { name = brokilon_logging_ban duration = 1825 } }
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.90
+		random_list = {
+			40 = { prestige = 20 }
+			60 = {
+				prestige = -20
+				wealth = -20
+			}
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.90
+		trigger = {
+			OR = {
+				trait = tolerant
+				religion = druidic
+			}
+			wealth = 25
+		}
+		wealth = -25
+		prestige = 10
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 40 } }
+		}
+	}
+}
+
+# Skellige raiders
+character_event = {
+	id = culture_flavour.91
+	desc = EVTDESCculture_flavour.91
+	picture = GFX_evt_longships_at_sea_oldgods
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		OR = {
+			culture = verdenian
+			culture = cidarian
+		}
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_91 }
+			had_character_flag = { flag = cf_91 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_91
+		set_character_flag = cf_91
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.91
+		trigger = {
+			wealth = 25
+		}
+		wealth = -25
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { wealth = 40 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.91
+		trigger = {
+			wealth = 40
+		}
+		wealth = -40
+		add_character_modifier = { name = coastal_watch duration = 3650 }
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { wealth = 60 } }
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.91
+		capital_scope = { add_province_modifier = { name = raided_coast duration = 730 } }
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Sodden Hill
+character_event = {
+	id = culture_flavour.100
+	desc = EVTDESCculture_flavour.100
+	picture = GFX_evt_died_funeral
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		OR = {
+			culture = sodden
+			culture = bruggian
+		}
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_100 }
+			had_character_flag = { flag = cf_100 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_100
+		set_character_flag = cf_100
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.100
+		trigger = {
+			NOT = { has_character_modifier = witch_hunts }
+		}
+		wealth = -20
+		prestige = 20
+		add_character_modifier = { name = sodden_remembrance duration = 1095 }
+		hidden_tooltip = { brotherhood_favour_effect = yes }
+		custom_tooltip = { text = chapter_favour_opinion_tt }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 30 } }
+			modifier = { factor = 0 has_character_modifier = witch_hunts }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.100
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Refugees from the Yaruga
+character_event = {
+	id = culture_flavour.101
+	desc = EVTDESCculture_flavour.101
+	picture = GFX_evt_peasants
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		OR = {
+			culture = sodden
+			culture = bruggian
+		}
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_101 }
+			had_character_flag = { flag = cf_101 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_101
+		set_character_flag = cf_101
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.101
+		wealth = -15
+		prestige = 10
+		capital_scope = { add_province_modifier = { name = refugee_settlers duration = 3650 } }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = kind }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.101
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = cruel }
+		}
+	}
+}
+
+# Day of the Great Sun
+character_event = {
+	id = culture_flavour.110
+	desc = EVTDESCculture_flavour.110
+	picture = GFX_evt_sun_temple
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = nilfgaardian
+		NOT = { culture = wilderness }
+		OR = {
+			religion = solar
+			religion = old_solar
+		}
+		wealth = 30
+		OR = {
+			NOT = { has_character_flag = cf_110 }
+			had_character_flag = { flag = cf_110 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_110
+		set_character_flag = cf_110
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.110
+		wealth = -30
+		piety = 30
+		prestige = 20
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.110
+		piety = 10
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Court intrigue
+character_event = {
+	id = culture_flavour.111
+	desc = EVTDESCculture_flavour.111
+	picture = GFX_evt_council_quarrelling
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = nilfgaardian
+		NOT = { culture = wilderness }
+		independent = no
+		top_liege = { has_landed_title = e_nilfgaard }
+		OR = {
+			NOT = { has_character_flag = cf_111 }
+			had_character_flag = { flag = cf_111 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_111
+		set_character_flag = cf_111
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.111
+		random_list = {
+			50 = {
+				modifier = { factor = 2 intrigue = 15 }
+				prestige = 30
+			}
+			50 = { prestige = -30 }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 intrigue = 12 }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.111
+		trigger = {
+			wealth = 40
+		}
+		wealth = -40
+		top_liege = { opinion = { modifier = opinion_honoured_tradition who = ROOT } }
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 NOT = { wealth = 60 } }
+		}
+	}
+}
+
+# Imperial levy
+character_event = {
+	id = culture_flavour.112
+	desc = EVTDESCculture_flavour.112
+	picture = GFX_evt_recieve_letter
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = nilfgaardian
+		NOT = { culture = wilderness }
+		independent = no
+		top_liege = { has_landed_title = e_nilfgaard }
+		NOT = { has_landed_title = e_nilfgaard }
+		OR = {
+			NOT = { has_character_flag = cf_112 }
+			had_character_flag = { flag = cf_112 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_112
+		set_character_flag = cf_112
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.112
+		trigger = {
+			wealth = 40
+		}
+		wealth = -40
+		top_liege = { opinion = { modifier = opinion_honoured_tradition who = ROOT } }
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 60 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.112
+		top_liege = { opinion = { modifier = opinion_scorned_tradition who = ROOT } }
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# Memories of independence
+character_event = {
+	id = culture_flavour.120
+	desc = EVTDESCculture_flavour.120
+	picture = GFX_evt_council
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture_group = southern_group
+		NOT = { culture = toussaint }
+		NOT = { culture = wilderness }
+		independent = no
+		top_liege = { has_landed_title = e_nilfgaard }
+		OR = {
+			NOT = { has_character_flag = cf_120 }
+			had_character_flag = { flag = cf_120 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_120
+		set_character_flag = cf_120
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.120
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.120
+		prestige = 10
+		top_liege = { opinion = { modifier = opinion_honoured_tradition who = ROOT } }
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_scorned_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = ambitious }
+		}
+	}
+}
+
+# Dragon sighted
+character_event = {
+	id = culture_flavour.130
+	desc = EVTDESCculture_flavour.130
+	picture = GFX_evt_desert
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = zerrikanian
+		NOT = { culture = wilderness }
+		is_adult = yes
+		OR = {
+			NOT = { has_character_flag = cf_130 }
+			had_character_flag = { flag = cf_130 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_130
+		set_character_flag = cf_130
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.130
+		trigger = {
+			wealth = 20
+		}
+		wealth = -20
+		piety = 40
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 30 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.130
+		piety = -30
+		random_list = {
+			30 = { prestige = 100 }
+			40 = {
+				add_trait = wounded
+				prestige = 20
+			}
+			30 = { death = { death_reason = death_accident } }
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 3 trait = brave }
+			modifier = { factor = 0 trait = craven }
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.130
+		ai_chance = {
+			factor = 30
+		}
+	}
+}
+
+# Warrior woman
+character_event = {
+	id = culture_flavour.131
+	desc = EVTDESCculture_flavour.131
+	picture = GFX_evt_horsemanship
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = zerrikanian
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_131 }
+			had_character_flag = { flag = cf_131 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_131
+		set_character_flag = cf_131
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.131
+		create_character = {
+			random_traits = yes
+			dynasty = random
+			culture = zerrikanian
+			religion = ROOT
+			female = yes
+			age = 25
+			trait = skilled_warrior
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.131
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# Memories of the Aen Seidhe
+character_event = {
+	id = culture_flavour.140
+	desc = EVTDESCculture_flavour.140
+	picture = GFX_evt_mysterious_forest
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture_group = elven_group
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_140 }
+			had_character_flag = { flag = cf_140 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_140
+		set_character_flag = cf_140
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.140
+		add_character_modifier = { name = elven_memories duration = 1825 }
+		ai_chance = {
+			factor = 60
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.140
+		prestige = 10
+		ai_chance = {
+			factor = 40
+		}
+	}
+}
+
+# The burden of long life
+character_event = {
+	id = culture_flavour.141
+	desc = EVTDESCculture_flavour.141
+	picture = GFX_evt_died_funeral
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture_group = elven_group
+		NOT = { culture = wilderness }
+		age = 100
+		NOT = { trait = depressed }
+		OR = {
+			NOT = { has_character_flag = cf_141 }
+			had_character_flag = { flag = cf_141 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 120
+	}
+
+	immediate = {
+		clr_character_flag = cf_141
+		set_character_flag = cf_141
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.141
+		piety = 20
+		random = {
+			chance = 20
+			add_trait = depressed
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = tolerant }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.141
+		prestige = 10
+		random = {
+			chance = 30
+			add_trait = racist
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 0 trait = tolerant }
+		}
+	}
+}
+
+# Forge contest
+character_event = {
+	id = culture_flavour.150
+	desc = EVTDESCculture_flavour.150
+	picture = GFX_evt_weaponsmith
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = dwarven
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_150 }
+			had_character_flag = { flag = cf_150 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_150
+		set_character_flag = cf_150
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.150
+		trigger = {
+			wealth = 30
+		}
+		wealth = -30
+		prestige = 30
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0 NOT = { wealth = 50 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.150
+		trigger = {
+			trait = craftsman
+		}
+		random_list = {
+			40 = { prestige = 60 }
+			60 = { prestige = -10 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 3 trait = craftsman }
+		}
+	}
+	option = {
+		name = EVTOPTCculture_flavour.150
+		ai_chance = {
+			factor = 20
+		}
+	}
+}
+
+# Dwarven brawl
+character_event = {
+	id = culture_flavour.151
+	desc = EVTDESCculture_flavour.151
+	picture = GFX_evt_feast
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = dwarven
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_151 }
+			had_character_flag = { flag = cf_151 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 72
+	}
+
+	immediate = {
+		clr_character_flag = cf_151
+		set_character_flag = cf_151
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.151
+		random_list = {
+			60 = { prestige = 25 }
+			40 = { add_trait = wounded }
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = wroth }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.151
+		wealth = -5
+		any_vassal = {
+			limit = { culture = ROOT }
+			opinion = { modifier = opinion_honoured_tradition who = ROOT }
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+# Gwyhyr sword
+character_event = {
+	id = culture_flavour.160
+	desc = EVTDESCculture_flavour.160
+	picture = GFX_evt_weaponsmith
+
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		culture = gnomish
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_character_flag = cf_160 }
+			had_character_flag = { flag = cf_160 days = 3650 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 96
+	}
+
+	immediate = {
+		clr_character_flag = cf_160
+		set_character_flag = cf_160
+	}
+
+	option = {
+		name = EVTOPTAculture_flavour.160
+		trigger = {
+			wealth = 100
+		}
+		wealth = -100
+		add_artifact = gwyhyr_sword
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 0 NOT = { scaled_wealth = 1.5 } }
+		}
+	}
+	option = {
+		name = EVTOPTBculture_flavour.160
+		wealth = 30
+		ai_chance = {
+			factor = 60
+		}
+	}
+}

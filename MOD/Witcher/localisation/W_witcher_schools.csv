@@ -1,0 +1,62 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+witcher_trainee;Witcher Trainee;;;;;;;;;;;;;x
+witcher_trainee_desc;This child has been taken to be trained as a witcher. Few of them survive the Trial of the Grasses, and those who do will never be what they were.;;;;;;;;;;;;;x
+witcher_school_wolf;School of the Wolf;;;;;;;;;;;;;x
+witcher_school_wolf_desc;Trained at Kaer Morhen in the Blue Mountains, the Wolves are balanced fighters, and there are few of them left.;;;;;;;;;;;;;x
+witcher_school_cat;School of the Cat;;;;;;;;;;;;;x
+witcher_school_cat_desc;The Cats of Stygga have a dark reputation: many of them are said to kill people as readily as monsters, for anyone who pays.;;;;;;;;;;;;;x
+witcher_school_griffin;School of the Griffin;;;;;;;;;;;;;x
+witcher_school_griffin_desc;Trained at Kaer Seren on the coast, the Griffins are masters of the witcher Signs and follow an old knightly code.;;;;;;;;;;;;;x
+witcher_school_bear;School of the Bear;;;;;;;;;;;;;x
+witcher_school_bear_desc;The Bears of Haern Caduch wear heavy armour and rely on brute strength and endurance.;;;;;;;;;;;;;x
+witcher_school_viper;School of the Viper;;;;;;;;;;;;;x
+witcher_school_viper_desc;Trained at Gorthur Gvaed, the Vipers are experts in poisons and are known to take contracts from the Nilfgaardian Empire.;;;;;;;;;;;;;x
+witcher_school_manticore;School of the Manticore;;;;;;;;;;;;;x
+witcher_school_manticore_desc;A secretive school from the east, famous for its alchemy and its knowledge of potions and mutagens.;;;;;;;;;;;;;x
+witcher_school_none;witchers;;;;;;;;;;;;;x
+DEATH_TRIAL_OF_GRASSES;died during the Trial of the Grasses;;;;;;;;;;;;;x
+death_trial_of_grasses;Trial of the Grasses;;;;;;;;;;;;;x
+trial_of_grasses_survivor;Survived the Trial of the Grasses;;;;;;;;;;;;;x
+trial_of_grasses_survivor_desc;The mutagens have changed this child's body for ever. Training continues until adulthood.;;;;;;;;;;;;;x
+child_of_destiny;Child of Destiny;;;;;;;;;;;;;x
+child_of_destiny_desc;Claimed by the Law of Surprise, this child is bound by destiny to a witcher.;;;;;;;;;;;;;x
+opinion_law_of_surprise;Owed the Law of Surprise;;;;;;;;;;;;;x
+opinion_broke_law_of_surprise;Broke the Law of Surprise;;;;;;;;;;;;;x
+opinion_kept_law_of_surprise;Honoured the Law of Surprise;;;;;;;;;;;;;x
+opinion_gave_me_to_witchers;Gave Me to the Witchers;;;;;;;;;;;;;x
+opinion_school_quarrel;School Rivalry;;;;;;;;;;;;;x
+EVTDESCwitcher_school.11_veteran;Word has come from the Order of the Witchers: [From.GetFullName], who serves at your court, is now counted among the Veterans of the [From.GetWitcherSchool]. The contracts [From.GetSheHe] has taken have made [From.GetHerHim] known.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.11_champion;Word has come from the Order of the Witchers: [From.GetFullName] is now a Champion of the [From.GetWitcherSchool], a witcher whose name is spoken with respect even by other witchers.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.11;Good to know who I am paying.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.21;News has come about [From.GetFirstName], the boy who was taken to be trained as a witcher. [From.GetSheHe] has survived the Trial of the Grasses. Of the boys who drank the mutagens with [From.GetHerHim], most were carried out dead. [From.GetFirstName] lived, and [From.GetHisHer] eyes are now a cat's eyes.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.21;[From.GetSheHe] is stronger than [From.GetSheHe] looked.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.22;News has come about [From.GetFirstName], the boy who was taken to be trained as a witcher. [From.GetSheHe] did not survive the Trial of the Grasses. Seven boys in ten die during the mutations, and [From.GetFirstName] was one of them.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.22;What a waste.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.23;News has come about [From.GetFirstName], the boy who was taken to be trained as a witcher. [From.GetSheHe] survived the Trial of the Grasses so well that the masters gave [From.GetHerHim] further mutations, which killed every child before [From.GetHerHim]. [From.GetFirstName] survived those too, and [From.GetHisHer] hair turned white as milk.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.23;A witcher like no other.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.25;[From.GetFirstName], who was taken as a child, has finished training and now carries a witcher's medallion and two swords. [From.GetSheHe] is a witcher of the [From.GetWitcherSchool].;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.25;Welcome, witcher.;;;;;;;;;;;;;x
+EVTOPTFcontract.102;I have no gold for you. Ask for something else.;;;;;;;;;;;;;x
+contract_surprise_tt;Pay no gold. The witcher invokes the Law of Surprise: your next child belongs to destiny, and to him;;;;;;;;;;;;;x
+EVTDESCwitcher_school.32;A child has been born to you: [From.GetFirstName]. You remember the witcher who invoked the Law of Surprise - 'what you find at home and do not expect'. You did not expect this child.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.32;Destiny has a cruel sense of humour.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.34_boy;[surprise_witcher.GetFullName] has come to your court. Years ago you swore the Law of Surprise to [surprise_witcher.GetHerHim], and [From.GetFirstName] is the child you did not expect. The witcher has come to take the boy to be trained.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.34_girl;[surprise_witcher.GetFullName] has come to your court. Years ago you swore the Law of Surprise to [surprise_witcher.GetHerHim], and [From.GetFirstName] is the child you did not expect. A girl cannot undergo the Trial of the Grasses, but the witcher says destiny binds [From.GetHerHim] to [surprise_witcher.GetHerHim] all the same.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.34;An oath is an oath. Take him.;;;;;;;;;;;;;x
+EVTOPTBwitcher_school.34;Let destiny have its way.;;;;;;;;;;;;;x
+EVTOPTCwitcher_school.34;No witcher will take my child!;;;;;;;;;;;;;x
+surprise_child_taken_tt;The witcher takes the boy as his trainee. The boy can no longer inherit;;;;;;;;;;;;;x
+surprise_child_refused_tt;The witcher may refuse to take the child after all;;;;;;;;;;;;;x
+EVTDESCwitcher_school.35;[surprise_witcher.GetFullName] looked at [From.GetFirstName] for a long time, then shook [surprise_witcher.GetHisHer] head. 'Destiny is one thing. Making a mutant out of a child is another. Keep [From.GetHerHim].' And then the witcher was gone.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.35;Strange folk, witchers.;;;;;;;;;;;;;x
+EVTDESCwitcher_school.40;[witcher_mentor.GetFullName] has asked to speak with you about [witcher_recruit.GetFirstName], a boy of your court with no family to speak of. The witcher believes the boy has what it takes, and asks for him to be trained as a witcher. Most boys die during the Trial of the Grasses, but no one at court will miss this one.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.40;Take him, then.;;;;;;;;;;;;;x
+EVTOPTBwitcher_school.40;No. The boy stays.;;;;;;;;;;;;;x
+foundling_taken_tt;The boy becomes the witcher's trainee, and will undergo the Trial of the Grasses;;;;;;;;;;;;;x
+EVTDESCwitcher_school.50;[witcher_cat.GetFullName] of the School of the Cat and [witcher_other.GetFullName] have been at each other's throats since they met at your court. The other witcher calls the Cat a murderer for hire, and the Cat answers with insults of [witcher_cat.GetHisHer] own. Your guards fear that steel will be drawn.;;;;;;;;;;;;;x
+EVTOPTAwitcher_school.50;Let them settle it in the yard.;;;;;;;;;;;;;x
+EVTOPTBwitcher_school.50;The Cat goes.;;;;;;;;;;;;;x
+EVTOPTCwitcher_school.50;Not in my hall. Keep the peace.;;;;;;;;;;;;;x
+send_child_to_witcher_school;Give to the Witchers;;;;;;;;;;;;;x
+send_child_to_witcher_school_desc;Give this boy to a witcher of my court, to be trained and to undergo the Trial of the Grasses. Seven in ten die during the mutations, and the survivors are not human any more.;;;;;;;;;;;;;x
+send_child_to_witcher_school_tt;The boy becomes a witcher trainee and can no longer inherit. Around age 10 he undergoes the Trial of the Grasses;;;;;;;;;;;;;x

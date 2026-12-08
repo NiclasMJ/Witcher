@@ -1,0 +1,82 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+fcurse_wolf_tt;Cast the Wolf's Blood on [fcurse_target.GetDynName]: some children of the blood turn into werewolves when they come of age. It costs 200 gold, and the caster will be drained for two years;;;;;;;;;;;;;x
+fcurse_misfortune_tt;Cast Ill Fortune on [fcurse_target.GetDynName]: children are often born cursed, and ill luck dogs the rulers of the house. It costs 100 gold, and the caster will be drained for two years;;;;;;;;;;;;;x
+fcurse_barren_tt;Cast the Barren Line on [fcurse_target.GetDynName]: every member of the house has trouble having children. It costs 150 gold, and the caster will be drained for two years;;;;;;;;;;;;;x
+fcurse_madness_tt;Cast the Mad Blood on [fcurse_target.GetDynName]: some children of the blood go mad when they are grown. It costs 150 gold, and the caster will be drained for two years;;;;;;;;;;;;;x
+fcurse_withering_tt;Cast the Withering on [fcurse_target.GetDynName]: the lords of the house wither before their time. It costs 150 gold, and the caster will be drained for two years;;;;;;;;;;;;;x
+EVTDESCfamily_curse.2;Your sorcerer has listened to the name of [fcurse_target.GetBestName], and to the name of [fcurse_target.GetHerHis] house. 'A curse on one man is a small thing,' [curse_caster.GetSheHe] says. 'A curse on a house runs in the blood - it will outlive us all. Choose carefully.';;;;;;;;;;;;;x
+EVTOPTAfamily_curse.2;Let wolves be born into [fcurse_target.GetDynName].;;;;;;;;;;;;;x
+EVTOPTBfamily_curse.2;Let ill fortune follow them.;;;;;;;;;;;;;x
+EVTOPTCfamily_curse.2;Let their line wither, barren.;;;;;;;;;;;;;x
+EVTOPTDfamily_curse.2;Let their blood run mad.;;;;;;;;;;;;;x
+EVTOPTEfamily_curse.2;Let their lords wither before their time.;;;;;;;;;;;;;x
+EVTOPTFfamily_curse.2;No. Some things should not be done.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.4_ok;It is done. Somewhere, a candle went out in the halls of [fcurse_target.GetDynName], and no one there knows why. They will learn, in time - one child after another.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.4_discovered;It is done - but not in secret. [fcurse_target.GetBestName] knows who cursed [fcurse_target.GetHerHis] house, and [fcurse_target.GetSheHe] will not forget it.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.4_failed;The curse would not take. Your sorcerer lies exhausted, the candles burnt down to stubs, the circle in the ashes broken. Something protects the blood of [fcurse_target.GetDynName] - or it was never meant to be.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.4;So be it.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.5_wolf;Old women in the kitchens make the sign against evil when the children of the house pass. A wise woman says it plainly: a curse has been laid on the blood of [Root.GetDynName]. Wolf's blood - and on the night of some full moon, one of your kin will run with the wolves.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.5_misfortune;Nothing has gone right of late. The harvest rotted, a fire took the stables, a midwife dropped the newborn. A wise woman says it plainly: a curse has been laid on the blood of [Root.GetDynName], and ill fortune will follow it.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.5_barren;The physicians cannot explain it: no child has been born in the house of [Root.GetDynName] for a long time, and the few who were did not live long. A wise woman says it plainly: a curse has been laid on your blood, so that your line will end.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.5_madness;One of your kin woke screaming last night, and would not stop. A wise woman says it plainly: a curse has been laid on the blood of [Root.GetDynName]. Madness runs in it now, and it will come for your children.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.5_withering;Your grandfather's portrait has faded overnight, as if a hundred years had passed. A wise woman says it plainly: a curse has been laid on the blood of [Root.GetDynName]. Its lords will wither before their time.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.5;Then we will find out where it began.;;;;;;;;;;;;;x
+fcurse_origin_dying_tt;[From.GetTitledFirstName] cursed your house with [From.GetHerHis] dying breath;;;;;;;;;;;;;x
+fcurse_origin_discovered_tt;[From.GetBestName] paid a sorcerer to curse your house;;;;;;;;;;;;;x
+fcurse_origin_unknown_tt;Someone paid a sorcerer to curse your house - but who?;;;;;;;;;;;;;x
+fcurse_seek_origin_hint_tt;Children of the house will be born under the curse. The decision 'Seek the Origin of the Curse' may show how to break it;;;;;;;;;;;;;x
+EVTDESCfamily_curse.23;Ill fortune follows the house of [Root.GetDynName], as it was cursed to. This season it is your turn: a storm, a fire, a horse that shied at nothing. The servants no longer bother to whisper about it.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.23;Curse it all...;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_wolf_self;Last night was a full moon. You woke up in the forest, naked and cold, with blood under your nails and the taste of it in your mouth. The curse of your blood has found you: you are a werewolf.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_wolf;Last night was a full moon, and [From.GetBestName] did not come home. The hunters found [From.GetHerHim] in the forest at dawn, naked and covered in blood - not [From.GetHerHis] own. The curse of your blood has found another of your kin.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_madness_self;The voices started on a quiet evening. They know your name, and they know your secrets, and they will not be silent. The curse of your blood has found you.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_madness;[From.GetBestName] has started talking to people who are not there, and laughing at things no one else can hear. The curse of your blood has found another of your kin.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_withering_self;You look into the mirror and an old man looks back - older than you are, much older. Your hands shake, your hair falls out in handfuls. The curse of your blood has found you, as it found your fathers.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.25_withering;[From.GetBestName] has aged ten years in a season: grey, shaking, and thin as a rake. The curse of your blood has found another lord of your house.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.25;This curse must be broken.;;;;;;;;;;;;;x
+fcurse_struck_tt;The curse on the person can be eased with 'Seek a Cure'. The curse on the blood will remain until it is broken;;;;;;;;;;;;;x
+EVTDESCfamily_curse.30;To break a curse on the blood, you must know where it began: who cast it, and why, and what they wanted. Where will you look?;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.30;Have a sorcerer read the curse.;;;;;;;;;;;;;x
+EVTOPTBfamily_curse.30;Have a witcher follow its trail.;;;;;;;;;;;;;x
+EVTOPTCfamily_curse.30;Search the family archives myself.;;;;;;;;;;;;;x
+EVTOPTDfamily_curse.30;Pay the old woman in the woods. She knows things.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.31_ritual;The search is over. The curse on your house was cast with a sorcerer's spell - and what one sorcerer wove, another can unravel. It will not be cheap, and it will not be safe, but it can be done.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.31_atonement;The search is over. Long ago, one of your house did a great wrong - and the one they wronged cursed your blood. Such a curse is not unravelled by spells: it is ended by atonement, by penance and gifts to the gods, until the wrong is made good.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.31_witcher;The search is over. The curse on your house has a heart: something old and hungry lies in the family crypt, and feeds on your blood. Kill it, and the curse dies with it. That is work for a witcher.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.31;Now we know.;;;;;;;;;;;;;x
+fcurse_origin_found_tt;The decision 'Break the Curse' is now available. There is always another way, said the old woman: blood for blood;;;;;;;;;;;;;x
+EVTDESCfamily_curse.32;The search has led nowhere: old letters, half-burnt registers, rumours and nonsense. Whoever cursed your house has covered their tracks well - or it was so long ago that no one remembers.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.32;We will try again.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_ritual_ok;The ritual lasted all night. Towards dawn, a cold wind blew through the hall and every candle went out at once - and then it was over. Your sorcerer is pale and shaking, but smiling. The curse on your blood is broken.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_ritual_fail;The ritual lasted all night, and in the morning nothing had changed. The curse is too old, or too strong - or the sorcerer not strong enough. It will have to be tried again.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_ritual_backlash;Halfway through the ritual, the curse struck back. The circle burnt, and the sorcerer screamed as the years were torn out of their body. The curse on your house remains - and now the sorcerer bears one of their own.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_atonement_ok;A year of penance, of alms and prayers and gifts to the temples. And one morning, the old priestess tells you what you already know: you can feel it in your blood. The wrong has been atoned for. The curse is broken.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_atonement_fail;A year of penance, of alms and prayers and gifts to the temples - and the gods are silent. Perhaps the wrong was too great. Perhaps it is not yet enough.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_witcher_ok;The witcher went down into the crypt with a torch and a silver sword, and came back at dawn, bloodied and grim. 'It is dead,' is all the witcher will say. Down there, the oldest coffin lies broken - and the curse on your house is broken with it.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_witcher_fail;The witcher went down into the crypt with a torch and a silver sword, and came back carried by two guards, barely alive. The thing in the crypt still lives - and the curse with it.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.44_blood_ok;Blood for blood. It was done in the old way, in the family crypt, by torchlight. When it was over, the air was clear for the first time in years. The curse on your house is broken - and you know exactly what it cost.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.44;It is over - one way or the other.;;;;;;;;;;;;;x
+EVTDESCfamily_curse.45;[From.GetBestName] has broken the curse on the house of [Root.GetDynName]. No more children will be born under it. Those already struck must still find their own cure.;;;;;;;;;;;;;x
+EVTOPTAfamily_curse.45;At last.;;;;;;;;;;;;;x
+seek_origin_of_family_curse;Seek the Origin of the Curse;;;;;;;;;;;;;x
+seek_origin_of_family_curse_desc;A curse lies on the blood of your house. To break it, you must find out where it began.;;;;;;;;;;;;;x
+break_family_curse;Break the Curse;;;;;;;;;;;;;x
+break_family_curse_desc;You know where the curse on your house began. Now it can be broken.;;;;;;;;;;;;;x
+curse_their_bloodline;Curse Their Bloodline;;;;;;;;;;;;;x
+curse_their_bloodline_desc;Have your sorcerer lay a curse on the whole house of this rival - one that runs in the blood, for generations.;;;;;;;;;;;;;x
+fcurse_blood_for_blood;Blood for Blood;;;;;;;;;;;;;x
+fcurse_blood_for_blood_desc;Sacrifice this member of your own house in the family crypt. The curse on your blood will end - for a price.;;;;;;;;;;;;;x
+fcurse_searched_recently_tt;You have not searched for the origin of the curse in the last year;;;;;;;;;;;;;x
+fcurse_tried_recently_tt;You have not tried to break the curse in the last year;;;;;;;;;;;;;x
+fcurse_already_cursed_tt;Their house is not cursed already;;;;;;;;;;;;;x
+fcurse_cursed_recently_tt;You have not cursed a bloodline in the last ten years;;;;;;;;;;;;;x
+fcurse_break_ritual_tt;A sorcerer's ritual: good odds, but the curse may strike back at the sorcerer;;;;;;;;;;;;;x
+fcurse_break_atonement_tt;A year of penance: very likely to succeed;;;;;;;;;;;;;x
+fcurse_break_witcher_tt;A witcher goes down into the family crypt: the witcher may be hurt or killed;;;;;;;;;;;;;x
+fcurse_break_blood_tt;The curse on your house is broken;;;;;;;;;;;;;x
+fcurse_barren_blood;Barren Blood;;;;;;;;;;;;;x
+fcurse_barren_blood_desc;A curse lies on this house: its line is meant to end.;;;;;;;;;;;;;x
+fcurse_atoning;Atoning;;;;;;;;;;;;;x
+fcurse_atoning_desc;Doing penance for an ancestor's crime.;;;;;;;;;;;;;x
+opinion_cursed_my_bloodline;Cursed My Bloodline;;;;;;;;;;;;;x
+opinion_broke_our_curse;Broke Our Family Curse;;;;;;;;;;;;;x

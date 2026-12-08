@@ -1,0 +1,87 @@
+# Character scope: give a random school (weighted, the Wolf and Bear were nearly wiped out by the 13th century)
+assign_random_witcher_school_effect = {
+	if = {
+		limit = { has_witcher_school_trigger = no }
+		random_list = {
+			15 = { add_trait = witcher_school_wolf }
+			25 = { add_trait = witcher_school_cat }
+			20 = { add_trait = witcher_school_griffin }
+			10 = { add_trait = witcher_school_bear }
+			20 = { add_trait = witcher_school_viper }
+			10 = { add_trait = witcher_school_manticore }
+		}
+	}
+}
+
+# Character scope: take the school of the guardian if he is a witcher, otherwise a random one
+inherit_mentor_witcher_school_effect = {
+	if = {
+		limit = { guardian = { trait = witcher_school_wolf } }
+		add_trait = witcher_school_wolf
+	}
+	if = {
+		limit = { guardian = { trait = witcher_school_cat } }
+		add_trait = witcher_school_cat
+	}
+	if = {
+		limit = { guardian = { trait = witcher_school_griffin } }
+		add_trait = witcher_school_griffin
+	}
+	if = {
+		limit = { guardian = { trait = witcher_school_bear } }
+		add_trait = witcher_school_bear
+	}
+	if = {
+		limit = { guardian = { trait = witcher_school_viper } }
+		add_trait = witcher_school_viper
+	}
+	if = {
+		limit = { guardian = { trait = witcher_school_manticore } }
+		add_trait = witcher_school_manticore
+	}
+	assign_random_witcher_school_effect = yes
+}
+
+# Character scope (the child). Requires event_target:witcher_mentor.
+make_witcher_trainee_effect = {
+	add_trait = witcher_trainee
+	set_guardian = event_target:witcher_mentor
+	move_character = event_target:witcher_mentor
+	clr_character_flag = child_of_surprise
+}
+
+# Character scope (the trainee, adult). Becomes a full witcher.
+witcher_graduation_effect = {
+	remove_trait = witcher_trainee
+	add_trait = witcher
+	culture = witcher_culture
+	assign_random_witcher_school_effect = yes # School was normally given at the Trial
+	remove_character_modifier = trial_of_grasses_survivor
+	remove_trait = poor_warrior
+	if = {
+		limit = {
+			NOT = { trait = trained_warrior }
+			NOT = { trait = skilled_warrior }
+			NOT = { trait = master_warrior }
+		}
+		add_trait = trained_warrior
+	}
+	if = {
+		limit = { has_character_flag = witcher_extra_mutations }
+		remove_trait = trained_warrior
+		remove_trait = skilled_warrior
+		add_trait = master_warrior
+	}
+	join_society = witcher_order
+	clr_character_flag = passed_trial_of_grasses
+}
+
+# Character scope (the trainee). Survived the Trial of the Grasses: takes the mentor's school,
+# and will graduate as a witcher at adulthood (witcher_school.24).
+witcher_trial_survived_effect = {
+	set_character_flag = passed_trial_of_grasses
+	inherit_mentor_witcher_school_effect = yes
+	add_character_modifier = { name = trial_of_grasses_survivor duration = -1 }
+	remove_trait = weak
+	remove_trait = feeble
+}

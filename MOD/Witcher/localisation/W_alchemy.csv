@@ -1,0 +1,93 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+potion_swallow;Swallow;;;;;;;;;;;;;x
+potion_swallow_desc;A witcher potion that speeds up the healing of wounds. Deadly to anyone but a witcher. Your court witcher will drink it before a contract: fewer witchers come back maimed or dead.;;;;;;;;;;;;;x
+potion_thunderbolt;Thunderbolt;;;;;;;;;;;;;x
+potion_thunderbolt_desc;A witcher potion that makes the drinker stronger and more aggressive in combat. Your court witcher will drink it before a contract.;;;;;;;;;;;;;x
+potion_white_honey;White Honey;;;;;;;;;;;;;x
+potion_white_honey_desc;A witcher potion that cleanses the body of the toxins left by other potions. Protects your court witcher from an overdose.;;;;;;;;;;;;;x
+witcher_blade_oil;Blade Oil;;;;;;;;;;;;;x
+witcher_blade_oil_desc;An oil applied to a witcher's silver sword, deadly to the monsters it was made for. Your court witcher will apply it before a contract.;;;;;;;;;;;;;x
+witcher_decoction;Mutagen Decoction;;;;;;;;;;;;;x
+witcher_decoction_desc;A decoction brewed from a monster's mutagen. Kept by your court witcher for the most dangerous contracts, where it greatly improves the odds.;;;;;;;;;;;;;x
+healing_elixir;Elixir of Healing;;;;;;;;;;;;;x
+healing_elixir_desc;An expensive alchemical elixir that cures illness and closes wounds.;;;;;;;;;;;;;x
+alchemical_poison;Black Venom;;;;;;;;;;;;;x
+alchemical_poison_desc;A poison without colour or taste. Makes a murder plot much more likely to succeed.;;;;;;;;;;;;;x
+love_philter;Love Philter;;;;;;;;;;;;;x
+love_philter_desc;A philter that makes the drinker irresistible for a while.;;;;;;;;;;;;;x
+dancing_star_bombs;Dancing Star Bombs;;;;;;;;;;;;;x
+dancing_star_bombs_desc;Alchemical bombs that explode into flames. Thrown at the walls of a besieged castle, they kill defenders and break their morale.;;;;;;;;;;;;;x
+monster_mutagen;Monster Mutagen;;;;;;;;;;;;;x
+monster_mutagen_desc;A mutagen taken from the carcass of a powerful monster. Alchemists can brew it into a decoction for witchers.;;;;;;;;;;;;;x
+alchemy_brewing;Brewing in the Laboratory;;;;;;;;;;;;;x
+alchemy_brewing_desc;The laboratory is busy with a brew.;;;;;;;;;;;;;x
+potion_swallow_drunk;Drank Swallow;;;;;;;;;;;;;x
+potion_swallow_drunk_desc;This witcher drank a Swallow potion.;;;;;;;;;;;;;x
+potion_thunderbolt_drunk;Drank Thunderbolt;;;;;;;;;;;;;x
+potion_thunderbolt_drunk_desc;This witcher drank a Thunderbolt potion.;;;;;;;;;;;;;x
+witcher_blade_oil_applied;Blade Oil;;;;;;;;;;;;;x
+witcher_blade_oil_applied_desc;This witcher's blade is coated with oil.;;;;;;;;;;;;;x
+witcher_decoction_drunk;Drank a Decoction;;;;;;;;;;;;;x
+witcher_decoction_drunk_desc;This witcher drank a mutagen decoction.;;;;;;;;;;;;;x
+witcher_toxicity;Toxicity;;;;;;;;;;;;;x
+witcher_toxicity_desc;Witcher potions are toxic. Drinking more before this wears off risks an overdose.;;;;;;;;;;;;;x
+alchemical_poison_prepared;Poison Prepared;;;;;;;;;;;;;x
+alchemical_poison_prepared_desc;A vial of Black Venom is ready for the right cup.;;;;;;;;;;;;;x
+love_philter_drunk;Love Philter;;;;;;;;;;;;;x
+love_philter_drunk_desc;Under the effect of a love philter.;;;;;;;;;;;;;x
+opinion_gave_me_elixir;Gave Me an Elixir;;;;;;;;;;;;;x
+work_in_alchemy_laboratory;Work in the Laboratory;;;;;;;;;;;;;x
+work_in_alchemy_laboratory_desc;Have potions, oils and elixirs brewed, by yourself or by an alchemist or witcher of your court. Witcher potions are used by your court witcher on contracts.;;;;;;;;;;;;;x
+work_in_alchemy_laboratory_tt;Choose something to brew;;;;;;;;;;;;;x
+alchemy_not_brewing_tt;Nothing is already being brewed;;;;;;;;;;;;;x
+use_alchemical_poison;Prepare Black Venom;;;;;;;;;;;;;x
+use_alchemical_poison_desc;Have the poison ready for the right moment. Murder plots will be much more likely to succeed for a year.;;;;;;;;;;;;;x
+alchemy_poison_not_active_tt;No poison is already prepared;;;;;;;;;;;;;x
+use_love_philter;Drink a Love Philter;;;;;;;;;;;;;x
+use_love_philter_desc;Drink the philter, and become irresistible for a while.;;;;;;;;;;;;;x
+alchemy_philter_not_active_tt;Not already under the effect of a philter;;;;;;;;;;;;;x
+throw_dancing_star_bombs;Throw Dancing Star Bombs;;;;;;;;;;;;;x
+throw_dancing_star_bombs_desc;Have the bombs thrown over the walls of the besieged holding.;;;;;;;;;;;;;x
+throw_dancing_star_bombs_tt;The defenders lose troops and morale;;;;;;;;;;;;;x
+use_healing_elixir;Give Elixir of Healing;;;;;;;;;;;;;x
+use_healing_elixir_desc;Give an Elixir of Healing to cure illness and close wounds.;;;;;;;;;;;;;x
+use_healing_elixir_self;Drink Elixir of Healing;;;;;;;;;;;;;x
+use_healing_elixir_self_desc;Drink an Elixir of Healing to cure illness and close wounds.;;;;;;;;;;;;;x
+EVTDESCalchemy.1;The laboratory smells of sulphur and herbs. Retorts, alembics and jars line the shelves. What should be brewed?;;;;;;;;;;;;;x
+EVTOPTAalchemy.1;Witcher potions.;;;;;;;;;;;;;x
+EVTOPTBalchemy.1;Alchemical preparations.;;;;;;;;;;;;;x
+EVTOPTCalchemy.1;Nothing for now.;;;;;;;;;;;;;x
+EVTDESCalchemy.2;Witcher potions are deadly to ordinary men, but a witcher on a contract can hardly do without them. Whatever is brewed here will be kept in the treasury, and your court witcher will take what he needs before a hunt.;;;;;;;;;;;;;x
+EVTDESCalchemy.3;An alchemist can prepare many things: remedies for the sick, poisons for one's enemies, and some things best not spoken of at court.;;;;;;;;;;;;;x
+EVTOPTZalchemy.2;Something else.;;;;;;;;;;;;;x
+EVTOPTZalchemy.3;Something else.;;;;;;;;;;;;;x
+EVTOPTAalchemy.2;Swallow.;;;;;;;;;;;;;x
+EVTOPTBalchemy.2;Thunderbolt.;;;;;;;;;;;;;x
+EVTOPTCalchemy.2;Blade oil.;;;;;;;;;;;;;x
+EVTOPTDalchemy.2;White Honey.;;;;;;;;;;;;;x
+EVTOPTEalchemy.2;A decoction from the mutagen.;;;;;;;;;;;;;x
+EVTOPTAalchemy.3;An Elixir of Healing.;;;;;;;;;;;;;x
+EVTOPTBalchemy.3;Black Venom.;;;;;;;;;;;;;x
+EVTOPTCalchemy.3;A love philter.;;;;;;;;;;;;;x
+EVTOPTDalchemy.3;Fisstech, to sell in the cities.;;;;;;;;;;;;;x
+EVTOPTEalchemy.3;Dancing Star bombs.;;;;;;;;;;;;;x
+brew_swallow_tt;Brew 2 doses of Swallow;;;;;;;;;;;;;x
+brew_thunderbolt_tt;Brew 2 doses of Thunderbolt;;;;;;;;;;;;;x
+brew_blade_oil_tt;Brew 2 flasks of Blade Oil;;;;;;;;;;;;;x
+brew_white_honey_tt;Brew 2 doses of White Honey;;;;;;;;;;;;;x
+brew_decoction_tt;Brew a Mutagen Decoction, using up the mutagen. Dangerous work;;;;;;;;;;;;;x
+brew_healing_elixir_tt;Brew an Elixir of Healing;;;;;;;;;;;;;x
+brew_poison_tt;Brew a vial of Black Venom;;;;;;;;;;;;;x
+brew_love_philter_tt;Brew a Love Philter;;;;;;;;;;;;;x
+brew_fisstech_tt;Brew fisstech and sell it for 45 gold. A scandal may follow, and the brewer may get a taste for it. Dangerous work;;;;;;;;;;;;;x
+brew_dancing_star_tt;Brew Dancing Star bombs. Dangerous work;;;;;;;;;;;;;x
+EVTDESCalchemy.10_success;[alchemy_brewer.GetFullName] comes out of the laboratory, tired but satisfied. The brew has worked, and the result has been placed in your treasury.;;;;;;;;;;;;;x
+EVTDESCalchemy.10_fisstech;[alchemy_brewer.GetFullName] has finished the batch of fisstech. It was sold in the back streets of the city through people who know how to keep quiet - or so you hope.;;;;;;;;;;;;;x
+EVTDESCalchemy.10_fail;[alchemy_brewer.GetFullName] comes out of the laboratory and shakes [alchemy_brewer.GetHisHer] head. Something went wrong with the brew, and the expensive ingredients are wasted.;;;;;;;;;;;;;x
+EVTDESCalchemy.10_accident;A loud bang echoes through the castle, followed by a cloud of foul-smelling smoke from the laboratory. The brew has gone horribly wrong, and [alchemy_brewer.GetFullName] did not escape unharmed.;;;;;;;;;;;;;x
+EVTOPTAalchemy.10;So be it.;;;;;;;;;;;;;x
+EVTDESCalchemy.50;A merchant from Novigrad, who deals in things the Church would rather not know about, has come to your court. Among his wares is a mutagen taken from a monster's carcass, which any alchemist or witcher would pay well for. He asks 40 gold.;;;;;;;;;;;;;x
+EVTOPTAalchemy.50;I'll take it.;;;;;;;;;;;;;x
+EVTOPTBalchemy.50;Take your filth elsewhere.;;;;;;;;;;;;;x
+EVTDESCalchemy.60;Your soldiers throw the Dancing Star bombs over the walls. They burst into flames among the defenders, and the screams can be heard all through the camp.;;;;;;;;;;;;;x
+EVTOPTAalchemy.60;Again!;;;;;;;;;;;;;x

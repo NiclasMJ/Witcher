@@ -1,0 +1,121 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+EVTOPTAodimm.2;Gold. More gold than my treasury can hold.;;;;;;;;;;;;;x
+odimm_wish_wealth_tt;Receive 500 gold - for now. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTBodimm.2;Victory in this war.;;;;;;;;;;;;;x
+odimm_wish_victory_tt;Your armies cannot lose: great morale and martial bonuses for 2 years. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTCodimm.2;That my spouse love me - always, whatever I do.;;;;;;;;;;;;;x
+odimm_wish_love_tt;Your spouse will love you, always, and become your lover. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTDodimm.2;Heal me. And let me never die.;;;;;;;;;;;;;x
+odimm_wish_health_tt;Be healed, and never die - your heart will be stone. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTEodimm.2;That my rival die.;;;;;;;;;;;;;x
+odimm_wish_revenge_tt;Your rival dies tonight. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTFodimm.2;An heir of my blood.;;;;;;;;;;;;;x
+odimm_wish_heir_tt;A child of your blood will be born. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTGodimm.2;Get me out of this prison.;;;;;;;;;;;;;x
+odimm_wish_freedom_tt;Walk out of your prison. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTHodimm.2;Lift this curse from me.;;;;;;;;;;;;;x
+odimm_wish_cure_tt;Your curse is lifted. Every wish has a price;;;;;;;;;;;;;x
+EVTOPTJodimm.2;Nothing. Not today.;;;;;;;;;;;;;x
+EVTOPTAodimm.42;Think it through - the answer is there.;;;;;;;;;;;;;x
+EVTOPTBodimm.42;Watch his face, not his words.;;;;;;;;;;;;;x
+EVTOPTCodimm.42;Let the witcher answer.;;;;;;;;;;;;;x
+EVTOPTDodimm.42;Let the sorcerer answer.;;;;;;;;;;;;;x
+EVTDESCodimm.42;'Very well,' says Gaunter O'Dimm, still smiling. 'A game, then. Three rounds. First, a riddle: I am always coming, but never arrive. What am I?' The candles flicker, though there is no wind.;;;;;;;;;;;;;x
+EVTOPTAodimm.43;Play honestly, and trust to luck.;;;;;;;;;;;;;x
+EVTOPTBodimm.43;Play like a gambler.;;;;;;;;;;;;;x
+EVTOPTCodimm.43;Cheat. He would, too.;;;;;;;;;;;;;x
+EVTOPTDodimm.43;Refuse his dice - use your own.;;;;;;;;;;;;;x
+EVTDESCodimm.43;'The second round,' says O'Dimm, and a pair of dice appears between his fingers. 'A wager. Five dice, one throw each. You know the game, I think.' His dice look perfectly ordinary. That is what worries you.;;;;;;;;;;;;;x
+EVTOPTAodimm.44;Make him keep his own word, to the letter.;;;;;;;;;;;;;x
+EVTOPTBodimm.44;Ask him the one question he cannot answer.;;;;;;;;;;;;;x
+EVTOPTCodimm.44;Pray.;;;;;;;;;;;;;x
+EVTOPTDodimm.44;Call on the power of the Elder Blood.;;;;;;;;;;;;;x
+EVTDESCodimm.44;'The last round,' says O'Dimm. 'Give me a task I cannot fulfil, and you are free. A task any child could set - and that no one has ever managed.' For the first time, he is not smiling.;;;;;;;;;;;;;x
+odimm_child_marked_tt;The child is marked. Gaunter O'Dimm will come for [odimm_child.GetHerHim] in [odimm_child.GetHerHis] sixteenth year;;;;;;;;;;;;;x
+EVTDESCodimm.50;A nursemaid comes to you, pale and shaking. She found [odimm_child.GetFirstName] in front of a mirror, talking and laughing - with a kind, balding man who was not in the room. 'He says he is my friend,' [odimm_child.GetSheHe] told her. 'He says he will come for me when I am sixteen.';;;;;;;;;;;;;x
+EVTOPTAodimm.50;Smash every mirror in the castle!;;;;;;;;;;;;;x
+EVTOPTBodimm.50;Have the witcher examine the child.;;;;;;;;;;;;;x
+EVTOPTCodimm.50;Have a sorcerer weave wards around the child.;;;;;;;;;;;;;x
+EVTOPTDodimm.50;It is only a child's game.;;;;;;;;;;;;;x
+odimm_mirrors_tt;The servants whisper. There are still puddles, polished blades and windows;;;;;;;;;;;;;x
+odimm_warded_tt;The child is warded. When he comes, the wards may hold him back;;;;;;;;;;;;;x
+EVTDESCodimm.52;[odimm_child.GetFirstName] is sixteen today. Before the feast is over, a stranger sits down at your table - a plain, balding man with a little mirror at his belt. 'A pact is a pact,' says Gaunter O'Dimm pleasantly. 'I gave you a child. Now I have come for [odimm_child.GetHerHim].';;;;;;;;;;;;;x
+EVTOPTAodimm.52;...Take [odimm_child.GetHerHim].;;;;;;;;;;;;;x
+EVTOPTBodimm.52;Take me instead.;;;;;;;;;;;;;x
+EVTOPTCodimm.52;You cannot touch [odimm_child.GetHerHim]. The wards will hold.;;;;;;;;;;;;;x
+EVTOPTDodimm.52;I will play you for [odimm_child.GetHerHis] soul.;;;;;;;;;;;;;x
+odimm_trust_the_wards_tt;If the wards hold, he must leave empty-handed. If they break, he will take something;;;;;;;;;;;;;x
+odimm_challenge_child_tt;Three rounds against the Man of Glass, for your child. Win two and the child is free; win one and he takes the child's heart; win none and he takes the child;;;;;;;;;;;;;x
+EVTDESCodimm.53;On your sixteenth name-day, a stranger is waiting in your chambers: a plain, balding man with a little mirror. You know him - you have seen him in every mirror since you were a child. 'Did they never tell you?' says Gaunter O'Dimm. 'You were promised to me before you were born. I have come to collect.';;;;;;;;;;;;;x
+EVTOPTAodimm.53;Then I will go with you.;;;;;;;;;;;;;x
+EVTOPTBodimm.53;Take my name instead - my glory, everything I could be.;;;;;;;;;;;;;x
+EVTOPTCodimm.53;You cannot touch me. The wards will hold.;;;;;;;;;;;;;x
+EVTOPTDodimm.53;I challenge you.;;;;;;;;;;;;;x
+EVTDESCodimm.54;O'Dimm reaches for [odimm_child.GetFirstName] - and stops, as if he had touched a wall of glass. For a moment, his smile is gone. 'Clever,' he says. 'Very clever.' Then he is gone, and the candles burn steady again.;;;;;;;;;;;;;x
+EVTDESCodimm.54_self;O'Dimm reaches for you - and stops, as if he had touched a wall of glass. For a moment, his smile is gone. 'Clever,' he says. 'Very clever.' Then he is gone, and the candles burn steady again.;;;;;;;;;;;;;x
+EVTOPTAodimm.54;It is over.;;;;;;;;;;;;;x
+EVTDESCodimm.55;The wards flare - and shatter like glass. O'Dimm smiles. 'Not all of [odimm_child.GetHerHim], then,' he says, and touches [odimm_child.GetFirstName]'s chest. When he is gone, [odimm_child.GetSheHe] does not cry. [odimm_child.GetSheHe] never will again.;;;;;;;;;;;;;x
+EVTDESCodimm.55_self;The wards flare - and shatter like glass. O'Dimm smiles. 'Not all of you, then,' he says, and touches your chest. Something turns cold and heavy inside you. When he is gone, you find that you cannot weep.;;;;;;;;;;;;;x
+EVTOPTAodimm.55;...;;;;;;;;;;;;;x
+EVTDESCodimm.45_child_triumph;For the first time, Gaunter O'Dimm has nothing to say. Then he laughs, bows to you and to [odimm_child.GetFirstName] - and is gone, leaving only a cracked mirror on the table. Your child is free.;;;;;;;;;;;;;x
+EVTDESCodimm.45_child_free;'Well played,' says O'Dimm, and his smile has gone cold. 'Keep the child. We shall not meet again.' And he is gone, as if he had never been.;;;;;;;;;;;;;x
+EVTDESCodimm.45_child_heart;'Not enough,' says O'Dimm. 'But I am a generous man. I shall leave you the child - only not all of [odimm_child.GetHerHim].' He touches [odimm_child.GetFirstName]'s chest, and something in [odimm_child.GetHerHim] turns to stone.;;;;;;;;;;;;;x
+EVTDESCodimm.45_child_lost;'You lose,' says Gaunter O'Dimm softly, and holds out his hand. [odimm_child.GetFirstName] takes it as if in a dream. The fire goes out. When the servants come with fresh candles, your child is gone.;;;;;;;;;;;;;x
+odimm_parents_sacrifice;A Parent's Sacrifice;;;;;;;;;;;;;x
+odimm_parents_sacrifice_desc;A parent gave their soul to Gaunter O'Dimm in this character's place.;;;;;;;;;;;;;x
+opinion_gave_away_our_child;Gave Away Our Child;;;;;;;;;;;;;x
+EVTDESCodimm.1;A stranger sits at your table as if he had always been there: a plain man, balding, with a pleasant smile and a little mirror hanging at his belt. He knows your name, and he knows your troubles - all of them. 'I can help,' he says. 'I always help. You only have to wish.' His name, he says, is Gaunter O'Dimm.;;;;;;;;;;;;;x
+EVTOPTAodimm.1;Tell me more.;;;;;;;;;;;;;x
+EVTOPTBodimm.1;I have no business with strangers. Leave.;;;;;;;;;;;;;x
+EVTDESCodimm.2;'Three wishes,' says Master O'Dimm, 'whatever your heart desires. And when they are all fulfilled, I will come back for a small payment. Nothing you will miss, I promise.' He is still smiling.;;;;;;;;;;;;;x
+EVTDESCodimm.2_again;You look into the little mirror, and he is there - smiling, as if he had been waiting just behind the glass. 'Another wish? Of course. A pact is a pact.';;;;;;;;;;;;;x
+EVTDESCodimm.21;The chests in your treasury are full - of coal. Your treasurer swears he does not understand, and two of his clerks have disappeared. It seems the gold O'Dimm gave you did not like to stay.;;;;;;;;;;;;;x
+EVTOPTAodimm.21;That smiling bastard...;;;;;;;;;;;;;x
+EVTDESCodimm.22;Your armies won, as O'Dimm promised. But now your heir lies in bed with a fever that no physician can explain - and you remember that O'Dimm never said what victory would cost.;;;;;;;;;;;;;x
+EVTOPTAodimm.22;Not my child...;;;;;;;;;;;;;x
+EVTDESCodimm.23;Your spouse loved you, always, as you wished - and has now loved you to death. [Root.GetSheHe] faded away one night, with a smile on [Root.GetHerHis] lips. But you can still hear footsteps in the empty corridors, and smell roses where none grow.;;;;;;;;;;;;;x
+EVTOPTAodimm.23;Some wishes should never be made.;;;;;;;;;;;;;x
+EVTDESCodimm.24;You are well, and you will not die. But you feel nothing anymore - not love, not joy, not fear. Your family has noticed. Your heart is stone, and they know it.;;;;;;;;;;;;;x
+EVTOPTAodimm.24;So be it.;;;;;;;;;;;;;x
+EVTDESCodimm.25;Your rival is dead, as you wished - found in bed with a look of terror on [odimm_rival.GetHerHis] face. And everyone knows who wished it. [odimm_rival.GetHerHis] family has sworn to avenge [odimm_rival.GetHerHim].;;;;;;;;;;;;;x
+EVTOPTAodimm.25;Let them try.;;;;;;;;;;;;;x
+EVTDESCodimm.26;Your child has come into the world - healthy and strong. When the midwife brought the babe to you, she said it had looked straight at the window and smiled. A stranger was standing there, she said, a balding man with a little mirror.;;;;;;;;;;;;;x
+EVTOPTAodimm.26;He will not have this child.;;;;;;;;;;;;;x
+EVTDESCodimm.27;You walked out of your prison as if the doors had never been locked. But the guards tell a different story to anyone who will listen: of a prisoner who fled like a thief in the night, and a smiling stranger who opened the doors.;;;;;;;;;;;;;x
+EVTOPTAodimm.27;Let them talk.;;;;;;;;;;;;;x
+EVTDESCodimm.28;The curse was lifted, as O'Dimm promised. But curses are like water - and you wake up one morning to find that it has simply flowed into another shape.;;;;;;;;;;;;;x
+EVTOPTAodimm.28;No...;;;;;;;;;;;;;x
+EVTDESCodimm.40;He is here, as he said he would be. Gaunter O'Dimm sits by your fire as if it were his own, the little mirror in his hand. 'Your wishes have all come true,' he says pleasantly. 'Now - my payment.';;;;;;;;;;;;;x
+EVTOPTAodimm.40;Take my soul.;;;;;;;;;;;;;x
+EVTOPTBodimm.40;Take... my firstborn.;;;;;;;;;;;;;x
+EVTOPTCodimm.40;Take my name, my glory - everything they remember me for.;;;;;;;;;;;;;x
+EVTOPTDodimm.40;No. I challenge you.;;;;;;;;;;;;;x
+EVTOPTEodimm.40;Give me more time.;;;;;;;;;;;;;x
+odimm_challenge_tt;Three rounds against the Man of Glass. Win all three and you are free and blessed; win two and you are free; win one and he takes your heart; win none and he takes your soul;;;;;;;;;;;;;x
+EVTDESCodimm.45_triumph;For the first time, Gaunter O'Dimm has nothing to say. Then he laughs, bows - and is gone, leaving only a cracked mirror on the table. You won. Your soul is your own, and you will never be the same.;;;;;;;;;;;;;x
+EVTDESCodimm.45_free;'Well played,' says O'Dimm, and his smile has gone cold. 'The pact is void. We shall not meet again.' And he is gone, as if he had never been.;;;;;;;;;;;;;x
+EVTDESCodimm.45_heart;'Not enough,' says O'Dimm. 'But I am a generous man. I shall not take your soul - only your heart.' He reaches out, and something in your chest turns cold and heavy, like stone.;;;;;;;;;;;;;x
+EVTDESCodimm.45_lost;'You lose,' says Gaunter O'Dimm softly. The fire goes out. When the servants come with fresh candles, the room is empty.;;;;;;;;;;;;;x
+EVTOPTAodimm.45;It is over.;;;;;;;;;;;;;x
+odimm_look_into_the_mirror;Look into the Mirror;;;;;;;;;;;;;x
+odimm_look_into_the_mirror_desc;Gaunter O'Dimm promised three wishes. You only have to look into the mirror.;;;;;;;;;;;;;x
+odimm_look_into_the_mirror_tt;Call Gaunter O'Dimm for another wish. After the third, he will come for his payment;;;;;;;;;;;;;x
+odimm_mirror_cooldown_tt;You have not looked into the mirror in the last year;;;;;;;;;;;;;x
+odimm_victory;Victory Promised;;;;;;;;;;;;;x
+odimm_victory_desc;Gaunter O'Dimm promised victory - and he keeps his word.;;;;;;;;;;;;;x
+odimm_cursed_gold;Cursed Gold;;;;;;;;;;;;;x
+odimm_cursed_gold_desc;The gold of Gaunter O'Dimm did not stay.;;;;;;;;;;;;;x
+haunted_by_a_lost_love;Haunted by a Lost Love;;;;;;;;;;;;;x
+haunted_by_a_lost_love_desc;Footsteps in the empty corridors, the smell of roses where none grow.;;;;;;;;;;;;;x
+odimm_nameless;Nameless;;;;;;;;;;;;;x
+odimm_nameless_desc;Gave away their name and glory to Gaunter O'Dimm. The world is forgetting them.;;;;;;;;;;;;;x
+beat_the_man_of_glass;Beat the Man of Glass;;;;;;;;;;;;;x
+beat_the_man_of_glass_desc;Won a contest against Gaunter O'Dimm himself, and kept their soul.;;;;;;;;;;;;;x
+opinion_bound_by_a_wish;Bound by a Wish;;;;;;;;;;;;;x
+opinion_heart_of_stone;Has a Heart of Stone;;;;;;;;;;;;;x
+opinion_suspected_of_murder;Suspected of Murder;;;;;;;;;;;;;x
+RULE_GAUNTER_ODIMM;Witcher Kings: Gaunter O'Dimm;;;;;;;;;;;;;x
+RULE_GAUNTER_ODIMM_ON_DESC;The Man of Glass may appear to players in a desperate hour, offering three wishes.;;;;;;;;;;;;;x
+RULE_GAUNTER_ODIMM_OFF_DESC;Gaunter O'Dimm never appears.;;;;;;;;;;;;;x
+RULE_OPTION_ON_ODIMM;On;;;;;;;;;;;;;x
+RULE_OPTION_OFF_ODIMM;Off;;;;;;;;;;;;;x

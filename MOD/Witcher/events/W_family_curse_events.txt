@@ -1,0 +1,823 @@
+namespace = family_curse
+
+##########################################################################
+# Family curses - a curse on a whole house (dynasty flags), passed on at birth
+#  1     : the dying curse falls on the killer's house (on_death)
+#  2-4   : commissioning a family curse (decision curse_their_bloodline)
+#  5     : players learn that their house is cursed
+#  10    : a child is born into a cursed house (on_birth)
+#  20-23 : the curse shows itself: the wolf, madness, withering, ill fortune
+#  25    : players learn that a member of their house has been struck
+#  30-32 : seeking the origin (decision seek_origin_of_family_curse)
+#  44-45 : breaking the curse (decisions break_family_curse, fcurse_blood_for_blood)
+#  50    : old curses on a few houses at game start (on_startup)
+# Dynasty flags: fcurse_any, fcurse_<type>, fcurse_origin_<commissioned/dying/ancient>, fcurse_origin_known, fcurse_key_<ritual/atonement/witcher>
+##########################################################################
+
+# The dying curse: ROOT dies; a curse on the killer's whole house
+character_event = {
+	id = family_curse.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { culture = wilderness }
+		killer = {
+			always = yes
+			is_lowborn = no
+			NOT = { character = ROOT }
+			NOT = { dynasty = ROOT }
+			NOT = { has_dynasty_flag = fcurse_any }
+		}
+	}
+
+	option = {
+		name = OK
+		random_list = {
+			1 = {
+				modifier = { factor = 6 is_sorcerer_trigger = yes }
+				modifier = { factor = 6 trait = druid }
+				modifier = { factor = 6 trait = hedge_witch }
+				modifier = { factor = 4 is_adult = no }
+				modifier = { factor = 2 is_female = yes }
+				modifier = { factor = 2 religion = druidic }
+				killer = {
+					set_dynasty_flag = fcurse_origin_dying
+					fcurse_random_type_effect = yes
+					any_dynasty_member = {
+						limit = { ai = no }
+						character_event = { id = family_curse.5 }
+					}
+				}
+			}
+			99 = { clr_character_flag = fcurse_no_op }
+		}
+	}
+}
+
+# Choose the family curse. ROOT commissions it; event_target:fcurse_target, event_target:curse_caster
+character_event = {
+	id = family_curse.2
+	desc = EVTDESCfamily_curse.2
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = fcurse_discovered
+		clr_character_flag = fcurse_cast_ok
+		clr_character_flag = fcurse_cast_failed
+	}
+
+	option = {
+		name = EVTOPTAfamily_curse.2
+		trigger = { wealth = 200 }
+		wealth = -200
+		set_character_flag = fcurse_choice_wolf
+		custom_tooltip = { text = fcurse_wolf_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 730 } }
+			character_event = { id = family_curse.3 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 15 }
+	}
+	option = {
+		name = EVTOPTBfamily_curse.2
+		trigger = { wealth = 100 }
+		wealth = -100
+		set_character_flag = fcurse_choice_misfortune
+		custom_tooltip = { text = fcurse_misfortune_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 730 } }
+			character_event = { id = family_curse.3 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 25 }
+	}
+	option = {
+		name = EVTOPTCfamily_curse.2
+		trigger = { wealth = 150 }
+		wealth = -150
+		set_character_flag = fcurse_choice_barren
+		custom_tooltip = { text = fcurse_barren_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 730 } }
+			character_event = { id = family_curse.3 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = EVTOPTDfamily_curse.2
+		trigger = { wealth = 150 }
+		wealth = -150
+		set_character_flag = fcurse_choice_madness
+		custom_tooltip = { text = fcurse_madness_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 730 } }
+			character_event = { id = family_curse.3 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = EVTOPTEfamily_curse.2
+		trigger = { wealth = 150 }
+		wealth = -150
+		set_character_flag = fcurse_choice_withering
+		custom_tooltip = { text = fcurse_withering_tt }
+		hidden_tooltip = {
+			event_target:curse_caster = { add_character_modifier = { name = drained duration = 730 } }
+			character_event = { id = family_curse.3 days = 30 random = 15 }
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = {
+		name = EVTOPTFfamily_curse.2
+		ai_chance = { factor = 10 }
+	}
+}
+
+# Hidden - does it take hold?
+character_event = {
+	id = family_curse.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = fcurse_commissioner
+		random_list = {
+			55 = {
+				modifier = { factor = 1.3 event_target:curse_caster = { learning = 18 } }
+				modifier = { factor = 1.5 event_target:curse_caster = { trait = source } }
+				modifier = { factor = 0.3 event_target:fcurse_target = { has_character_modifier = protection_spell } }
+				modifier = { factor = 0 event_target:fcurse_target = { has_family_curse_trigger = yes } }
+				modifier = { factor = 0 event_target:fcurse_target = { is_alive = no } }
+				set_character_flag = fcurse_cast_ok
+			}
+			45 = { set_character_flag = fcurse_cast_failed }
+		}
+		random = {
+			chance = 30
+			set_character_flag = fcurse_discovered
+		}
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { has_character_flag = fcurse_cast_ok }
+			event_target:fcurse_target = {
+				fcurse_apply_chosen_effect = yes
+				any_dynasty_member = {
+					limit = { ai = no }
+					character_event = { id = family_curse.5 }
+				}
+			}
+			if = {
+				limit = { has_character_flag = fcurse_discovered }
+				event_target:fcurse_target = {
+					opinion = { modifier = opinion_cursed_my_bloodline who = ROOT }
+				}
+			}
+		}
+		character_event = { id = family_curse.4 }
+	}
+}
+
+# Commissioner - the result
+character_event = {
+	id = family_curse.4
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_cast_ok
+			NOT = { has_character_flag = fcurse_discovered }
+		}
+		text = EVTDESCfamily_curse.4_ok
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_cast_ok
+			has_character_flag = fcurse_discovered
+		}
+		text = EVTDESCfamily_curse.4_discovered
+	}
+	desc = {
+		trigger = { has_character_flag = fcurse_cast_failed }
+		text = EVTDESCfamily_curse.4_failed
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.4
+		fcurse_clear_choice_effect = yes
+		clr_character_flag = fcurse_cast_ok
+		clr_character_flag = fcurse_cast_failed
+	}
+}
+
+# Players of the house learn of the curse. FROM: whoever cast it (dying curse) or commissioned it
+character_event = {
+	id = family_curse.5
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_wolf }
+		text = EVTDESCfamily_curse.5_wolf
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_misfortune }
+		text = EVTDESCfamily_curse.5_misfortune
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_barren }
+		text = EVTDESCfamily_curse.5_barren
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_madness }
+		text = EVTDESCfamily_curse.5_madness
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_withering }
+		text = EVTDESCfamily_curse.5_withering
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.5
+		if = {
+			limit = { has_dynasty_flag = fcurse_origin_dying }
+			custom_tooltip = { text = fcurse_origin_dying_tt }
+		}
+		if = {
+			limit = {
+				has_dynasty_flag = fcurse_origin_commissioned
+				FROM = { has_character_flag = fcurse_discovered }
+			}
+			custom_tooltip = { text = fcurse_origin_discovered_tt }
+		}
+		if = {
+			limit = {
+				has_dynasty_flag = fcurse_origin_commissioned
+				FROM = { NOT = { has_character_flag = fcurse_discovered } }
+			}
+			custom_tooltip = { text = fcurse_origin_unknown_tt }
+		}
+		custom_tooltip = { text = fcurse_seek_origin_hint_tt }
+	}
+}
+
+# A child is born into a cursed house (on_birth: ROOT is the child)
+character_event = {
+	id = family_curse.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_family_curse_trigger = yes
+	}
+
+	option = {
+		name = OK
+		if = {
+			limit = { has_dynasty_flag = fcurse_barren }
+			add_character_modifier = { name = fcurse_barren_blood duration = -1 }
+		}
+		if = {
+			limit = { has_dynasty_flag = fcurse_wolf }
+			random = {
+				chance = 25
+				set_character_flag = fcurse_wolf_carrier
+			}
+		}
+		if = {
+			limit = { has_dynasty_flag = fcurse_madness }
+			random = {
+				chance = 20
+				set_character_flag = fcurse_mad_carrier
+			}
+		}
+		if = {
+			limit = {
+				has_dynasty_flag = fcurse_misfortune
+				NOT = { trait = cursed }
+				NOT = { trait = lucky }
+			}
+			random = {
+				chance = 30
+				add_trait = cursed
+			}
+		}
+	}
+}
+
+# The Wolf's Blood: a carrier comes of age
+character_event = {
+	id = family_curse.20
+	hide_window = yes
+
+	trigger = {
+		has_character_flag = fcurse_wolf_carrier
+		age = 16
+		has_family_curse_trigger = yes
+		has_dynasty_flag = fcurse_wolf
+		NOT = { trait = curse_lycanthropy }
+	}
+
+	mean_time_to_happen = {
+		months = 48
+		modifier = { factor = 0.5 age = 20 }
+	}
+
+	option = {
+		name = OK
+		clr_character_flag = fcurse_wolf_carrier
+		add_trait = curse_lycanthropy
+		set_character_flag = fcurse_manifest_wolf
+		fcurse_notify_effect = yes
+	}
+}
+
+# The Mad Blood
+character_event = {
+	id = family_curse.21
+	hide_window = yes
+
+	trigger = {
+		has_character_flag = fcurse_mad_carrier
+		age = 25
+		has_family_curse_trigger = yes
+		has_dynasty_flag = fcurse_madness
+		NOT = { trait = lunatic }
+		NOT = { trait = possessed }
+	}
+
+	mean_time_to_happen = {
+		months = 120
+		modifier = { factor = 0.6 trait = stressed }
+		modifier = { factor = 0.6 trait = depressed }
+	}
+
+	option = {
+		name = OK
+		clr_character_flag = fcurse_mad_carrier
+		random_list = {
+			60 = { add_trait = lunatic }
+			40 = { add_trait = possessed }
+		}
+		set_character_flag = fcurse_manifest_madness
+		fcurse_notify_effect = yes
+	}
+}
+
+# The Withering: the lords of the house wither before their time
+character_event = {
+	id = family_curse.22
+	hide_window = yes
+
+	only_rulers = yes
+	min_age = 35
+
+	trigger = {
+		has_family_curse_trigger = yes
+		has_dynasty_flag = fcurse_withering
+		NOT = { trait = curse_withered }
+	}
+
+	mean_time_to_happen = {
+		months = 180
+		modifier = { factor = 0.6 age = 45 }
+		modifier = { factor = 0.6 age = 55 }
+	}
+
+	option = {
+		name = OK
+		add_trait = curse_withered
+		set_character_flag = fcurse_manifest_withering
+		fcurse_notify_effect = yes
+	}
+}
+
+# Ill Fortune: misfortune dogs the rulers of the house
+character_event = {
+	id = family_curse.23
+	desc = EVTDESCfamily_curse.23
+	picture = GFX_evt_burning_house
+
+	only_rulers = yes
+
+	trigger = {
+		has_family_curse_trigger = yes
+		has_dynasty_flag = fcurse_misfortune
+		NOT = { has_character_flag = fcurse_ill_luck }
+	}
+
+	mean_time_to_happen = {
+		months = 120
+		modifier = { factor = 0.7 trait = cursed }
+		modifier = { factor = 2 trait = lucky }
+	}
+
+	immediate = {
+		set_character_flag = fcurse_ill_luck
+	}
+
+	option = {
+		name = EVTOPTAfamily_curse.23
+		random_list = {
+			40 = { wealth = -75 }
+			30 = { prestige = -75 }
+			30 = { add_trait = wounded }
+		}
+	}
+	after = {
+		clr_character_flag = fcurse_ill_luck
+	}
+}
+
+# Players of the house: a member has been struck. FROM is the afflicted
+character_event = {
+	id = family_curse.25
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_wolf }
+			character = FROM
+		}
+		text = EVTDESCfamily_curse.25_wolf_self
+	}
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_wolf }
+			NOT = { character = FROM }
+		}
+		text = EVTDESCfamily_curse.25_wolf
+	}
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_madness }
+			character = FROM
+		}
+		text = EVTDESCfamily_curse.25_madness_self
+	}
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_madness }
+			NOT = { character = FROM }
+		}
+		text = EVTDESCfamily_curse.25_madness
+	}
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_withering }
+			character = FROM
+		}
+		text = EVTDESCfamily_curse.25_withering_self
+	}
+	desc = {
+		trigger = {
+			FROM = { has_character_flag = fcurse_manifest_withering }
+			NOT = { character = FROM }
+		}
+		text = EVTDESCfamily_curse.25_withering
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.25
+		custom_tooltip = { text = fcurse_struck_tt }
+	}
+}
+
+# Seeking the origin: how to search
+character_event = {
+	id = family_curse.30
+	desc = EVTDESCfamily_curse.30
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	option = { # A sorcerer
+		name = EVTOPTAfamily_curse.30
+		trigger = {
+			OR = {
+				is_sorcerer_trigger = yes
+				any_courtier = {
+					is_sorcerer_trigger = yes
+					prisoner = no
+				}
+			}
+		}
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					modifier = { factor = 1.3 any_courtier = { trait = source } }
+					character_event = { id = family_curse.31 days = 30 }
+				}
+				30 = { character_event = { id = family_curse.32 days = 30 } }
+			}
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = { # A witcher
+		name = EVTOPTBfamily_curse.30
+		trigger = {
+			any_courtier = {
+				trait = witcher
+				prisoner = no
+				NOT = { has_character_flag = school_witcher_on_path }
+			}
+		}
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+					modifier = { factor = 1.3 any_courtier = { trait = witcher trait = witcher_school_griffin } }
+					character_event = { id = family_curse.31 days = 30 }
+				}
+				40 = { character_event = { id = family_curse.32 days = 30 } }
+			}
+		}
+		ai_chance = { factor = 40 }
+	}
+	option = { # The family archives
+		name = EVTOPTCfamily_curse.30
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+					modifier = { factor = 1.4 learning = 12 }
+					modifier = { factor = 1.4 learning = 18 }
+					modifier = { factor = 1.3 trait = scholar }
+					character_event = { id = family_curse.31 days = 60 }
+				}
+				65 = { character_event = { id = family_curse.32 days = 60 } }
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+	option = { # The old woman in the woods
+		name = EVTOPTDfamily_curse.30
+		trigger = { wealth = 25 }
+		wealth = -25
+		hidden_tooltip = {
+			random_list = {
+				45 = {
+					character_event = { id = family_curse.31 days = 20 }
+				}
+				40 = { character_event = { id = family_curse.32 days = 20 } }
+				15 = { # She takes more than gold
+					add_trait = curse_hexed
+					character_event = { id = family_curse.32 days = 20 }
+				}
+			}
+		}
+		ai_chance = { factor = 20 }
+	}
+}
+
+# The origin found
+character_event = {
+	id = family_curse.31
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_key_ritual }
+		text = EVTDESCfamily_curse.31_ritual
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_key_atonement }
+		text = EVTDESCfamily_curse.31_atonement
+	}
+	desc = {
+		trigger = { has_dynasty_flag = fcurse_key_witcher }
+		text = EVTDESCfamily_curse.31_witcher
+	}
+	picture = GFX_evt_ritual_scroll
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_family_curse_trigger = yes
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_dynasty_flag = fcurse_origin_known } }
+			set_dynasty_flag = fcurse_origin_known
+			if = {
+				limit = { has_dynasty_flag = fcurse_origin_commissioned }
+				set_dynasty_flag = fcurse_key_ritual
+			}
+			else_if = {
+				limit = { has_dynasty_flag = fcurse_origin_dying }
+				set_dynasty_flag = fcurse_key_atonement
+			}
+			else = {
+				random_list = {
+					40 = { set_dynasty_flag = fcurse_key_atonement }
+					30 = { set_dynasty_flag = fcurse_key_witcher }
+					30 = { set_dynasty_flag = fcurse_key_ritual }
+				}
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAfamily_curse.31
+		custom_tooltip = { text = fcurse_origin_found_tt }
+	}
+}
+
+# The origin not found
+character_event = {
+	id = family_curse.32
+	desc = EVTDESCfamily_curse.32
+	picture = GFX_evt_library
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.32
+	}
+}
+
+# Breaking the curse - the result. Flags fcurse_method_<m> and fcurse_try_<ok/fail/backlash> set by the decisions
+character_event = {
+	id = family_curse.44
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_ritual
+			has_character_flag = fcurse_try_ok
+		}
+		text = EVTDESCfamily_curse.44_ritual_ok
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_ritual
+			has_character_flag = fcurse_try_fail
+		}
+		text = EVTDESCfamily_curse.44_ritual_fail
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_ritual
+			has_character_flag = fcurse_try_backlash
+		}
+		text = EVTDESCfamily_curse.44_ritual_backlash
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_atonement
+			has_character_flag = fcurse_try_ok
+		}
+		text = EVTDESCfamily_curse.44_atonement_ok
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_atonement
+			has_character_flag = fcurse_try_fail
+		}
+		text = EVTDESCfamily_curse.44_atonement_fail
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_witcher
+			has_character_flag = fcurse_try_ok
+		}
+		text = EVTDESCfamily_curse.44_witcher_ok
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_witcher
+			has_character_flag = fcurse_try_fail
+		}
+		text = EVTDESCfamily_curse.44_witcher_fail
+	}
+	desc = {
+		trigger = {
+			has_character_flag = fcurse_method_blood
+			has_character_flag = fcurse_try_ok
+		}
+		text = EVTDESCfamily_curse.44_blood_ok
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.44
+		if = {
+			limit = {
+				has_character_flag = fcurse_try_ok
+				has_family_curse_trigger = yes
+			}
+			any_dynasty_member = {
+				limit = {
+					ai = no
+					NOT = { character = ROOT }
+				}
+				character_event = { id = family_curse.45 }
+			}
+			any_dynasty_member = {
+				limit = {
+					is_alive = yes
+					NOT = { character = ROOT }
+				}
+				opinion = { modifier = opinion_broke_our_curse who = ROOT }
+			}
+			fcurse_lift_effect = yes
+			prestige = 200
+		}
+		if = {
+			limit = { has_character_flag = fcurse_try_backlash }
+			if = {
+				limit = { any_courtier = { is_sorcerer_trigger = yes } }
+				random_courtier = {
+					limit = { is_sorcerer_trigger = yes }
+					add_trait = curse_withered
+				}
+			}
+			else = {
+				add_trait = curse_withered
+			}
+		}
+		clr_character_flag = fcurse_method_ritual
+		clr_character_flag = fcurse_method_atonement
+		clr_character_flag = fcurse_method_witcher
+		clr_character_flag = fcurse_method_blood
+		clr_character_flag = fcurse_try_ok
+		clr_character_flag = fcurse_try_fail
+		clr_character_flag = fcurse_try_backlash
+	}
+}
+
+# Players of the house: the curse is broken. FROM broke it
+character_event = {
+	id = family_curse.45
+	desc = EVTDESCfamily_curse.45
+	picture = GFX_evt_recovery
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAfamily_curse.45
+	}
+}
+
+# Old curses at game start: a few houses are cursed from of old (on_startup, once)
+character_event = {
+	id = family_curse.50
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_global_flag = fcurse_seeded }
+	}
+
+	option = {
+		name = OK
+		set_global_flag = fcurse_seeded
+		random_playable_ruler = {
+			limit = {
+				is_lowborn = no
+				NOT = { has_dynasty_flag = fcurse_any }
+				NOT = { culture = wilderness }
+				NOT = { trait = witcher }
+				NOT = { any_dynasty_member = { ai = no } }
+			}
+			set_dynasty_flag = fcurse_origin_ancient
+			fcurse_random_type_effect = yes
+		}
+		random_playable_ruler = {
+			limit = {
+				is_lowborn = no
+				NOT = { has_dynasty_flag = fcurse_any }
+				NOT = { culture = wilderness }
+				NOT = { trait = witcher }
+				NOT = { any_dynasty_member = { ai = no } }
+			}
+			set_dynasty_flag = fcurse_origin_ancient
+			fcurse_random_type_effect = yes
+		}
+		random_playable_ruler = {
+			limit = {
+				is_lowborn = no
+				NOT = { has_dynasty_flag = fcurse_any }
+				NOT = { culture = wilderness }
+				NOT = { trait = witcher }
+				NOT = { any_dynasty_member = { ai = no } }
+			}
+			set_dynasty_flag = fcurse_origin_ancient
+			fcurse_random_type_effect = yes
+		}
+		random_playable_ruler = {
+			limit = {
+				is_lowborn = no
+				NOT = { has_dynasty_flag = fcurse_any }
+				NOT = { culture = wilderness }
+				NOT = { trait = witcher }
+				NOT = { any_dynasty_member = { ai = no } }
+			}
+			set_dynasty_flag = fcurse_origin_ancient
+			fcurse_random_type_effect = yes
+		}
+	}
+}

@@ -1,0 +1,35 @@
+# W_alchemy_events
+alchemy_brewing = {
+	icon = 14
+}
+# Witcher potions, applied before a contract (witcher_prepare_for_hunt_effect)
+potion_swallow_drunk = {
+	icon = 14
+	health = 0.5
+}
+potion_thunderbolt_drunk = {
+	icon = 14
+	martial = 1
+}
+witcher_blade_oil_applied = {
+	icon = 14
+}
+witcher_decoction_drunk = {
+	icon = 14
+	martial = 1
+}
+witcher_toxicity = {
+	icon = 31
+	health = -0.5
+	learning = -1
+}
+# Other preparations
+alchemical_poison_prepared = {
+	icon = 14
+	murder_plot_power_modifier = 0.3
+	plot_power_modifier = 0.1
+}
+love_philter_drunk = {
+	icon = 14
+	sex_appeal_opinion = 30
+}

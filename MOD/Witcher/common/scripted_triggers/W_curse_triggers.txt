@@ -1,0 +1,36 @@
+# Character scope
+has_curse_trigger = {
+	OR = {
+		trait = curse_lycanthropy
+		trait = curse_beast
+		trait = curse_toad
+		trait = curse_striga
+		trait = curse_hexed
+		trait = curse_withered
+		trait = curse_heart_of_stone
+		trait = cursed
+	}
+}
+# A character who can cast a curse
+can_cast_curse_trigger = {
+	OR = {
+		trait = sorcerer
+		trait = source
+		trait = hedge_witch
+	}
+	is_adult = yes
+	prisoner = no
+	NOT = { trait = incapable }
+	NOT = { has_character_modifier = drained }
+}
+# Ruler scope: has someone to cast the curse (self or court mage)
+has_curse_caster_trigger = {
+	OR = {
+		can_cast_curse_trigger = yes
+		job_mage = { can_cast_curse_trigger = yes }
+		any_courtier = {
+			trait = hedge_witch
+			can_cast_curse_trigger = yes
+		}
+	}
+}

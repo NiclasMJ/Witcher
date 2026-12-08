@@ -1,0 +1,1062 @@
+namespace = odimm
+
+##########################################################################
+# Gaunter O'Dimm, the Man of Glass
+#  1      : he appears, in a desperate hour (player rulers, once in a lifetime, rarely)
+#  2      : the wishes (up to three, see decision odimm_look_into_the_mirror)
+#  21-28  : each wish comes true - and then comes the price
+#  40     : the reckoning
+#  41-45  : the contest: three rounds against the Man of Glass
+# Flags: odimm_met, odimm_pact, odimm_wish_one/two/three, odimm_wished_<wish>, odimm_done
+##########################################################################
+
+# The stranger
+character_event = {
+	id = odimm.1
+	desc = EVTDESCodimm.1
+	picture = GFX_evt_mysterious_forest
+
+	min_age = 18
+	only_rulers = yes
+
+	trigger = {
+		ai = no
+		NOT = { has_game_rule = { name = gaunter_odimm value = off } }
+		NOT = { has_character_flag = odimm_met }
+		NOT = { culture = wilderness }
+		OR = {
+			NOT = { has_global_flag = odimm_seen }
+			had_global_flag = { flag = odimm_seen days = 3650 }
+		}
+		OR = { # A desperate hour
+			NOT = { wealth = 0 }
+			is_ill = yes
+			trait = wounded
+			prisoner = yes
+			has_curse_trigger = yes
+			trait = depressed
+			trait = stressed
+			war = yes
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 300
+		modifier = { factor = 0.5 NOT = { wealth = -100 } }
+		modifier = { factor = 0.5 prisoner = yes }
+		modifier = { factor = 0.5 has_curse_trigger = yes }
+		modifier = { factor = 0.6 is_ill = yes }
+		modifier = { factor = 0.7 trait = depressed }
+	}
+
+	immediate = {
+		set_character_flag = odimm_met
+		clr_global_flag = odimm_seen
+		set_global_flag = odimm_seen
+	}
+
+	option = { # Hear him out
+		name = EVTOPTAodimm.1
+		character_event = { id = odimm.2 }
+	}
+	option = { # Send him away
+		name = EVTOPTBodimm.1
+		prestige = 10
+	}
+}
+
+# The wishes
+character_event = {
+	id = odimm.2
+	desc = {
+		trigger = { NOT = { has_character_flag = odimm_pact } }
+		text = EVTDESCodimm.2
+	}
+	desc = {
+		trigger = { has_character_flag = odimm_pact }
+		text = EVTDESCodimm.2_again
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = { # wealth
+		name = EVTOPTAodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_wealth }
+		}
+		custom_tooltip = { text = odimm_wish_wealth_tt }
+		set_character_flag = odimm_wished_wealth
+		wealth = 500
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.21 days = 540 random = 540 } }
+	}
+	option = { # victory
+		name = EVTOPTBodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_victory }
+			war = yes
+		}
+		custom_tooltip = { text = odimm_wish_victory_tt }
+		set_character_flag = odimm_wished_victory
+		add_character_modifier = { name = odimm_victory duration = 730 }
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.22 days = 365 random = 365 } }
+	}
+	option = { # love
+		name = EVTOPTCodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_love }
+			is_married = yes
+		}
+		custom_tooltip = { text = odimm_wish_love_tt }
+		set_character_flag = odimm_wished_love
+		random_spouse = {
+			preferred_limit = { NOT = { is_lover = ROOT } }
+			opinion = { modifier = opinion_bound_by_a_wish who = ROOT }
+			if = {
+				limit = { NOT = { is_lover = ROOT } }
+				add_lover = ROOT
+			}
+		}
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.23 days = 730 random = 730 } }
+	}
+	option = { # health
+		name = EVTOPTDodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_health }
+			OR = {
+				is_ill = yes
+				trait = wounded
+				is_maimed_trigger = yes
+				age = 50
+			}
+		}
+		custom_tooltip = { text = odimm_wish_health_tt }
+		set_character_flag = odimm_wished_health
+		healing_elixir_effect = yes
+		add_trait = curse_heart_of_stone
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.24 days = 180 random = 180 } }
+	}
+	option = { # revenge
+		name = EVTOPTEodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_revenge }
+			any_rival = { is_alive = yes }
+		}
+		custom_tooltip = { text = odimm_wish_revenge_tt }
+		set_character_flag = odimm_wished_revenge
+		random_rival = {
+			limit = { is_alive = yes }
+			save_event_target_as = odimm_rival
+			death = { death_reason = death_murder_unknown }
+		}
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.25 days = 60 random = 90 } }
+	}
+	option = { # heir
+		name = EVTOPTFodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_heir }
+			is_married = yes
+			NOT = { any_child = { is_alive = yes } }
+			any_spouse = { is_alive = yes }
+			OR = {
+				AND = {
+					is_female = no
+					any_spouse = { NOT = { age = 45 } }
+				}
+				AND = {
+					is_female = yes
+					NOT = { age = 45 }
+				}
+			}
+		}
+		custom_tooltip = { text = odimm_wish_heir_tt }
+		set_character_flag = odimm_wished_heir
+		if = {
+			limit = { is_female = no }
+			random_spouse = {
+				limit = { NOT = { age = 45 } }
+				impregnate = ROOT
+			}
+		}
+		else = {
+			random_spouse = {
+				ROOT = { impregnate = PREV }
+			}
+		}
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.26 days = 400 random = 200 } }
+	}
+	option = { # freedom
+		name = EVTOPTGodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_freedom }
+			prisoner = yes
+		}
+		custom_tooltip = { text = odimm_wish_freedom_tt }
+		set_character_flag = odimm_wished_freedom
+		imprison = no
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.27 days = 365 random = 365 } }
+	}
+	option = { # cure
+		name = EVTOPTHodimm.2
+		trigger = {
+			NOT = { has_character_flag = odimm_wished_cure }
+			has_curse_trigger = yes
+			NOT = { trait = curse_heart_of_stone }
+		}
+		custom_tooltip = { text = odimm_wish_cure_tt }
+		set_character_flag = odimm_wished_cure
+		curse_lift_all_effect = yes
+		odimm_count_wish_effect = yes
+		hidden_tooltip = { character_event = { id = odimm.28 days = 730 random = 365 } }
+	}
+	option = { # Nothing more
+		name = EVTOPTJodimm.2
+	}
+}
+
+# The twists
+character_event = {
+	id = odimm.21
+	desc = EVTDESCodimm.21
+	picture = GFX_evt_market
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.21
+		wealth = -400
+		add_character_modifier = { name = odimm_cursed_gold duration = 1095 }
+	}
+}
+character_event = {
+	id = odimm.22
+	desc = EVTDESCodimm.22
+	picture = GFX_evt_death
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.22
+		if = {
+			limit = { current_heir = { always = yes } }
+			current_heir = {
+				add_trait = ill
+				random = {
+					chance = 30
+					death = { death_reason = death_natural }
+				}
+			}
+		}
+		else = {
+			add_trait = ill
+		}
+	}
+}
+character_event = {
+	id = odimm.23
+	desc = EVTDESCodimm.23
+	picture = GFX_evt_died_funeral
+	is_triggered_only = yes
+	trigger = { any_spouse = { has_opinion_modifier = { who = ROOT modifier = opinion_bound_by_a_wish } } }
+	option = {
+		name = EVTOPTAodimm.23
+		random_spouse = {
+			limit = { has_opinion_modifier = { who = ROOT modifier = opinion_bound_by_a_wish } }
+			death = { death_reason = death_natural }
+		}
+		add_character_modifier = { name = haunted_by_a_lost_love duration = 3650 }
+		random = {
+			chance = 50
+			add_trait = depressed
+		}
+	}
+}
+character_event = {
+	id = odimm.24
+	desc = EVTDESCodimm.24
+	picture = GFX_evt_shadow
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.24
+		any_spouse = { opinion = { modifier = opinion_heart_of_stone who = ROOT } }
+		any_child = {
+			limit = { is_alive = yes }
+			opinion = { modifier = opinion_heart_of_stone who = ROOT }
+		}
+	}
+}
+character_event = {
+	id = odimm.25
+	desc = EVTDESCodimm.25
+	picture = GFX_evt_council_quarrelling
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.25
+		prestige = -100
+		event_target:odimm_rival = {
+			any_child = {
+				limit = { is_alive = yes }
+				opinion = { modifier = opinion_suspected_of_murder who = ROOT }
+			}
+			any_sibling = {
+				limit = { is_alive = yes }
+				opinion = { modifier = opinion_suspected_of_murder who = ROOT }
+			}
+			any_spouse = {
+				limit = { is_alive = yes }
+				opinion = { modifier = opinion_suspected_of_murder who = ROOT }
+			}
+		}
+	}
+}
+character_event = {
+	id = odimm.26
+	desc = EVTDESCodimm.26
+	picture = GFX_evt_shadow
+	is_triggered_only = yes
+	trigger = {
+		any_child = {
+			is_alive = yes
+			NOT = { age = 2 }
+		}
+	}
+	immediate = {
+		random_child = {
+			limit = {
+				is_alive = yes
+				NOT = { age = 2 }
+			}
+			set_character_flag = odimm_marked
+			save_event_target_as = odimm_child
+		}
+	}
+	option = {
+		name = EVTOPTAodimm.26
+		set_character_flag = odimm_child_promised
+		custom_tooltip = { text = odimm_child_marked_tt }
+	}
+}
+character_event = {
+	id = odimm.27
+	desc = EVTDESCodimm.27
+	picture = GFX_evt_into_the_dungeon
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.27
+		prestige = -100
+	}
+}
+character_event = {
+	id = odimm.28
+	desc = EVTDESCodimm.28
+	picture = GFX_evt_shadow
+	is_triggered_only = yes
+	option = {
+		name = EVTOPTAodimm.28
+		if = {
+			limit = { NOT = { trait = curse_beast } }
+			add_trait = curse_beast
+		}
+		else = {
+			add_trait = curse_hexed
+		}
+	}
+}
+
+# The reckoning
+character_event = {
+	id = odimm.40
+	desc = EVTDESCodimm.40
+	picture = GFX_evt_shadow
+
+	trigger = {
+		has_character_flag = odimm_pact
+		NOT = { has_character_flag = odimm_done }
+		OR = {
+			has_character_flag = odimm_wish_three
+			had_character_flag = { flag = odimm_pact days = 3650 }
+		}
+		OR = {
+			NOT = { has_character_flag = odimm_bargained }
+			had_character_flag = { flag = odimm_bargained days = 1825 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 4
+	}
+
+	option = { # My soul
+		name = EVTOPTAodimm.40
+		odimm_end_effect = yes
+		death = { death_reason = death_vanished }
+	}
+	option = { # My firstborn
+		name = EVTOPTBodimm.40
+		trigger = { any_child = { is_alive = yes } }
+		odimm_end_effect = yes
+		random_child = {
+			limit = { is_alive = yes }
+			preferred_limit = { is_primary_heir = yes }
+			death = { death_reason = death_vanished }
+		}
+		piety = -100
+	}
+	option = { # My name
+		name = EVTOPTCodimm.40
+		trigger = { prestige = 0 }
+		odimm_end_effect = yes
+		prestige = -500
+		add_character_modifier = { name = odimm_nameless duration = 7300 }
+	}
+	option = { # Challenge him
+		name = EVTOPTDodimm.40
+		custom_tooltip = { text = odimm_challenge_tt }
+		clr_character_flag = odimm_point_1
+		clr_character_flag = odimm_point_2
+		clr_character_flag = odimm_point_3
+		character_event = { id = odimm.42 }
+	}
+	option = { # More time
+		name = EVTOPTEodimm.40
+		trigger = { NOT = { has_character_flag = odimm_bargained } }
+		set_character_flag = odimm_bargained
+		add_trait = curse_hexed
+	}
+}
+
+# The contest
+character_event = {
+	id = odimm.42
+	desc = EVTDESCodimm.42
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.42
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+				modifier = { factor = 1.4 learning = 15 }
+				modifier = { factor = 1.3 learning = 20 }
+				modifier = { factor = 1.5 trait = genius }
+				modifier = { factor = 1.2 trait = quick }
+					set_character_flag = odimm_point_1
+				}
+				60 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.43 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTBodimm.42
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+				modifier = { factor = 1.4 intrigue = 15 }
+				modifier = { factor = 1.3 trait = paranoid }
+				modifier = { factor = 1.2 trait = deceitful }
+					set_character_flag = odimm_point_1
+				}
+				65 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.43 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTCodimm.42
+		trigger = { any_courtier = { trait = witcher prisoner = no } }
+		hidden_tooltip = {
+			random_list = {
+				60 = {
+				modifier = { factor = 1.3 any_courtier = { trait = witcher society_rank = 3 } }
+					set_character_flag = odimm_point_1
+				}
+				40 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.43 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTDodimm.42
+		trigger = { OR = { is_sorcerer_trigger = yes any_courtier = { is_sorcerer_trigger = yes } } }
+		hidden_tooltip = {
+			random_list = {
+				55 = {
+				modifier = { factor = 1.3 any_courtier = { trait = source } }
+					set_character_flag = odimm_point_1
+				}
+				45 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.43 days = 1 }
+		}
+	}
+}
+character_event = {
+	id = odimm.43
+	desc = EVTDESCodimm.43
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.43
+		hidden_tooltip = {
+			random_list = {
+				40 = {
+				modifier = { factor = 2 trait = lucky }
+				modifier = { factor = 0.3 trait = cursed }
+					set_character_flag = odimm_point_2
+				}
+				60 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.44 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTBodimm.43
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+				modifier = { factor = 2 trait = gambler }
+				modifier = { factor = 1.3 intrigue = 12 }
+					set_character_flag = odimm_point_2
+				}
+				65 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.44 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTCodimm.43
+		hidden_tooltip = {
+			random_list = {
+				30 = {
+				modifier = { factor = 1.5 trait = deceitful }
+				modifier = { factor = 1.4 intrigue = 15 }
+				modifier = { factor = 0.5 trait = honest }
+					set_character_flag = odimm_point_2
+				}
+				70 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.44 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTDodimm.43
+		hidden_tooltip = {
+			random_list = {
+				45 = {
+				modifier = { factor = 1.3 trait = paranoid }
+				modifier = { factor = 1.2 learning = 12 }
+					set_character_flag = odimm_point_2
+				}
+				55 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.44 days = 1 }
+		}
+	}
+}
+character_event = {
+	id = odimm.44
+	desc = EVTDESCodimm.44
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.44
+		hidden_tooltip = {
+			random_list = {
+				35 = {
+				modifier = { factor = 1.5 learning = 18 }
+				modifier = { factor = 1.4 trait = honest }
+				modifier = { factor = 1.4 trait = just }
+				modifier = { factor = 1.3 diplomacy = 15 }
+					set_character_flag = odimm_point_3
+				}
+				65 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.45 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTBodimm.44
+		hidden_tooltip = {
+			random_list = {
+				30 = {
+				modifier = { factor = 1.5 intrigue = 18 }
+				modifier = { factor = 1.4 trait = genius }
+					set_character_flag = odimm_point_3
+				}
+				70 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.45 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTCodimm.44
+		trigger = { piety = 300 }
+		hidden_tooltip = {
+			random_list = {
+				30 = {
+				modifier = { factor = 1.5 trait = zealous }
+				modifier = { factor = 1.3 piety = 1000 }
+					set_character_flag = odimm_point_3
+				}
+				70 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.45 days = 1 }
+		}
+	}
+	option = {
+		name = EVTOPTDodimm.44
+		trigger = { has_character_flag = elder_blood_awakened }
+		hidden_tooltip = {
+			random_list = {
+				70 = {
+					set_character_flag = odimm_point_3
+				}
+				30 = { clr_character_flag = odimm_no_op }
+			}
+			character_event = { id = odimm.45 days = 1 }
+		}
+	}
+}
+
+# The verdict
+character_event = {
+	id = odimm.45
+	desc = {
+		trigger = {
+			has_character_flag = odimm_contest_for_child
+			has_character_flag = odimm_point_1
+			has_character_flag = odimm_point_2
+			has_character_flag = odimm_point_3
+		}
+		text = EVTDESCodimm.45_child_triumph
+	}
+	desc = {
+		trigger = {
+			has_character_flag = odimm_contest_for_child
+			odimm_two_points_trigger = yes
+		}
+		text = EVTDESCodimm.45_child_free
+	}
+	desc = {
+		trigger = {
+			has_character_flag = odimm_contest_for_child
+			odimm_one_point_trigger = yes
+		}
+		text = EVTDESCodimm.45_child_heart
+	}
+	desc = {
+		trigger = {
+			has_character_flag = odimm_contest_for_child
+			NOT = { has_character_flag = odimm_point_1 }
+			NOT = { has_character_flag = odimm_point_2 }
+			NOT = { has_character_flag = odimm_point_3 }
+		}
+		text = EVTDESCodimm.45_child_lost
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = odimm_contest_for_child }
+			has_character_flag = odimm_point_1
+			has_character_flag = odimm_point_2
+			has_character_flag = odimm_point_3
+		}
+		text = EVTDESCodimm.45_triumph
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = odimm_contest_for_child }
+			odimm_two_points_trigger = yes
+		}
+		text = EVTDESCodimm.45_free
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = odimm_contest_for_child }
+			odimm_one_point_trigger = yes
+		}
+		text = EVTDESCodimm.45_heart
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = odimm_contest_for_child }
+			NOT = { has_character_flag = odimm_point_1 }
+			NOT = { has_character_flag = odimm_point_2 }
+			NOT = { has_character_flag = odimm_point_3 }
+		}
+		text = EVTDESCodimm.45_lost
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.45
+		if = { # Contest for the promised child: the stakes are the child's
+			limit = { has_character_flag = odimm_contest_for_child }
+			if = {
+				limit = {
+					has_character_flag = odimm_point_1
+					has_character_flag = odimm_point_2
+					has_character_flag = odimm_point_3
+				}
+				prestige = 300
+				add_character_modifier = { name = beat_the_man_of_glass duration = -1 }
+			}
+			if = {
+				limit = { odimm_two_points_trigger = yes }
+				prestige = 100
+			}
+			event_target:odimm_child = {
+				clr_character_flag = odimm_marked
+				if = {
+					limit = { ROOT = { odimm_one_point_trigger = yes } }
+					add_trait = curse_heart_of_stone
+				}
+				if = {
+					limit = {
+						ROOT = {
+							NOT = { has_character_flag = odimm_point_1 }
+							NOT = { has_character_flag = odimm_point_2 }
+							NOT = { has_character_flag = odimm_point_3 }
+						}
+					}
+					death = { death_reason = death_vanished }
+				}
+			}
+			clr_character_flag = odimm_contest_for_child
+			clr_character_flag = odimm_child_promised
+		}
+		else = { # Contest for your own soul
+			if = {
+				limit = {
+					has_character_flag = odimm_point_1
+					has_character_flag = odimm_point_2
+					has_character_flag = odimm_point_3
+				}
+				prestige = 300
+				add_character_modifier = { name = beat_the_man_of_glass duration = -1 }
+			}
+			if = {
+				limit = { odimm_two_points_trigger = yes }
+				prestige = 100
+			}
+			if = {
+				limit = { odimm_one_point_trigger = yes }
+				add_trait = curse_heart_of_stone
+			}
+			clr_character_flag = odimm_marked
+			odimm_end_effect = yes
+			if = {
+				limit = {
+					NOT = { has_character_flag = odimm_point_1 }
+					NOT = { has_character_flag = odimm_point_2 }
+					NOT = { has_character_flag = odimm_point_3 }
+				}
+				death = { death_reason = death_vanished }
+			}
+		}
+	}
+}
+
+
+##########################################################################
+# The promised child (wish: an heir)
+#  26 : the child is born and marked (flag odimm_marked on the child, odimm_child_promised on the parent)
+#  50 : an omen in childhood: the parent may have the child warded (flag odimm_warded)
+#  51 : sixteenth year - O'Dimm comes to collect (hidden, on the child; routes to 52, 53 or an AI outcome)
+#  52 : he comes to the parent      53 : he comes to the child
+#  54 : the wards hold               55 : the wards break
+##########################################################################
+
+# The child in the mirror
+character_event = {
+	id = odimm.50
+	desc = EVTDESCodimm.50
+	picture = GFX_evt_shadow
+
+	trigger = {
+		has_character_flag = odimm_child_promised
+		ai = no
+		NOT = { has_character_flag = odimm_omen_seen }
+		any_child = {
+			has_character_flag = odimm_marked
+			age = 6
+			NOT = { age = 14 }
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 36
+	}
+
+	immediate = {
+		set_character_flag = odimm_omen_seen
+		random_child = {
+			limit = { has_character_flag = odimm_marked }
+			save_event_target_as = odimm_child
+		}
+	}
+
+	option = { # Smash every mirror
+		name = EVTOPTAodimm.50
+		prestige = -25
+		custom_tooltip = { text = odimm_mirrors_tt }
+	}
+	option = { # A witcher
+		name = EVTOPTBodimm.50
+		trigger = {
+			any_courtier = {
+				trait = witcher
+				prisoner = no
+			}
+		}
+		event_target:odimm_child = { set_character_flag = odimm_warded }
+		custom_tooltip = { text = odimm_warded_tt }
+	}
+	option = { # A sorcerer
+		name = EVTOPTCodimm.50
+		trigger = {
+			OR = {
+				is_sorcerer_trigger = yes
+				any_courtier = {
+					is_sorcerer_trigger = yes
+					prisoner = no
+				}
+			}
+		}
+		if = {
+			limit = { is_sorcerer_trigger = no }
+			wealth = -100
+		}
+		event_target:odimm_child = { set_character_flag = odimm_warded }
+		custom_tooltip = { text = odimm_warded_tt }
+	}
+	option = { # A child's game
+		name = EVTOPTDodimm.50
+	}
+}
+
+# The sixteenth year
+character_event = {
+	id = odimm.51
+	hide_window = yes
+
+	trigger = {
+		has_character_flag = odimm_marked
+		age = 16
+		NOT = { has_character_flag = odimm_collected }
+	}
+
+	mean_time_to_happen = {
+		months = 3
+	}
+
+	immediate = {
+		set_character_flag = odimm_collected
+		if = {
+			limit = { ai = no }
+			character_event = { id = odimm.53 }
+		}
+		else_if = {
+			limit = {
+				father = {
+					is_alive = yes
+					ai = no
+					has_character_flag = odimm_child_promised
+				}
+			}
+			father = { character_event = { id = odimm.52 } }
+		}
+		else_if = {
+			limit = {
+				mother = {
+					is_alive = yes
+					ai = no
+					has_character_flag = odimm_child_promised
+				}
+			}
+			mother = { character_event = { id = odimm.52 } }
+		}
+		else = { # No player involved
+			clr_character_flag = odimm_marked
+			random_list = {
+				30 = {
+					modifier = {
+						factor = 0
+						has_character_flag = odimm_warded
+					}
+					death = { death_reason = death_vanished }
+				}
+				30 = {
+					add_trait = curse_heart_of_stone
+				}
+				40 = {
+					modifier = {
+						factor = 2
+						has_character_flag = odimm_warded
+					}
+					clr_character_flag = odimm_no_op
+				}
+			}
+		}
+	}
+}
+
+# He comes to the parent (FROM = the child)
+character_event = {
+	id = odimm.52
+	desc = EVTDESCodimm.52
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	immediate = {
+		FROM = { save_event_target_as = odimm_child }
+	}
+
+	option = { # Let him take the child
+		name = EVTOPTAodimm.52
+		event_target:odimm_child = { death = { death_reason = death_vanished } }
+		clr_character_flag = odimm_child_promised
+		any_spouse = {
+			limit = { is_alive = yes }
+			opinion = { modifier = opinion_gave_away_our_child who = ROOT }
+		}
+		random = {
+			chance = 50
+			add_trait = depressed
+		}
+	}
+	option = { # Take me instead
+		name = EVTOPTBodimm.52
+		clr_character_flag = odimm_child_promised
+		event_target:odimm_child = {
+			clr_character_flag = odimm_marked
+			add_character_modifier = { name = odimm_parents_sacrifice duration = -1 }
+		}
+		death = { death_reason = death_vanished }
+	}
+	option = { # The wards
+		name = EVTOPTCodimm.52
+		trigger = { FROM = { has_character_flag = odimm_warded } }
+		custom_tooltip = { text = odimm_trust_the_wards_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = { character_event = { id = odimm.54 } }
+				40 = { character_event = { id = odimm.55 } }
+			}
+		}
+	}
+	option = { # Challenge him
+		name = EVTOPTDodimm.52
+		custom_tooltip = { text = odimm_challenge_child_tt }
+		set_character_flag = odimm_contest_for_child
+		clr_character_flag = odimm_point_1
+		clr_character_flag = odimm_point_2
+		clr_character_flag = odimm_point_3
+		character_event = { id = odimm.42 }
+	}
+}
+
+# He comes to the child (the child is the player)
+character_event = {
+	id = odimm.53
+	desc = EVTDESCodimm.53
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = odimm_child
+	}
+
+	option = { # Go with him
+		name = EVTOPTAodimm.53
+		clr_character_flag = odimm_marked
+		death = { death_reason = death_vanished }
+	}
+	option = { # Take my name instead
+		name = EVTOPTBodimm.53
+		trigger = { prestige = 0 }
+		clr_character_flag = odimm_marked
+		prestige = -500
+		add_character_modifier = { name = odimm_nameless duration = 7300 }
+	}
+	option = { # The wards
+		name = EVTOPTCodimm.53
+		trigger = { has_character_flag = odimm_warded }
+		custom_tooltip = { text = odimm_trust_the_wards_tt }
+		hidden_tooltip = {
+			random_list = {
+				60 = { character_event = { id = odimm.54 } }
+				40 = { character_event = { id = odimm.55 } }
+			}
+		}
+	}
+	option = { # Challenge him
+		name = EVTOPTDodimm.53
+		custom_tooltip = { text = odimm_challenge_tt }
+		clr_character_flag = odimm_point_1
+		clr_character_flag = odimm_point_2
+		clr_character_flag = odimm_point_3
+		character_event = { id = odimm.42 }
+	}
+}
+
+# The wards hold
+character_event = {
+	id = odimm.54
+	desc = {
+		trigger = { has_character_flag = odimm_collected }
+		text = EVTDESCodimm.54_self
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = odimm_collected } }
+		text = EVTDESCodimm.54
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.54
+		prestige = 50
+		clr_character_flag = odimm_child_promised
+		event_target:odimm_child = { clr_character_flag = odimm_marked }
+	}
+}
+
+# The wards break
+character_event = {
+	id = odimm.55
+	desc = {
+		trigger = { has_character_flag = odimm_collected }
+		text = EVTDESCodimm.55_self
+	}
+	desc = {
+		trigger = { NOT = { has_character_flag = odimm_collected } }
+		text = EVTDESCodimm.55
+	}
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAodimm.55
+		clr_character_flag = odimm_child_promised
+		event_target:odimm_child = {
+			clr_character_flag = odimm_marked
+			add_trait = curse_heart_of_stone
+		}
+	}
+}

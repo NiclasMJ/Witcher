@@ -1,0 +1,534 @@
+decisions = {
+	# Empire of the Great Sea
+	create_e_great_sea = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_great_sea = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			any_demesne_title = {
+				OR = {
+					title = k_cintra
+					title = k_skellig
+					title = k_smocze_coast
+					title = k_brugge
+					title = k_verden
+					title = k_cidaris
+					title = k_kerack
+				}
+			}
+		}
+		allow = {
+			e_great_sea = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			custom_tooltip = {
+				text = e_great_sea_crowns_tt
+				any_demesne_title = {
+					count = 2
+					OR = {
+						title = k_cintra
+						title = k_skellig
+						title = k_smocze_coast
+						title = k_brugge
+						title = k_verden
+						title = k_cidaris
+						title = k_kerack
+					}
+				}
+			}
+			num_of_count_titles_in_realm = 30
+		}
+		effect = {
+			e_great_sea = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_great_sea duration = 7300 }
+			custom_tooltip = { text = create_e_great_sea_dejure_tt }
+			hidden_tooltip = {
+				k_cintra = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_skellig = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_smocze_coast = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_brugge = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_verden = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_cidaris = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				k_kerack = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_great_sea
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Commonwealth of the Far North
+	create_e_far_north = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_far_north = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			any_demesne_title = {
+				OR = {
+					title = k_kovir_poviss
+					title = k_hengfors_league
+					title = k_jamurlak
+				}
+			}
+		}
+		allow = {
+			e_far_north = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			custom_tooltip = {
+				text = e_far_north_crowns_tt
+				any_demesne_title = {
+					count = 2
+					OR = {
+						title = k_kovir_poviss
+						title = k_hengfors_league
+						title = k_jamurlak
+					}
+				}
+			}
+			num_of_count_titles_in_realm = 30
+		}
+		effect = {
+			e_far_north = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_far_north duration = 7300 }
+			custom_tooltip = { text = create_e_far_north_dejure_tt }
+			hidden_tooltip = {
+				k_kovir_poviss = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_far_north
+					}
+				}
+				k_hengfors_league = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_far_north
+					}
+				}
+				k_jamurlak = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_far_north
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Empire of the Blue Mountains
+	create_e_blue_mountains = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_blue_mountains = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			any_demesne_title = {
+				OR = {
+					title = k_kaedwen
+					title = k_aedirn
+					title = k_lyria_rivia
+					title = k_angren
+				}
+			}
+		}
+		allow = {
+			e_blue_mountains = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			custom_tooltip = {
+				text = e_blue_mountains_crowns_tt
+				any_demesne_title = {
+					count = 2
+					OR = {
+						title = k_kaedwen
+						title = k_aedirn
+						title = k_lyria_rivia
+						title = k_angren
+					}
+				}
+			}
+			num_of_count_titles_in_realm = 50
+		}
+		effect = {
+			e_blue_mountains = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_blue_mountains duration = 7300 }
+			custom_tooltip = { text = create_e_blue_mountains_dejure_tt }
+			hidden_tooltip = {
+				k_kaedwen = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_blue_mountains
+					}
+				}
+				k_aedirn = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_blue_mountains
+					}
+				}
+				k_lyria_rivia = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_blue_mountains
+					}
+				}
+				k_angren = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_blue_mountains
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Empire of the Pontar
+	create_e_pontar = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_pontar = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			any_demesne_title = {
+				OR = {
+					title = k_redania
+					title = k_temeria
+					title = k_emblonia
+					title = k_novigrad
+				}
+			}
+		}
+		allow = {
+			e_pontar = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			custom_tooltip = {
+				text = e_pontar_crowns_tt
+				any_demesne_title = {
+					count = 2
+					OR = {
+						title = k_redania
+						title = k_temeria
+						title = k_emblonia
+						title = k_novigrad
+					}
+				}
+			}
+			num_of_count_titles_in_realm = 45
+		}
+		effect = {
+			e_pontar = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_pontar duration = 7300 }
+			custom_tooltip = { text = create_e_pontar_dejure_tt }
+			hidden_tooltip = {
+				k_redania = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_pontar
+					}
+				}
+				k_temeria = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_pontar
+					}
+				}
+				k_emblonia = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_pontar
+					}
+				}
+				k_novigrad = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_pontar
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Free Concord of the South
+	create_e_free_south = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_free_south = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			any_demesne_title = {
+				OR = {
+					title = k_nazair
+					title = k_metinna
+					title = k_ebbing
+					title = k_geso
+					title = k_mag_turga
+					title = k_toussaint
+				}
+			}
+			NOT = { culture = nilfgaardian }
+		}
+		allow = {
+			e_free_south = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			custom_tooltip = {
+				text = e_free_south_crowns_tt
+				any_demesne_title = {
+					count = 3
+					OR = {
+						title = k_nazair
+						title = k_metinna
+						title = k_ebbing
+						title = k_geso
+						title = k_mag_turga
+						title = k_toussaint
+					}
+				}
+			}
+			num_of_count_titles_in_realm = 40
+		}
+		effect = {
+			e_free_south = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_free_south duration = 7300 }
+			custom_tooltip = { text = create_e_free_south_dejure_tt }
+			hidden_tooltip = {
+				k_nazair = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				k_metinna = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				k_ebbing = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				k_geso = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				k_mag_turga = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				k_toussaint = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_free_south
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# Hierarchate of the Eternal Fire
+	create_e_eternal_fire = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			e_eternal_fire = { has_holder = no }
+			NOT = { tier = EMPEROR }
+			NOT = { culture = wilderness }
+			religion = eternal_fire
+			has_landed_title = k_eternal_fire
+			has_landed_title = k_novigrad
+		}
+		allow = {
+			e_eternal_fire = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			prestige = 1500
+			piety = 1000
+		}
+		effect = {
+			e_eternal_fire = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 500
+			add_character_modifier = { name = founder_of_eternal_fire duration = 7300 }
+			custom_tooltip = { text = create_e_eternal_fire_dejure_tt }
+			hidden_tooltip = {
+				k_eternal_fire = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_eternal_fire
+					}
+				}
+				k_novigrad = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_eternal_fire
+					}
+				}
+				k_emblonia = {
+					if = {
+						limit = { kingdom_free_of_empire_trigger = yes }
+						de_jure_liege = e_eternal_fire
+					}
+				}
+				any_playable_ruler = {
+					limit = {
+						ai = no
+						NOT = { character = ROOT }
+					}
+					character_event = { id = empires.1 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

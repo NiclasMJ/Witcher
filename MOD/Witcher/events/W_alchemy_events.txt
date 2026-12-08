@@ -1,0 +1,429 @@
+namespace = alchemy
+
+##########################################################################
+# Alchemy: brewing witcher potions and alchemical preparations
+#
+# 1     : laboratory
+# 2     : witcher potions
+# 3     : alchemical preparations
+# 10    : result of the brew
+# 50    : a merchant offers a mutagen
+# 60    : Dancing Star bombs thrown during a siege
+#
+# The brewer (the ruler, or an alchemist / witcher at court) is marked with the flag alchemy_brewer_active.
+# The recipe is marked with a brewing_* flag on the ruler.
+##########################################################################
+
+# The laboratory
+character_event = {
+	id = alchemy.1
+	desc = EVTDESCalchemy.1
+	picture = GFX_evt_library
+	
+	is_triggered_only = yes
+	
+	option = { # Witcher potions
+		name = EVTOPTAalchemy.1
+		trigger = { can_brew_witcher_potions_trigger = yes }
+		character_event = { id = alchemy.2 }
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+		}
+	}
+	option = { # Alchemical preparations
+		name = EVTOPTBalchemy.1
+		trigger = { can_brew_preparations_trigger = yes }
+		character_event = { id = alchemy.3 }
+		ai_chance = { factor = 10 }
+	}
+	option = { # Leave
+		name = EVTOPTCalchemy.1
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Witcher potions
+character_event = {
+	id = alchemy.2
+	desc = EVTDESCalchemy.2
+	picture = GFX_evt_library
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAalchemy.2
+		trigger = {
+			wealth = 15
+		}
+		wealth = -15
+		custom_tooltip = { text = brew_swallow_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_swallow
+			alchemy_pick_witcher_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+			modifier = { factor = 3 }
+		}
+	}
+	option = {
+		name = EVTOPTBalchemy.2
+		trigger = {
+			wealth = 20
+		}
+		wealth = -20
+		custom_tooltip = { text = brew_thunderbolt_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_thunderbolt
+			alchemy_pick_witcher_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+			modifier = { factor = 2 }
+		}
+	}
+	option = {
+		name = EVTOPTCalchemy.2
+		trigger = {
+			wealth = 10
+		}
+		wealth = -10
+		custom_tooltip = { text = brew_blade_oil_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_blade_oil
+			alchemy_pick_witcher_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+		}
+	}
+	option = {
+		name = EVTOPTDalchemy.2
+		trigger = {
+			wealth = 10
+		}
+		wealth = -10
+		custom_tooltip = { text = brew_white_honey_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_white_honey
+			alchemy_pick_witcher_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+		}
+	}
+	option = {
+		name = EVTOPTEalchemy.2
+		trigger = {
+			wealth = 10
+			has_artifact = monster_mutagen
+		}
+		wealth = -10
+		random_artifact = { limit = { artifact_type = monster_mutagen } destroy_artifact = yes }
+		custom_tooltip = { text = brew_decoction_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_decoction
+			alchemy_pick_witcher_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+			modifier = { factor = 5 }
+		}
+	}
+	option = { # Back
+		name = EVTOPTZalchemy.2
+		character_event = { id = alchemy.1 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Alchemical preparations
+character_event = {
+	id = alchemy.3
+	desc = EVTDESCalchemy.3
+	picture = GFX_evt_library
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAalchemy.3
+		trigger = {
+			wealth = 25
+		}
+		wealth = -25
+		custom_tooltip = { text = brew_healing_elixir_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_healing_elixir
+			alchemy_pick_preparation_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 3 any_courtier = { is_close_relative = ROOT is_ill = yes } }
+		}
+	}
+	option = {
+		name = EVTOPTBalchemy.3
+		trigger = {
+			wealth = 20
+		}
+		wealth = -20
+		custom_tooltip = { text = brew_poison_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_poison
+			alchemy_pick_preparation_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0.2 trait = honest }
+			modifier = { factor = 2 trait = deceitful }
+		}
+	}
+	option = {
+		name = EVTOPTCalchemy.3
+		trigger = {
+			wealth = 20
+		}
+		wealth = -20
+		custom_tooltip = { text = brew_love_philter_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_love_philter
+			alchemy_pick_preparation_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 2 trait = lustful }
+			modifier = { factor = 0.2 trait = chaste }
+		}
+	}
+	option = {
+		name = EVTOPTDalchemy.3
+		trigger = {
+			wealth = 15
+		}
+		wealth = -15
+		custom_tooltip = { text = brew_fisstech_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_fisstech
+			alchemy_pick_preparation_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 2 trait = greedy }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+	option = {
+		name = EVTOPTEalchemy.3
+		trigger = {
+			wealth = 30
+		}
+		wealth = -30
+		custom_tooltip = { text = brew_dancing_star_tt }
+		hidden_tooltip = {
+			set_character_flag = brewing_dancing_star
+			alchemy_pick_preparation_brewer_effect = yes
+			alchemy_start_brewing_effect = yes
+		}
+		ai_chance = {
+			factor = 10
+			modifier = { factor = 0 war = no }
+			modifier = { factor = 3 war = yes }
+		}
+	}
+	option = { # Back
+		name = EVTOPTZalchemy.3
+		character_event = { id = alchemy.1 }
+		ai_chance = { factor = 1 }
+	}
+}
+
+# Result of the brew
+character_event = {
+	id = alchemy.10
+	desc = {
+		trigger = {
+			has_character_flag = alchemy_result_success
+			NOT = { has_character_flag = brewing_fisstech }
+		}
+		text = EVTDESCalchemy.10_success
+	}
+	desc = {
+		trigger = {
+			has_character_flag = alchemy_result_success
+			has_character_flag = brewing_fisstech
+		}
+		text = EVTDESCalchemy.10_fisstech
+	}
+	desc = {
+		trigger = { has_character_flag = alchemy_result_fail }
+		text = EVTDESCalchemy.10_fail
+	}
+	desc = {
+		trigger = { has_character_flag = alchemy_result_accident }
+		text = EVTDESCalchemy.10_accident
+	}
+	picture = GFX_evt_library
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		# Find the brewer. If he is gone, the ruler's servants did their best.
+		if = {
+			limit = { has_character_flag = alchemy_brewer_active }
+			save_event_target_as = alchemy_brewer
+		}
+		else = {
+			random_courtier = {
+				limit = { has_character_flag = alchemy_brewer_active }
+				save_event_target_as = alchemy_brewer
+			}
+		}
+		if = {
+			limit = { NOT = { event_target:alchemy_brewer = { always = yes } } }
+			save_event_target_as = alchemy_brewer
+			set_character_flag = alchemy_no_brewer
+		}
+		random_list = {
+			60 = {
+				modifier = { factor = 1.4 event_target:alchemy_brewer = { trait = alchemist } }
+				modifier = { factor = 1.2 event_target:alchemy_brewer = { learning = 15 } }
+				modifier = { factor = 1.2 event_target:alchemy_brewer = { learning = 20 } }
+				modifier = { factor = 1.3 event_target:alchemy_brewer = { society_member_of = hermetics } }
+				modifier = { factor = 1.3 any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_laboratory } }
+				modifier = { factor = 1.15 any_realm_wonder = { has_wonder_upgrade = upgrade_arcane_library } }
+				modifier = { factor = 1.3 event_target:alchemy_brewer = { trait = witcher_school_manticore } }
+				modifier = {
+					factor = 1.3
+					event_target:alchemy_brewer = { trait = witcher }
+					OR = {
+						has_character_flag = brewing_swallow
+						has_character_flag = brewing_thunderbolt
+						has_character_flag = brewing_white_honey
+						has_character_flag = brewing_blade_oil
+						has_character_flag = brewing_decoction
+					}
+				}
+				modifier = { factor = 0.3 has_character_flag = alchemy_no_brewer }
+				set_character_flag = alchemy_result_success
+			}
+			25 = {
+				set_character_flag = alchemy_result_fail
+			}
+			15 = {
+				modifier = {
+					factor = 2
+					OR = {
+						has_character_flag = brewing_decoction
+						has_character_flag = brewing_dancing_star
+						has_character_flag = brewing_fisstech
+					}
+				}
+				modifier = { factor = 0.5 event_target:alchemy_brewer = { trait = alchemist } }
+				modifier = { factor = 0 has_character_flag = alchemy_no_brewer }
+				set_character_flag = alchemy_result_accident
+			}
+		}
+		clr_character_flag = alchemy_no_brewer
+	}
+	
+	option = {
+		name = EVTOPTAalchemy.10
+		if = {
+			limit = { has_character_flag = alchemy_result_success }
+			alchemy_brewing_reward_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = alchemy_result_accident }
+			event_target:alchemy_brewer = {
+				random_list = {
+					50 = { add_trait = wounded }
+					25 = { add_trait = ill }
+					15 = { add_trait = disfigured }
+					10 = {
+						modifier = { factor = 0 trait = witcher } # Mutants survive poisons
+						modifier = { factor = 0 has_character_modifier = protection_spell }
+						death = { death_reason = death_accident }
+					}
+					5 = {
+						modifier = { factor = 0 NOT = { ROOT = { has_character_flag = brewing_fisstech } } }
+						add_trait = drug_addict
+					}
+				}
+			}
+		}
+		alchemy_clear_brewing_effect = yes
+	}
+}
+
+# A merchant offers a mutagen
+character_event = {
+	id = alchemy.50
+	desc = EVTDESCalchemy.50
+	picture = GFX_evt_market
+	
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+	
+	trigger = {
+		NOT = { culture = wilderness }
+		can_brew_witcher_potions_trigger = yes
+		NOT = { has_artifact = monster_mutagen }
+		wealth = 50
+	}
+	
+	mean_time_to_happen = {
+		months = 60
+		modifier = { factor = 0.5 any_courtier = { trait = witcher_school_manticore } }
+	}
+	
+	option = { # Buy
+		name = EVTOPTAalchemy.50
+		wealth = -40
+		add_artifact = monster_mutagen
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher } } }
+		}
+	}
+	option = { # Decline
+		name = EVTOPTBalchemy.50
+		ai_chance = { factor = 70 }
+	}
+}
+
+# Dancing Star bombs on the siege
+character_event = {
+	id = alchemy.60
+	desc = EVTDESCalchemy.60
+	picture = GFX_evt_siege
+	border = GFX_event_normal_frame_war
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAalchemy.60
+		siege = {
+			enemy = {
+				morale = -0.25
+				troops = -0.2
+			}
+		}
+	}
+}

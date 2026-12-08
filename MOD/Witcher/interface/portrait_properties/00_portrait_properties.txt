@@ -3275,18 +3275,6 @@
 11 = {
 	0 = { # blank
 		factor = 100
-		modifier = { # Curse portrait (W_curse_events)
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-		}
 		modifier = {
 			factor = 0
 			AND = {
@@ -3299,6 +3287,14 @@
 			has_game_rule = {
 				name = canon_portraits
 				value = pre_rendered
+			}
+			NOT = {
+				OR = {
+					trait = curse_beast
+					trait = curse_striga
+					trait = curse_toad
+					trait = lycanthrope_wolf_form
+				}
 			}
 			OR = {
 				character = 35200
@@ -3319,18 +3315,6 @@
 
 	1 = { # player
 		factor = 100
-		modifier = { # Curse portrait (W_curse_events)
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-		}
 		modifier = {
 			factor = 0
 			OR = {
@@ -3344,6 +3328,14 @@
 				name = canon_portraits
 				value = pre_rendered
 			}
+			NOT = {
+				OR = {
+					trait = curse_beast
+					trait = curse_striga
+					trait = curse_toad
+					trait = lycanthrope_wolf_form
+				}
+			}
 			OR = {
 				character = 35200
 				character = 120000
@@ -3355,31 +3347,13 @@
 	}
 	2 = { # Crach
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3389,31 +3363,13 @@
 	}
 	3 = { # Anna Henrietta
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3423,31 +3379,13 @@
 	}
 	4 = { # Ciri
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3457,31 +3395,13 @@
 	}
 	5 = { # False Ciri
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3491,31 +3411,13 @@
 	}
 	6 = { # Henselt
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3525,31 +3427,13 @@
 	}
 	7 = { # Siegfried of Denesle
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3560,31 +3444,13 @@
 	
 	8 = { # Myszowr, aka Mousesack
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3594,31 +3460,13 @@
 	}
 	9 = { # Eskel
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3628,31 +3476,13 @@
 	}
 	10 = { # Letho
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3665,7 +3495,7 @@
 	}
 	12 = { # Lambert 
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
@@ -3674,49 +3504,13 @@
 				trait = lycanthrope_wolf_form
 			}
 		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
-			}
-		}
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3726,31 +3520,13 @@
 	}
 	13 = {  # Stennis
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
@@ -3760,353 +3536,20 @@
 	}
 	14 = {  # Filavandrel
 		factor = 100
-		modifier = { # Transformation curse (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events): the curse portrait of p36 shows instead
 			factor = 0
 			OR = {
 				trait = curse_beast
 				trait = curse_striga
 				trait = curse_toad
 				trait = lycanthrope_wolf_form
-			}
-		}
-		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
-			factor = 0
-			OR = {
-				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
-				trait = curse_withered
-				trait = lycanthrope_wolf_form
-			}
-			NOT = {
-				has_game_rule = {
-					name = canon_portraits
-					value = pre_rendered
-				}
 			}
 		}
 		modifier = {
 			factor = 0
 			NOT = { character = 65200 }
 		}
-	}
-	15 = { # unused
-		factor = 0
-	}
-	16 = { # unused
-		factor = 0
-	}
-	17 = { # unused
-		factor = 0
-	}
-	18 = { # unused
-		factor = 0
-	}
-	19 = { # unused
-		factor = 0
-	}
-	20 = { # unused
-		factor = 0
-	}
-	21 = { # unused
-		factor = 0
-	}
-	22 = { # unused
-		factor = 0
-	}
-	23 = { # unused
-		factor = 0
-	}
-	24 = { # unused
-		factor = 0
-	}
-	25 = { # unused
-		factor = 0
-	}
-	26 = { # unused
-		factor = 0
-	}
-	27 = { # Curse: werewolf
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-			}
-		}
-	}
-	28 = { # Curse: striga
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_striga
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-			}
-		}
-	}
-	29 = { # Curse: toad
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_toad
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-			}
-		}
-	}
-	30 = { # Curse: beast_male
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_beast
-					is_female = no
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-				AND = {
-					trait = curse_toad
-				}
-			}
-		}
-	}
-	31 = { # Curse: beast_female
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_beast
-					is_female = yes
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-				AND = {
-					trait = curse_toad
-				}
-				AND = {
-					trait = curse_beast
-					is_female = no
-				}
-			}
-		}
-	}
-	32 = { # Curse: stone
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_heart_of_stone
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-				AND = {
-					trait = curse_toad
-				}
-				AND = {
-					trait = curse_beast
-					is_female = no
-				}
-				AND = {
-					trait = curse_beast
-					is_female = yes
-				}
-			}
-		}
-		modifier = { # Canon portraits keep their picture
-			factor = 0
-			has_game_rule = {
-				name = canon_portraits
-				value = pre_rendered
-			}
-			OR = {
-				character = 105000
-				character = 109500
-				character = 120000
-				character = 15000
-				character = 155100
-				character = 155102
-				character = 155103
-				character = 155200
-				character = 3224
-				character = 35200
-				character = 65200
-				character = 9025
-			}
-		}
-	}
-	33 = { # Curse: withered
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_withered
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-				AND = {
-					trait = curse_toad
-				}
-				AND = {
-					trait = curse_beast
-					is_female = no
-				}
-				AND = {
-					trait = curse_beast
-					is_female = yes
-				}
-				AND = {
-					trait = curse_heart_of_stone
-				}
-			}
-		}
-		modifier = { # Canon portraits keep their picture
-			factor = 0
-			has_game_rule = {
-				name = canon_portraits
-				value = pre_rendered
-			}
-			OR = {
-				character = 105000
-				character = 109500
-				character = 120000
-				character = 15000
-				character = 155100
-				character = 155102
-				character = 155103
-				character = 155200
-				character = 3224
-				character = 35200
-				character = 65200
-				character = 9025
-			}
-		}
-	}
-	34 = { # Curse: hexed
-		factor = 100
-		modifier = {
-			factor = 0
-			NOT = {
-				AND = {
-					trait = curse_hexed
-				}
-			}
-		}
-		modifier = { # A stronger curse shows instead
-			factor = 0
-			OR = {
-				AND = {
-					trait = lycanthrope_wolf_form
-				}
-				AND = {
-					trait = curse_striga
-				}
-				AND = {
-					trait = curse_toad
-				}
-				AND = {
-					trait = curse_beast
-					is_female = no
-				}
-				AND = {
-					trait = curse_beast
-					is_female = yes
-				}
-				AND = {
-					trait = curse_heart_of_stone
-				}
-				AND = {
-					trait = curse_withered
-				}
-			}
-		}
-		modifier = { # Canon portraits keep their picture
-			factor = 0
-			has_game_rule = {
-				name = canon_portraits
-				value = pre_rendered
-			}
-			OR = {
-				character = 105000
-				character = 109500
-				character = 120000
-				character = 15000
-				character = 155100
-				character = 155102
-				character = 155103
-				character = 155200
-				character = 3224
-				character = 35200
-				character = 65200
-				character = 9025
-			}
-		}
-	}
+	}	
 }
 
 # p12 mask for the disfigured
@@ -9605,16 +9048,68 @@
 36 = {
 	0 = { # blank
 		factor = 100
-		modifier = { # Curse portrait (W_curse_events)
+		modifier = { # Transformation curse (W_curse_events)
 			factor = 0
 			OR = {
 				trait = curse_beast
-				trait = curse_heart_of_stone
-				trait = curse_hexed
 				trait = curse_striga
 				trait = curse_toad
-				trait = curse_withered
 				trait = lycanthrope_wolf_form
+			}
+		}
+		modifier = { # Curse overlay (W_curse_events) - not on canon portraits
+			factor = 0
+			OR = {
+				trait = curse_heart_of_stone
+				trait = curse_hexed
+				trait = curse_withered
+			}
+			NOT = {
+				AND = {
+					has_game_rule = {
+						name = canon_portraits
+						value = pre_rendered
+					}
+					OR = {
+						character = 9
+						character = 1425
+						character = 1624
+						character = 3224
+						character = 3400
+						character = 9025
+						character = 9700
+						character = 15000
+						character = 20211
+						character = 24999
+						character = 34999
+						character = 35200
+						character = 60187
+						character = 60790
+						character = 65000
+						character = 65200
+						character = 69000
+						character = 100006
+						character = 100326
+						character = 105000
+						character = 109500
+						character = 120000
+						character = 155000
+						character = 155002
+						character = 155003
+						character = 155004
+						character = 155005
+						character = 155007
+						character = 155013
+						character = 155016
+						character = 155100
+						character = 155101
+						character = 155102
+						character = 155103
+						character = 155200
+						character = 155309
+						character = 155400
+					}
+				}
 			}
 		}
 		modifier = {
@@ -9666,13 +9161,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9700,13 +9191,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9734,13 +9221,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9768,13 +9251,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9802,13 +9281,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9836,13 +9311,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9870,13 +9341,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9904,13 +9371,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9938,13 +9401,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -9972,13 +9431,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10006,13 +9461,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10040,13 +9491,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10074,13 +9521,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10108,13 +9551,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10142,13 +9581,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10176,13 +9611,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10210,13 +9641,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10244,13 +9671,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10278,13 +9701,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10312,13 +9731,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10346,13 +9761,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10380,13 +9791,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10414,13 +9821,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10448,13 +9851,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10485,13 +9884,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10512,13 +9907,9 @@
 		modifier = { # Cursed while canon portraits are off: the blank frame steps aside, so this one must too
 			factor = 0
 			OR = {
-				trait = curse_beast
 				trait = curse_heart_of_stone
 				trait = curse_hexed
-				trait = curse_striga
-				trait = curse_toad
 				trait = curse_withered
-				trait = lycanthrope_wolf_form
 			}
 			NOT = {
 				has_game_rule = {
@@ -10679,9 +10070,28 @@
 				value = pre_rendered
 			}
 			OR = {
+				character = 9
+				character = 1425
+				character = 1624
+				character = 3224
+				character = 3400
+				character = 9025
+				character = 9700
+				character = 15000
+				character = 20211
+				character = 24999
+				character = 34999
+				character = 35200
+				character = 60187
+				character = 60790
+				character = 65000
+				character = 65200
+				character = 69000
 				character = 100006
 				character = 100326
-				character = 1425
+				character = 105000
+				character = 109500
+				character = 120000
 				character = 155000
 				character = 155002
 				character = 155003
@@ -10690,20 +10100,13 @@
 				character = 155007
 				character = 155013
 				character = 155016
+				character = 155100
 				character = 155101
+				character = 155102
+				character = 155103
+				character = 155200
 				character = 155309
 				character = 155400
-				character = 1624
-				character = 20211
-				character = 24999
-				character = 3400
-				character = 34999
-				character = 60187
-				character = 60790
-				character = 65000
-				character = 69000
-				character = 9
-				character = 9700
 			}
 		}
 	}
@@ -10749,9 +10152,28 @@
 				value = pre_rendered
 			}
 			OR = {
+				character = 9
+				character = 1425
+				character = 1624
+				character = 3224
+				character = 3400
+				character = 9025
+				character = 9700
+				character = 15000
+				character = 20211
+				character = 24999
+				character = 34999
+				character = 35200
+				character = 60187
+				character = 60790
+				character = 65000
+				character = 65200
+				character = 69000
 				character = 100006
 				character = 100326
-				character = 1425
+				character = 105000
+				character = 109500
+				character = 120000
 				character = 155000
 				character = 155002
 				character = 155003
@@ -10760,20 +10182,13 @@
 				character = 155007
 				character = 155013
 				character = 155016
+				character = 155100
 				character = 155101
+				character = 155102
+				character = 155103
+				character = 155200
 				character = 155309
 				character = 155400
-				character = 1624
-				character = 20211
-				character = 24999
-				character = 3400
-				character = 34999
-				character = 60187
-				character = 60790
-				character = 65000
-				character = 69000
-				character = 9
-				character = 9700
 			}
 		}
 	}
@@ -10822,9 +10237,28 @@
 				value = pre_rendered
 			}
 			OR = {
+				character = 9
+				character = 1425
+				character = 1624
+				character = 3224
+				character = 3400
+				character = 9025
+				character = 9700
+				character = 15000
+				character = 20211
+				character = 24999
+				character = 34999
+				character = 35200
+				character = 60187
+				character = 60790
+				character = 65000
+				character = 65200
+				character = 69000
 				character = 100006
 				character = 100326
-				character = 1425
+				character = 105000
+				character = 109500
+				character = 120000
 				character = 155000
 				character = 155002
 				character = 155003
@@ -10833,20 +10267,13 @@
 				character = 155007
 				character = 155013
 				character = 155016
+				character = 155100
 				character = 155101
+				character = 155102
+				character = 155103
+				character = 155200
 				character = 155309
 				character = 155400
-				character = 1624
-				character = 20211
-				character = 24999
-				character = 3400
-				character = 34999
-				character = 60187
-				character = 60790
-				character = 65000
-				character = 69000
-				character = 9
-				character = 9700
 			}
 		}
 	}

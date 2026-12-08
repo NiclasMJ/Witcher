@@ -1,0 +1,27 @@
+# W_witch_events
+witch_took_years = {
+	icon = 31
+	health = -1
+}
+witch_took_beauty = {
+	icon = 31
+	sex_appeal_opinion = -20
+}
+witch_love_charm = {
+	icon = 9
+	sex_appeal_opinion = 25
+	spouse_opinion = 20
+}
+witch_fertility_charm = { # no longer given (the charm now makes the wife pregnant); kept for older saves
+	icon = 9
+	fertility = 0.4
+}
+witch_sheltered = {
+	icon = 31
+	church_opinion = -15
+}
+witch_took_blood = {
+	icon = 31
+	health = -0.5
+	martial = -1
+}

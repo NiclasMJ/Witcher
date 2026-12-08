@@ -1,0 +1,716 @@
+namespace = witcher_school
+
+##########################################################################
+# Witcher schools, ranks and the Trial of the Grasses
+#
+# 1     : schools for witchers at game start (on_startup)
+# 10-11 : rank promotion in the Order of the Witchers
+# 20-23 : the Trial of the Grasses
+# 24-25 : graduation at adulthood
+# 26-27 : trainee follows / finds a mentor
+# 30-35 : the Law of Surprise
+# 40    : a witcher asks to take a foundling
+# 50    : Cat school quarrel
+##########################################################################
+
+##########################################################################
+# Schools at game start
+##########################################################################
+character_event = {
+	id = witcher_school.1
+	
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		trait = witcher
+		has_witcher_school_trigger = no
+	}
+	
+	option = {
+		name = OK
+		assign_random_witcher_school_effect = yes
+	}
+}
+
+##########################################################################
+# Rank promotion
+# Experience comes from contracts (see W_contract_effects.txt).
+# Apprentice -> Veteran : 300 experience, 3 years at rank
+# Veteran -> Champion   : 800 experience, 5 years at rank, at most 10 champions
+# The School Master is picked by the society mechanics among champions.
+##########################################################################
+character_event = {
+	id = witcher_school.10
+	
+	hide_window = yes
+	
+	min_age = 15
+	capable_only = yes
+	prisoner = no
+	
+	trigger = {
+		trait = witcher
+		society_member_of = witcher_order
+		OR = {
+			AND = {
+				society_rank == 1
+				society_currency >= 300
+				days_at_current_society_rank >= 1095
+			}
+			AND = {
+				society_rank == 2
+				society_currency >= 800
+				days_at_current_society_rank >= 1825
+				society = {
+					NOT = { any_society_member = { count = 10 society_rank == 3 } }
+				}
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 6
+	}
+	
+	option = {
+		name = OK
+		if = {
+			limit = { society_rank == 1 }
+			change_society_currency = -300
+			society_rank_up = 1
+			if = {
+				limit = {
+					NOT = { trait = skilled_warrior }
+					NOT = { trait = master_warrior }
+				}
+				remove_trait = poor_warrior
+				remove_trait = trained_warrior
+				add_trait = skilled_warrior
+			}
+		}
+		else = {
+			change_society_currency = -800
+			society_rank_up = 1
+			if = {
+				limit = { NOT = { trait = master_warrior } }
+				remove_trait = poor_warrior
+				remove_trait = trained_warrior
+				remove_trait = skilled_warrior
+				add_trait = master_warrior
+			}
+		}
+		if = {
+			limit = { liege = { ai = no } }
+			liege = { letter_event = { id = witcher_school.11 } }
+		}
+	}
+}
+# Liege - Your witcher has been promoted. FROM is the witcher
+letter_event = {
+	id = witcher_school.11
+	desc = {
+		trigger = { FROM = { society_rank == 2 } }
+		text = EVTDESCwitcher_school.11_veteran
+	}
+	desc = {
+		trigger = { FROM = { society_rank == 3 } }
+		text = EVTDESCwitcher_school.11_champion
+	}
+	
+	is_triggered_only = yes
+	show_from_from = no
+	
+	option = {
+		name = EVTOPTAwitcher_school.11
+	}
+}
+
+##########################################################################
+# The Trial of the Grasses
+##########################################################################
+character_event = {
+	id = witcher_school.20
+	
+	hide_window = yes
+	
+	min_age = 10
+	prisoner = no
+	
+	trigger = {
+		trait = witcher_trainee
+		NOT = { has_character_flag = passed_trial_of_grasses }
+	}
+	
+	mean_time_to_happen = {
+		months = 6
+	}
+	
+	option = {
+		name = OK
+		random_list = {
+			30 = { # Survives
+				modifier = { factor = 1.5 trait = strong }
+				modifier = { factor = 1.3 trait = robust }
+				modifier = { factor = 1.2 trait = stubborn }
+				modifier = { factor = 1.1 trait = brave }
+				modifier = { factor = 0.5 trait = weak }
+				modifier = { factor = 0.5 trait = feeble }
+				modifier = { factor = 0.7 trait = craven }
+				modifier = { factor = 1.2 guardian = { society_rank > 2 } }
+				modifier = { factor = 1.2 guardian = { trait = witcher_school_manticore } }
+				modifier = { factor = 1.5 liege = { any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_trial_chambers } } }
+				witcher_trial_survived_effect = yes
+				if = {
+					limit = { father = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					father = { character_event = { id = witcher_school.21 } }
+				}
+				if = {
+					limit = { mother = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					mother = { character_event = { id = witcher_school.21 } }
+				}
+				if = {
+					limit = { liege = { ai = no } }
+					liege = { character_event = { id = witcher_school.21 } }
+				}
+			}
+			3 = { # Survives further mutations
+				modifier = { factor = 1.5 trait = strong }
+				modifier = { factor = 1.5 trait = stubborn }
+				witcher_trial_survived_effect = yes
+				set_character_flag = witcher_extra_mutations
+				add_trait = strong
+				if = {
+					limit = { father = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					father = { character_event = { id = witcher_school.23 } }
+				}
+				if = {
+					limit = { mother = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					mother = { character_event = { id = witcher_school.23 } }
+				}
+				if = {
+					limit = { liege = { ai = no } }
+					liege = { character_event = { id = witcher_school.23 } }
+				}
+			}
+			67 = { # Dies
+				modifier = { factor = 1.3 NOT = { guardian = { trait = witcher } } }
+				if = {
+					limit = { father = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					father = { character_event = { id = witcher_school.22 } }
+				}
+				if = {
+					limit = { mother = { is_alive = yes ai = no NOT = { is_liege_of = ROOT } } }
+					mother = { character_event = { id = witcher_school.22 } }
+				}
+				if = {
+					limit = { liege = { ai = no } }
+					liege = { character_event = { id = witcher_school.22 } }
+				}
+				death = { death_reason = death_trial_of_grasses }
+			}
+		}
+	}
+}
+# Liege/parent - The trainee survived. FROM is the trainee
+character_event = {
+	id = witcher_school.21
+	desc = EVTDESCwitcher_school.21
+	picture = GFX_evt_courier
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.21
+	}
+}
+# Liege/parent - The trainee died. FROM is the trainee
+character_event = {
+	id = witcher_school.22
+	desc = EVTDESCwitcher_school.22
+	picture = GFX_evt_bloody_man
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.22
+	}
+}
+# Liege/parent - The trainee survived further mutations. FROM is the trainee
+character_event = {
+	id = witcher_school.23
+	desc = EVTDESCwitcher_school.23
+	picture = GFX_evt_courier
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.23
+	}
+}
+
+##########################################################################
+# Graduation
+##########################################################################
+character_event = {
+	id = witcher_school.24
+	
+	hide_window = yes
+	
+	min_age = 16
+	prisoner = no
+	
+	trigger = {
+		trait = witcher_trainee
+		has_character_flag = passed_trial_of_grasses
+	}
+	
+	mean_time_to_happen = {
+		days = 30
+	}
+	
+	option = {
+		name = OK
+		witcher_graduation_effect = yes
+		if = {
+			limit = { liege = { ai = no } }
+			liege = { character_event = { id = witcher_school.25 } }
+		}
+	}
+}
+# Liege - A new witcher. FROM is the new witcher
+character_event = {
+	id = witcher_school.25
+	desc = EVTDESCwitcher_school.25
+	picture = GFX_evt_throne_room
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.25
+	}
+}
+
+##########################################################################
+# Trainee and mentor
+##########################################################################
+# Trainee follows his witcher mentor to his new court
+character_event = {
+	id = witcher_school.26
+	
+	hide_window = yes
+	
+	prisoner = no
+	
+	trigger = {
+		trait = witcher_trainee
+		is_adult = no
+		guardian = {
+			trait = witcher
+			prisoner = no
+			NOT = { same_liege = ROOT }
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 15
+	}
+	
+	option = {
+		name = OK
+		guardian = { save_event_target_as = witcher_mentor }
+		move_character = event_target:witcher_mentor
+	}
+}
+# Trainee without a witcher mentor finds one at court
+character_event = {
+	id = witcher_school.27
+	
+	hide_window = yes
+	
+	prisoner = no
+	
+	trigger = {
+		trait = witcher_trainee
+		is_adult = no
+		NOT = { guardian = { trait = witcher } }
+		liege = {
+			any_courtier = {
+				trait = witcher
+				prisoner = no
+				is_adult = yes
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		days = 60
+	}
+	
+	option = {
+		name = OK
+		liege = {
+			random_courtier = {
+				limit = {
+					trait = witcher
+					prisoner = no
+					is_adult = yes
+				}
+				save_event_target_as = witcher_mentor
+			}
+		}
+		set_guardian = event_target:witcher_mentor
+	}
+}
+
+##########################################################################
+# The Law of Surprise
+# The ruler owes the witcher (opinion_law_of_surprise held by the witcher, flag owes_law_of_surprise on the ruler).
+# The next child born to the ruler becomes the child of surprise, claimed at age 6.
+##########################################################################
+# Newborn (on_birth)
+character_event = {
+	id = witcher_school.31
+	
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		OR = {
+			father = { has_character_flag = owes_law_of_surprise }
+			mother = { has_character_flag = owes_law_of_surprise }
+		}
+	}
+	
+	option = {
+		name = OK
+		set_character_flag = child_of_surprise
+		if = {
+			limit = { father = { has_character_flag = owes_law_of_surprise } }
+			father = {
+				clr_character_flag = owes_law_of_surprise
+				set_character_flag = surprise_parent
+				character_event = { id = witcher_school.32 }
+			}
+		}
+		else = {
+			mother = {
+				clr_character_flag = owes_law_of_surprise
+				set_character_flag = surprise_parent
+				character_event = { id = witcher_school.32 }
+			}
+		}
+	}
+}
+# Parent - The child you did not expect. FROM is the child
+character_event = {
+	id = witcher_school.32
+	desc = EVTDESCwitcher_school.32
+	picture = GFX_evt_lovers
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.32
+	}
+}
+# Child of surprise - The witcher comes to claim
+character_event = {
+	id = witcher_school.33
+	
+	hide_window = yes
+	
+	min_age = 6
+	prisoner = no
+	
+	trigger = {
+		has_character_flag = child_of_surprise
+	}
+	
+	mean_time_to_happen = {
+		months = 3
+	}
+	
+	option = {
+		name = OK
+		if = {
+			limit = { father = { is_alive = yes has_character_flag = surprise_parent } }
+			father = { save_event_target_as = surprise_parent }
+		}
+		else_if = {
+			limit = { mother = { is_alive = yes has_character_flag = surprise_parent } }
+			mother = { save_event_target_as = surprise_parent }
+		}
+		if = {
+			limit = { event_target:surprise_parent = { always = yes } }
+			random_playable_ruler = {
+				limit = {
+					any_courtier = {
+						trait = witcher
+						has_opinion_modifier = { who = event_target:surprise_parent modifier = opinion_law_of_surprise }
+					}
+				}
+				random_courtier = {
+					limit = {
+						trait = witcher
+						has_opinion_modifier = { who = event_target:surprise_parent modifier = opinion_law_of_surprise }
+					}
+					save_event_target_as = surprise_witcher
+				}
+			}
+		}
+		if = {
+			limit = { event_target:surprise_witcher = { always = yes } }
+			event_target:surprise_parent = { character_event = { id = witcher_school.34 } }
+		}
+		else = { # The witcher is dead or gone, the debt is lost with him
+			clr_character_flag = child_of_surprise
+			father = { clr_character_flag = surprise_parent }
+			mother = { clr_character_flag = surprise_parent }
+		}
+	}
+}
+# Parent - The witcher has come to claim the child. FROM is the child
+character_event = {
+	id = witcher_school.34
+	desc = {
+		trigger = { FROM = { is_female = no } }
+		text = EVTDESCwitcher_school.34_boy
+	}
+	desc = {
+		trigger = { FROM = { is_female = yes } }
+		text = EVTDESCwitcher_school.34_girl
+	}
+	picture = GFX_evt_throne_room
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		clr_character_flag = surprise_parent
+		FROM = { clr_character_flag = child_of_surprise }
+		event_target:surprise_witcher = {
+			remove_opinion = { modifier = opinion_law_of_surprise who = ROOT }
+		}
+	}
+	
+	option = { # Honour the Law - hand the boy over
+		name = EVTOPTAwitcher_school.34
+		trigger = { FROM = { is_female = no trait = human_race } }
+		prestige = 25
+		random_list = {
+			80 = {
+				custom_tooltip = { text = surprise_child_taken_tt }
+				hidden_tooltip = {
+					event_target:surprise_witcher = { save_event_target_as = witcher_mentor }
+					FROM = {
+						make_witcher_trainee_effect = yes
+						opinion = { modifier = opinion_gave_me_to_witchers who = ROOT }
+					}
+				}
+			}
+			20 = {
+				custom_tooltip = { text = surprise_child_refused_tt }
+				hidden_tooltip = { character_event = { id = witcher_school.35 days = 3 } }
+			}
+		}
+		event_target:surprise_witcher = {
+			opinion = { modifier = opinion_kept_law_of_surprise who = ROOT }
+		}
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 2 trait = honest }
+			modifier = { factor = 2 trait = just }
+			modifier = { factor = 0.3 trait = ambitious }
+			modifier = { factor = 0.3 trait = deceitful }
+		}
+	}
+	option = { # Girl - Destiny binds her to the witcher
+		name = EVTOPTBwitcher_school.34
+		trigger = { FROM = { OR = { is_female = yes NOT = { trait = human_race } } } }
+		prestige = 10
+		FROM = { add_character_modifier = { name = child_of_destiny duration = -1 } }
+		event_target:surprise_witcher = {
+			opinion = { modifier = opinion_kept_law_of_surprise who = ROOT }
+		}
+		ai_chance = { factor = 60 }
+	}
+	option = { # Refuse
+		name = EVTOPTCwitcher_school.34
+		prestige = -50
+		event_target:surprise_witcher = {
+			opinion = { modifier = opinion_broke_law_of_surprise who = ROOT }
+		}
+		random = {
+			chance = 25
+			add_trait = cursed
+		}
+		ai_chance = {
+			factor = 40
+			modifier = { factor = 2 trait = ambitious }
+			modifier = { factor = 2 trait = deceitful }
+			modifier = { factor = 0 trait = honest }
+		}
+	}
+}
+# Parent - The witcher declines to take the boy. FROM is the child
+character_event = {
+	id = witcher_school.35
+	desc = EVTDESCwitcher_school.35
+	picture = GFX_evt_courtiers_talking
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = EVTOPTAwitcher_school.35
+	}
+}
+
+##########################################################################
+# A witcher asks to take a foundling
+##########################################################################
+character_event = {
+	id = witcher_school.40
+	desc = EVTDESCwitcher_school.40
+	picture = GFX_evt_courtiers_talking
+	
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+	
+	trigger = {
+		NOT = { culture = wilderness }
+		any_courtier = {
+			trait = witcher
+			prisoner = no
+		}
+		any_courtier = {
+			can_become_witcher_trainee_trigger = yes
+			NOT = { is_close_relative = ROOT }
+			OR = {
+				is_lowborn = yes
+				AND = {
+					NOT = { father = { is_alive = yes } }
+					NOT = { mother = { is_alive = yes } }
+				}
+			}
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 60
+		modifier = { factor = 0.7 any_courtier = { trait = witcher has_minor_title = title_court_witcher } }
+	}
+	
+	immediate = {
+		random_courtier = {
+			limit = {
+				trait = witcher
+				prisoner = no
+			}
+			save_event_target_as = witcher_mentor
+		}
+		random_courtier = {
+			limit = {
+				can_become_witcher_trainee_trigger = yes
+				NOT = { is_close_relative = ROOT }
+				OR = {
+					is_lowborn = yes
+					AND = {
+						NOT = { father = { is_alive = yes } }
+						NOT = { mother = { is_alive = yes } }
+					}
+				}
+			}
+			save_event_target_as = witcher_recruit
+		}
+	}
+	
+	option = { # Let him go
+		name = EVTOPTAwitcher_school.40
+		custom_tooltip = { text = foundling_taken_tt }
+		hidden_tooltip = {
+			event_target:witcher_recruit = { make_witcher_trainee_effect = yes }
+		}
+		ai_chance = { factor = 50 }
+	}
+	option = { # Refuse
+		name = EVTOPTBwitcher_school.40
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 2 trait = kind }
+			modifier = { factor = 2 trait = racist }
+		}
+	}
+}
+
+##########################################################################
+# Cat school witcher quarrels with another witcher at court
+##########################################################################
+character_event = {
+	id = witcher_school.50
+	desc = EVTDESCwitcher_school.50
+	picture = GFX_evt_courtiers_talking
+	
+	min_age = 16
+	capable_only = yes
+	prisoner = no
+	only_rulers = yes
+	
+	trigger = {
+		any_courtier = {
+			trait = witcher_school_cat
+			prisoner = no
+		}
+		any_courtier = {
+			trait = witcher
+			NOT = { trait = witcher_school_cat }
+			prisoner = no
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 48
+	}
+	
+	immediate = {
+		random_courtier = {
+			limit = {
+				trait = witcher_school_cat
+				prisoner = no
+			}
+			save_event_target_as = witcher_cat
+		}
+		random_courtier = {
+			limit = {
+				trait = witcher
+				NOT = { trait = witcher_school_cat }
+				prisoner = no
+			}
+			save_event_target_as = witcher_other
+		}
+	}
+	
+	option = { # Let them settle it with blades
+		name = EVTOPTAwitcher_school.50
+		random_list = {
+			50 = { event_target:witcher_cat = { add_trait = wounded } }
+			50 = { event_target:witcher_other = { add_trait = wounded } }
+		}
+		event_target:witcher_cat = { opinion = { modifier = opinion_school_quarrel who = event_target:witcher_other } }
+		event_target:witcher_other = { opinion = { modifier = opinion_school_quarrel who = event_target:witcher_cat } }
+		ai_chance = { factor = 30 }
+	}
+	option = { # Send the Cat away
+		name = EVTOPTBwitcher_school.50
+		event_target:witcher_cat = { character_event = { id = witcher.3 } }
+		ai_chance = { factor = 30 }
+	}
+	option = { # Order them to keep the peace
+		name = EVTOPTCwitcher_school.50
+		event_target:witcher_cat = { opinion = { modifier = opinion_school_quarrel who = event_target:witcher_other } }
+		event_target:witcher_other = { opinion = { modifier = opinion_school_quarrel who = event_target:witcher_cat } }
+		prestige = 5
+		ai_chance = { factor = 40 }
+	}
+}

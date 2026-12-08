@@ -1,0 +1,52 @@
+spriteTypes = {
+	# Witcher schools and training - W_witcher_traits.txt
+	spriteType = {
+		name = "GFX_trait_witcher_trainee"
+		texturefile = "gfx/traits/witcher_trainee.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_wolf"
+		texturefile = "gfx/traits/witcher_school_wolf.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_cat"
+		texturefile = "gfx/traits/witcher_school_cat.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_griffin"
+		texturefile = "gfx/traits/witcher_school_griffin.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_bear"
+		texturefile = "gfx/traits/witcher_school_bear.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_viper"
+		texturefile = "gfx/traits/witcher_school_viper.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_trait_witcher_school_manticore"
+		texturefile = "gfx/traits/witcher_school_manticore.dds"
+		noOfFrames = 1
+		norefcount = yes
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+}

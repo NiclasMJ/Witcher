@@ -26,6 +26,7 @@ pogrom = { # Usable against nearby non-human counties, convert province, if have
 	}
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { 
 			NOT = { culture = wilderness }
 			OR = {
@@ -258,6 +259,7 @@ scoiatael_revolt = {
 	is_independence = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -367,6 +369,7 @@ change_tanistry_succession_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -543,6 +546,7 @@ change_ultimogeniture_succession_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -726,6 +730,7 @@ nilfgaard_invasion = { # Usable by Nilfgaard against Northern kingdoms
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		e_nilfgaard = {
@@ -971,6 +976,7 @@ nilfgaard_reconquest = { # Usable by Nilfgaard against Southern kingdoms
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		e_nilfgaard = {
@@ -1097,6 +1103,7 @@ northern_reconquest = { # Usable by The North against Southern kingdoms
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -1210,6 +1217,7 @@ lower_crown_levy_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -1371,6 +1379,7 @@ lower_crown_obligation_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			vassal_of = FROM
 		}
@@ -1542,6 +1551,7 @@ lower_tolerance_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = { vassal_of = FROM }
 	}
 	
@@ -1657,6 +1667,7 @@ raise_tolerance_law = {
 	major_revolt = yes
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = { 
 			vassal_of = FROM
 		}
@@ -1776,6 +1787,7 @@ conquest = { # Usable once against nearby duchies when you take ambition
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		FROM = { NOT = { culture = wilderness } }
 		ROOT = { NOT = { culture = wilderness } }
 		ROOT = {
@@ -1955,6 +1967,7 @@ elven_liberation = { # Usable against elven culture province with human top lieg
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			independent = yes
 			OR = {
@@ -2113,6 +2126,7 @@ dwarven_liberation = { # Usable against dwarven culture province with human top 
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			independent = yes
 			OR = {
@@ -2271,6 +2285,7 @@ gnomish_liberation = { # Usable against gnomish culture province with human top 
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			independent = yes
 			OR = {
@@ -2429,6 +2444,7 @@ halfling_liberation = { # Usable against halfling culture province with human to
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			independent = yes
 			OR = {
@@ -2586,6 +2602,7 @@ reclamation = { # Usable by elven and dwarven empires
 	allowed_to_target_tributaries = no
 	
 	can_use = {
+		cb_spare_kaer_morhen_trigger = yes # The AI never attacks Kaer Morhen
 		ROOT = {
 			NOT = { culture = wilderness }
 			has_landed_title = e_hen_caerme

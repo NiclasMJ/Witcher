@@ -1,0 +1,38 @@
+decisions = {
+	post_witcher_contract = {
+		only_rulers = yes
+		
+		potential = {
+			is_ruler = yes
+			NOT = { culture = wilderness }
+			prisoner = no
+			any_demesne_province = { has_monster_infestation_trigger = yes }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 5
+			custom_tooltip = {
+				text = contract_no_infestation_tt
+				any_demesne_province = {
+					has_monster_infestation_trigger = yes
+					NOT = { has_province_modifier = contract_posted }
+				}
+			}
+		}
+		effect = {
+			wealth = -5
+			custom_tooltip = { text = post_contract_tt }
+			hidden_tooltip = { contract_post_effect = yes }
+		}
+		
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 NOT = { scaled_wealth = 0.1 } }
+			modifier = { factor = 0 any_courtier = { trait = witcher } }
+			modifier = { factor = 0.5 trait = greedy }
+			modifier = { factor = 2 trait = just }
+		}
+	}
+}

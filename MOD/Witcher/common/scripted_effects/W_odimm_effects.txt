@@ -1,0 +1,21 @@
+# Character scope: one more wish made (three at most)
+odimm_count_wish_effect = {
+	set_character_flag = odimm_pact
+	if = {
+		limit = { NOT = { has_character_flag = odimm_wish_one } }
+		set_character_flag = odimm_wish_one
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = odimm_wish_two } }
+		set_character_flag = odimm_wish_two
+	}
+	else = {
+		set_character_flag = odimm_wish_three
+	}
+}
+# Character scope: the pact is over
+odimm_end_effect = {
+	set_character_flag = odimm_done
+	clr_character_flag = odimm_pact
+	clr_character_flag = odimm_bargained
+}

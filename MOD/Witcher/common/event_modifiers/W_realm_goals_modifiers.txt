@@ -1,0 +1,40 @@
+# W_realm_goals_decisions / W_elder_blood_events
+restored_verden = {
+	icon = 14
+	global_revolt_risk = -0.01
+	diplomacy = 1
+}
+restored_cidaris = {
+	icon = 14
+	global_tax_modifier = 0.05
+	stewardship = 1
+}
+restored_kerack = {
+	icon = 14
+	global_tax_modifier = 0.05
+	martial = 1
+}
+sovereign_of_the_valley = {
+	icon = 14
+	monthly_character_prestige = 0.5
+	diplomacy = 1
+}
+nilfgaard_imperial_administration = {
+	icon = 31
+	local_tax_modifier = 0.1
+	local_revolt_risk = 0.02
+}
+restored_northern_crown = {
+	icon = 14
+	monthly_character_prestige = 0.5
+}
+elder_blood_awakened = {
+	icon = 14
+	learning = 2
+	diplomacy = 1
+}
+empire_of_the_elder_blood = {
+	icon = 14
+	monthly_character_prestige = 2
+	vassal_opinion = 10
+}

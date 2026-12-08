@@ -1,0 +1,152 @@
+decisions = {
+	work_in_alchemy_laboratory = {
+		only_rulers = yes
+		
+		potential = {
+			is_ruler = yes
+			NOT = { culture = wilderness }
+			OR = {
+				can_brew_witcher_potions_trigger = yes
+				can_brew_preparations_trigger = yes
+			}
+		}
+		allow = {
+			prisoner = no
+			NOT = { trait = incapable }
+			wealth = 10
+			custom_tooltip = {
+				text = alchemy_not_brewing_tt
+				NOT = { has_character_modifier = alchemy_brewing }
+			}
+		}
+		effect = {
+			custom_tooltip = { text = work_in_alchemy_laboratory_tt }
+			hidden_tooltip = { character_event = { id = alchemy.1 } }
+		}
+		ai_will_do = {
+			factor = 0.02
+			modifier = { factor = 0 NOT = { scaled_wealth = 1.0 } }
+			modifier = { factor = 0 NOT = { wealth = 100 } }
+			modifier = { factor = 5 any_courtier = { trait = witcher } }
+			modifier = { factor = 0 has_character_flag = recent_minor_decision }
+		}
+	}
+	
+	use_alchemical_poison = {
+		only_rulers = yes
+		potential = {
+			has_artifact = alchemical_poison
+		}
+		allow = {
+			prisoner = no
+			custom_tooltip = {
+				text = alchemy_poison_not_active_tt
+				NOT = { has_character_modifier = alchemical_poison_prepared }
+			}
+		}
+		effect = {
+			random_artifact = { limit = { artifact_type = alchemical_poison } destroy_artifact = yes }
+			add_character_modifier = { name = alchemical_poison_prepared duration = 365 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 NOT = { has_plot = yes } }
+		}
+	}
+	
+	use_love_philter = {
+		only_rulers = yes
+		potential = {
+			has_artifact = love_philter
+		}
+		allow = {
+			prisoner = no
+			custom_tooltip = {
+				text = alchemy_philter_not_active_tt
+				NOT = { has_character_modifier = love_philter_drunk }
+			}
+		}
+		effect = {
+			random_artifact = { limit = { artifact_type = love_philter } destroy_artifact = yes }
+			add_character_modifier = { name = love_philter_drunk duration = 180 }
+		}
+		ai_will_do = {
+			factor = 0.2
+			modifier = { factor = 5 trait = lustful }
+		}
+	}
+	
+	throw_dancing_star_bombs = {
+		only_rulers = yes
+		potential = {
+			has_artifact = dancing_star_bombs
+		}
+		allow = {
+			siege = { is_attacker = yes } # Must lead the besieging army
+		}
+		effect = {
+			random_artifact = { limit = { artifact_type = dancing_star_bombs } destroy_artifact = yes }
+			custom_tooltip = { text = throw_dancing_star_bombs_tt }
+			hidden_tooltip = { character_event = { id = alchemy.60 } }
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+}
+
+targetted_decisions = {
+	use_healing_elixir = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+		
+		from_potential = {
+			has_artifact = healing_elixir
+		}
+		potential = {
+			can_be_healed_by_alchemy_trigger = yes
+		}
+		allow = {
+			FROM = { prisoner = no }
+		}
+		effect = {
+			FROM = { random_artifact = { limit = { artifact_type = healing_elixir } destroy_artifact = yes } }
+			healing_elixir_effect = yes
+			opinion = { modifier = opinion_gave_me_elixir who = FROM }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				NOR = {
+					is_close_relative = FROM
+					any_spouse = { character = FROM }
+				}
+			}
+		}
+	}
+	use_healing_elixir_self = {
+		filter = self
+		ai_target_filter = self
+		diplomacy_icon = GFX_magic_decision
+		
+		from_potential = {
+			has_artifact = healing_elixir
+		}
+		potential = {
+			can_be_healed_by_alchemy_trigger = yes
+		}
+		allow = {
+			prisoner = no
+		}
+		effect = {
+			FROM = { random_artifact = { limit = { artifact_type = healing_elixir } destroy_artifact = yes } }
+			healing_elixir_effect = yes
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 3 NOT = { health = 3 } }
+		}
+	}
+}

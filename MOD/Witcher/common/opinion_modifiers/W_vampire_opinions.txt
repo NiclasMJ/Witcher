@@ -1,0 +1,13 @@
+# W_vampire_events
+opinion_spared_vampire = {
+	opinion = 40
+	months = 240
+}
+opinion_drove_out_vampire = {
+	opinion = -40
+	months = 240
+}
+# Held by a vampire toward those who know its secret: they can see the Higher Vampire trait
+opinion_knows_my_secret = {
+	opinion = -10
+}

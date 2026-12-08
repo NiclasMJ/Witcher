@@ -1,0 +1,63 @@
+# Alchemy - see W_alchemy_events.txt and W_alchemy_decisions.txt
+# Potions are consumables: they have no stats and are destroyed when used.
+
+potion_swallow = { # Witcher potion - fewer wounds and deaths on contracts
+	quality = 1
+	flags = { potion witcher_potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_potion_swallow"
+}
+potion_thunderbolt = { # Witcher potion - better odds on contracts
+	quality = 1
+	flags = { potion witcher_potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_potion_thunderbolt"
+}
+potion_white_honey = { # Witcher potion - removes toxicity, prevents overdose
+	quality = 1
+	flags = { potion witcher_potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_potion_white_honey"
+}
+witcher_blade_oil = { # Witcher oil - better odds on contracts
+	quality = 1
+	flags = { potion witcher_potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_witcher_blade_oil"
+}
+witcher_decoction = { # Witcher decoction from a mutagen - much better odds against powerful monsters
+	quality = 2
+	flags = { potion witcher_potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_witcher_decoction"
+}
+healing_elixir = { # Heals wounds and illness
+	quality = 2
+	flags = { potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_healing_elixir"
+}
+alchemical_poison = { # Improves murder plots
+	quality = 1
+	flags = { potion poison }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_alchemical_poison"
+}
+love_philter = { # Increases attraction for a while
+	quality = 1
+	flags = { potion }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_love_philter"
+}
+dancing_star_bombs = { # Thrown during a siege
+	quality = 1
+	flags = { potion bomb }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_dancing_star_bombs"
+}
+monster_mutagen = { # Ingredient for decoctions
+	quality = 2
+	flags = { mutagen trophy }
+	stacking = yes # No stats: several doses can be held
+	picture = "GFX_monster_mutagen"
+}

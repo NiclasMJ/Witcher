@@ -1,0 +1,16 @@
+# Title scope (a kingdom): not yet de jure part of any empire
+kingdom_free_of_empire_trigger = {
+	NOR = {
+		de_jure_liege = e_nilfgaard
+		de_jure_liege = e_the_north
+		de_jure_liege = e_hen_caerme
+		de_jure_liege = e_dwarf_empire
+		de_jure_liege = e_hakland
+		de_jure_liege = e_great_sea
+		de_jure_liege = e_far_north
+		de_jure_liege = e_blue_mountains
+		de_jure_liege = e_pontar
+		de_jure_liege = e_free_south
+		de_jure_liege = e_eternal_fire
+	}
+}

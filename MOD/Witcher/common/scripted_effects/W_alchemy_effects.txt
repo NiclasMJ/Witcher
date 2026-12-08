@@ -1,0 +1,192 @@
+# Ruler scope: pick who does the brewing for witcher potions, marked with a flag
+alchemy_pick_witcher_brewer_effect = {
+	if = {
+		limit = { is_alchemy_brewer_trigger = yes }
+		set_character_flag = alchemy_brewer_active
+	}
+	else = {
+		random_courtier = {
+			limit = { is_alchemy_brewer_trigger = yes }
+			preferred_limit = { trait = witcher }
+			set_character_flag = alchemy_brewer_active
+		}
+	}
+}
+
+# Ruler scope: pick who does the brewing for alchemical preparations
+alchemy_pick_preparation_brewer_effect = {
+	if = {
+		limit = {
+			is_alchemy_brewer_trigger = yes
+			OR = {
+				trait = alchemist
+				trait = witcher_school_manticore
+			}
+		}
+		set_character_flag = alchemy_brewer_active
+	}
+	else = {
+		random_courtier = {
+			limit = {
+				is_alchemy_brewer_trigger = yes
+				OR = {
+					trait = alchemist
+					trait = witcher_school_manticore
+				}
+			}
+			preferred_limit = { trait = alchemist }
+			set_character_flag = alchemy_brewer_active
+		}
+	}
+}
+
+# Ruler scope: the laboratory is busy, the result comes in a month or so
+alchemy_start_brewing_effect = {
+	add_character_modifier = { name = alchemy_brewing duration = 60 }
+	character_event = { id = alchemy.10 days = 30 random = 15 }
+}
+
+# Ruler scope
+alchemy_clear_brewing_effect = {
+	remove_character_modifier = alchemy_brewing
+	clr_character_flag = brewing_swallow
+	clr_character_flag = brewing_thunderbolt
+	clr_character_flag = brewing_white_honey
+	clr_character_flag = brewing_blade_oil
+	clr_character_flag = brewing_decoction
+	clr_character_flag = brewing_healing_elixir
+	clr_character_flag = brewing_poison
+	clr_character_flag = brewing_love_philter
+	clr_character_flag = brewing_fisstech
+	clr_character_flag = brewing_dancing_star
+	clr_character_flag = alchemy_result_success
+	clr_character_flag = alchemy_result_fail
+	clr_character_flag = alchemy_result_accident
+	clr_character_flag = alchemy_brewer_active
+	any_courtier = {
+		limit = { has_character_flag = alchemy_brewer_active }
+		clr_character_flag = alchemy_brewer_active
+	}
+}
+
+# Ruler scope: the brew succeeded
+alchemy_brewing_reward_effect = {
+	if = {
+		limit = { has_character_flag = brewing_swallow }
+		add_artifact = potion_swallow
+		add_artifact = potion_swallow
+	}
+	if = {
+		limit = { has_character_flag = brewing_thunderbolt }
+		add_artifact = potion_thunderbolt
+		add_artifact = potion_thunderbolt
+	}
+	if = {
+		limit = { has_character_flag = brewing_white_honey }
+		add_artifact = potion_white_honey
+		add_artifact = potion_white_honey
+	}
+	if = {
+		limit = { has_character_flag = brewing_blade_oil }
+		add_artifact = witcher_blade_oil
+		add_artifact = witcher_blade_oil
+	}
+	if = {
+		limit = { has_character_flag = brewing_decoction }
+		add_artifact = witcher_decoction
+	}
+	if = {
+		limit = { has_character_flag = brewing_healing_elixir }
+		add_artifact = healing_elixir
+	}
+	if = {
+		limit = { has_character_flag = brewing_poison }
+		add_artifact = alchemical_poison
+	}
+	if = {
+		limit = { has_character_flag = brewing_love_philter }
+		add_artifact = love_philter
+	}
+	if = {
+		limit = { has_character_flag = brewing_dancing_star }
+		add_artifact = dancing_star_bombs
+	}
+	if = {
+		limit = { has_character_flag = brewing_fisstech }
+		wealth = 45
+		random = {
+			chance = 25
+			prestige = -25
+			piety = -25
+		}
+	}
+}
+
+# Character scope: heal with an elixir. Weaker than magic: no missing limbs, scars or blindness.
+healing_elixir_effect = {
+	cure_illness = yes
+	remove_trait = wounded
+	remove_trait = lovers_pox
+	remove_disease_flags_effect = yes
+	clear_disease_level_effect = yes
+	remove_treatment_modifiers_effect = yes
+}
+
+# Witcher scope, before a contract: drinks the potions the liege keeps in his treasury.
+# Each potion adds toxicity; a witcher still toxic from a previous hunt risks an overdose unless White Honey is at hand.
+witcher_prepare_for_hunt_effect = {
+	if = {
+		limit = { liege = { has_artifact = potion_swallow } }
+		liege = { random_artifact = { limit = { artifact_type = potion_swallow } destroy_artifact = yes } }
+		add_character_modifier = { name = potion_swallow_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	if = {
+		limit = { liege = { has_artifact = potion_thunderbolt } }
+		liege = { random_artifact = { limit = { artifact_type = potion_thunderbolt } destroy_artifact = yes } }
+		add_character_modifier = { name = potion_thunderbolt_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	if = {
+		limit = { liege = { has_artifact = witcher_blade_oil } }
+		liege = { random_artifact = { limit = { artifact_type = witcher_blade_oil } destroy_artifact = yes } }
+		add_character_modifier = { name = witcher_blade_oil_applied duration = 30 }
+	}
+	# Decoctions are kept for the dangerous monsters
+	if = {
+		limit = {
+			liege = {
+				has_artifact = witcher_decoction
+				any_demesne_province = {
+					has_province_modifier = contract_posted
+					OR = {
+						monster_tier_medium_trigger = yes
+						monster_tier_major_trigger = yes
+					}
+				}
+			}
+		}
+		liege = { random_artifact = { limit = { artifact_type = witcher_decoction } destroy_artifact = yes } }
+		add_character_modifier = { name = witcher_decoction_drunk duration = 30 }
+		set_character_flag = drank_potion_this_hunt
+	}
+	# Toxicity
+	if = {
+		limit = { has_character_flag = drank_potion_this_hunt }
+		if = {
+			limit = { has_character_modifier = witcher_toxicity }
+			if = {
+				limit = { liege = { has_artifact = potion_white_honey } }
+				liege = { random_artifact = { limit = { artifact_type = potion_white_honey } destroy_artifact = yes } }
+			}
+			else = {
+				random = {
+					chance = 30
+					add_trait = wounded
+				}
+			}
+		}
+		add_character_modifier = { name = witcher_toxicity duration = 90 }
+		clr_character_flag = drank_potion_this_hunt
+	}
+}

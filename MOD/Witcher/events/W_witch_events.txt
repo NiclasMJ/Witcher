@@ -1,0 +1,567 @@
+namespace = witch
+
+##########################################################################
+# Witches
+#  1-4   : the witch in the woods (decision seek_the_witch_in_the_woods) or at court (consult_the_court_witch):
+#          her services, her price, the result
+#  20    : the favour comes due (flag witch_debt)
+#  30-31 : wise women settle at courts
+#  40-41 : witch hunts catch witches too
+# A court witch (trait hedge_witch) can cast curses: see has_curse_caster_trigger / curse_pick_caster_effect.
+# A burned witch curses her killer more often than not (curse.60, family_curse.1).
+# Event targets: the_witch, witch_rival, witch_cursed. Ruler flags: witch_at_court, witch_ladies,
+# witch_service_*, witch_price_*, witch_has_my_hair, witch_debt
+##########################################################################
+
+# The witch in the woods
+character_event = {
+	id = witch.1
+	desc = {
+		trigger = { NOT = { has_character_flag = witch_ladies } }
+		text = EVTDESCwitch.1
+	}
+	desc = {
+		trigger = { has_character_flag = witch_ladies }
+		text = EVTDESCwitch.1_ladies
+	}
+	picture = GFX_evt_mysterious_forest
+
+	is_triggered_only = yes
+
+	immediate = {
+		clr_character_flag = witch_ladies
+		clr_character_flag = witch_at_court
+		random = {
+			chance = 10
+			set_character_flag = witch_ladies
+		}
+		if = {
+			limit = { has_character_flag = witch_ladies }
+			create_character = {
+				random_traits = no
+				female = yes
+				age = 90
+				dynasty = NONE
+				name = "Weavess"
+				culture = ROOT
+				religion = ROOT
+				trait = hedge_witch
+				trait = ugly
+				attributes = {
+					learning = 16
+					intrigue = 14
+				}
+			}
+		}
+		else = {
+			create_character = {
+				random_traits = yes
+				female = yes
+				age = 60
+				dynasty = NONE
+				culture = ROOT
+				religion = ROOT
+				trait = hedge_witch
+				attributes = {
+					learning = 9
+					intrigue = 6
+				}
+			}
+		}
+		new_character = { save_event_target_as = the_witch }
+	}
+
+	option = { # Speak to her
+		name = EVTOPTAwitch.1
+		character_event = { id = witch.2 }
+	}
+	option = { # Turn back
+		name = EVTOPTBwitch.1
+		witch_leave_effect = yes
+	}
+}
+
+# Her services
+character_event = {
+	id = witch.2
+	desc = {
+		trigger = { has_character_flag = witch_at_court }
+		text = EVTDESCwitch.2_court
+	}
+	desc = {
+		trigger = { has_character_flag = witch_ladies }
+		text = EVTDESCwitch.2_ladies
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witch_at_court }
+			NOT = { has_character_flag = witch_ladies }
+		}
+		text = EVTDESCwitch.2
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_rival = {
+			limit = {
+				is_alive = yes
+				NOT = { culture = wilderness }
+			}
+			preferred_limit = { is_ruler = yes }
+			save_event_target_as = witch_rival
+		}
+		if = {
+			limit = { has_curse_trigger = yes }
+			save_event_target_as = witch_cursed
+		}
+		else = {
+			random_courtier = {
+				limit = { has_curse_trigger = yes }
+				preferred_limit = { is_close_relative = ROOT }
+				save_event_target_as = witch_cursed
+			}
+		}
+	}
+
+	option = {
+		name = EVTOPTAwitch.2
+		trigger = {
+			event_target:witch_rival = { always = yes }
+		}
+		set_character_flag = witch_service_curse
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 30 }
+	}
+	option = {
+		name = EVTOPTBwitch.2
+		trigger = {
+			event_target:witch_rival = {
+				is_lowborn = no
+				NOT = { dynasty = ROOT }
+				NOT = { has_family_curse_trigger = yes }
+			}
+			NOT = { has_character_flag = commissioned_family_curse }
+		}
+		set_character_flag = witch_service_family
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 5 }
+	}
+	option = {
+		name = EVTOPTCwitch.2
+		trigger = {
+			event_target:witch_cursed = { always = yes }
+		}
+		set_character_flag = witch_service_cure
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 60 }
+	}
+	option = {
+		name = EVTOPTDwitch.2
+		trigger = {
+			NOT = { has_character_modifier = witch_love_charm }
+		}
+		set_character_flag = witch_service_love
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = EVTOPTEwitch.2
+		trigger = {
+			witch_can_have_child_trigger = yes
+		}
+		custom_tooltip = { text = witch_child_tt }
+		set_character_flag = witch_service_child
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = EVTOPTFwitch.2
+		set_character_flag = witch_service_sight
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = EVTOPTGwitch.2
+		trigger = {
+			NOT = { has_character_flag = witch_at_court }
+			NOT = { has_character_flag = witch_ladies }
+		}
+		set_character_flag = witch_service_invite
+		witch_roll_price_effect = yes
+		character_event = { id = witch.3 }
+		ai_chance = { factor = 20 }
+	}
+	option = { # Nothing
+		name = EVTOPTHwitch.2
+		witch_leave_effect = yes
+		ai_chance = { factor = 5 }
+	}
+}
+
+# Her price
+character_event = {
+	id = witch.3
+	desc = {
+		trigger = { has_character_flag = witch_price_gold }
+		text = EVTDESCwitch.3_gold
+	}
+	desc = {
+		trigger = { has_character_flag = witch_price_hair }
+		text = EVTDESCwitch.3_hair
+	}
+	desc = {
+		trigger = { has_character_flag = witch_price_years }
+		text = EVTDESCwitch.3_years
+	}
+	desc = {
+		trigger = { has_character_flag = witch_price_beauty }
+		text = EVTDESCwitch.3_beauty
+	}
+	desc = {
+		trigger = { has_character_flag = witch_price_favour }
+		text = EVTDESCwitch.3_favour
+	}
+	desc = {
+		trigger = { has_character_flag = witch_price_child }
+		text = EVTDESCwitch.3_child
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	option = { # Pay it
+		name = EVTOPTAwitch.3
+		custom_tooltip = { text = witch_pay_tt }
+		witch_pay_price_effect = yes
+		witch_perform_service_effect = yes
+		witch_leave_effect = yes
+		ai_chance = { factor = 70 }
+	}
+	option = { # Refuse
+		name = EVTOPTBwitch.3
+		if = {
+			limit = { has_character_flag = witch_ladies }
+			custom_tooltip = { text = witch_ladies_offended_tt }
+			random = {
+				chance = 30
+				add_trait = curse_hexed
+			}
+		}
+		witch_leave_effect = yes
+		ai_chance = { factor = 30 }
+	}
+}
+
+# The result (cure, sight)
+character_event = {
+	id = witch.4
+	desc = {
+		trigger = { has_character_flag = witch_cure_ok }
+		text = EVTDESCwitch.4_cure_ok
+	}
+	desc = {
+		trigger = { has_character_flag = witch_cure_fail }
+		text = EVTDESCwitch.4_cure_fail
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witch_cure_ok }
+			NOT = { has_character_flag = witch_cure_fail }
+			has_character_flag = witch_saw_something
+		}
+		text = EVTDESCwitch.4_sight
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witch_cure_ok }
+			NOT = { has_character_flag = witch_cure_fail }
+			NOT = { has_character_flag = witch_saw_something }
+		}
+		text = EVTDESCwitch.4_nothing
+	}
+	picture = GFX_evt_magic_ritual
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAwitch.4
+		if = {
+			limit = { has_character_flag = witch_cure_ok }
+			event_target:witch_cursed = { curse_lifted_effect = yes }
+		}
+		if = {
+			limit = { has_character_flag = witch_saw_something }
+			custom_tooltip = { text = witch_saw_tt }
+		}
+		clr_character_flag = witch_cure_ok
+		clr_character_flag = witch_cure_fail
+		clr_character_flag = witch_saw_something
+	}
+}
+
+# The favour comes due
+character_event = {
+	id = witch.20
+	desc = {
+		trigger = { has_character_flag = witch_wants_shelter }
+		text = EVTDESCwitch.20_shelter
+	}
+	desc = {
+		trigger = { has_character_flag = witch_wants_child }
+		text = EVTDESCwitch.20_child
+	}
+	desc = {
+		trigger = { has_character_flag = witch_wants_blood }
+		text = EVTDESCwitch.20_blood
+	}
+	picture = GFX_evt_shadow
+
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		has_character_flag = witch_debt
+		had_character_flag = { flag = witch_debt days = 365 }
+	}
+
+	mean_time_to_happen = {
+		months = 60
+	}
+
+	immediate = {
+		random_list = {
+			40 = { set_character_flag = witch_wants_shelter }
+			30 = {
+				modifier = { factor = 0 NOT = { any_courtier = { witch_payable_child_trigger = yes } } }
+				set_character_flag = witch_wants_child
+			}
+			30 = { set_character_flag = witch_wants_blood }
+		}
+	}
+
+	option = { # Pay
+		name = EVTOPTAwitch.20
+		if = {
+			limit = { has_character_flag = witch_wants_shelter }
+			piety = -75
+			add_character_modifier = { name = witch_sheltered duration = 1825 }
+		}
+		if = {
+			limit = { has_character_flag = witch_wants_child }
+			random_courtier = {
+				limit = { witch_payable_child_trigger = yes }
+				death = { death_reason = death_vanished }
+			}
+		}
+		if = {
+			limit = { has_character_flag = witch_wants_blood }
+			add_character_modifier = { name = witch_took_blood duration = 1825 }
+		}
+		clr_character_flag = witch_debt
+		clr_character_flag = witch_wants_shelter
+		clr_character_flag = witch_wants_child
+		clr_character_flag = witch_wants_blood
+		ai_chance = {
+			factor = 60
+			modifier = { factor = 0.3 trait = zealous }
+		}
+	}
+	option = { # Refuse
+		name = EVTOPTBwitch.20
+		custom_tooltip = { text = witch_refuse_debt_tt }
+		if = {
+			limit = { NOT = { trait = curse_hexed } }
+			add_trait = curse_hexed
+		}
+		else_if = {
+			limit = { NOT = { trait = cursed } }
+			add_trait = cursed
+		}
+		else = {
+			add_trait = curse_withered
+		}
+		clr_character_flag = witch_debt
+		clr_character_flag = witch_wants_shelter
+		clr_character_flag = witch_wants_child
+		clr_character_flag = witch_wants_blood
+		ai_chance = { factor = 40 }
+	}
+}
+
+# A wise woman settles at an AI court
+character_event = {
+	id = witch.30
+	hide_window = yes
+
+	only_playable = yes
+
+	trigger = {
+		ai = yes
+		NOT = { culture = wilderness }
+		NOT = { religion = eternal_fire }
+		NOT = { has_character_modifier = witch_hunts }
+		NOT = { any_courtier = { trait = hedge_witch } }
+	}
+
+	mean_time_to_happen = {
+		months = 1200
+		modifier = { factor = 0.5 trait = cynical }
+		modifier = { factor = 2 trait = zealous }
+	}
+
+	immediate = {
+		witch_create_court_witch_effect = yes
+	}
+}
+
+# A wise woman at the gates (players)
+character_event = {
+	id = witch.31
+	desc = EVTDESCwitch.31
+	picture = GFX_evt_courtiers_talking
+
+	only_playable = yes
+
+	trigger = {
+		ai = no
+		NOT = { culture = wilderness }
+		NOT = { any_courtier = { trait = hedge_witch } }
+		NOT = { has_character_flag = witch_at_gates }
+	}
+
+	mean_time_to_happen = {
+		months = 480
+	}
+
+	immediate = {
+		set_character_flag = witch_at_gates
+	}
+
+	option = { # Take her in
+		name = EVTOPTAwitch.31
+		custom_tooltip = { text = witch_take_in_tt }
+		witch_create_court_witch_effect = yes
+	}
+	option = { # Turn her away
+		name = EVTOPTBwitch.31
+	}
+	option = { # Burn her
+		name = EVTOPTCwitch.31
+		trigger = {
+			OR = {
+				trait = zealous
+				trait = cruel
+				has_character_modifier = witch_hunts
+			}
+		}
+		piety = 25
+		custom_tooltip = { text = witch_burn_tt }
+		random = {
+			chance = 40
+			add_trait = curse_hexed
+		}
+	}
+	after = {
+		clr_character_flag = witch_at_gates
+	}
+}
+
+# Witch hunt: a witch in a hunting realm flees or is caught
+character_event = {
+	id = witch.40
+	hide_window = yes
+
+	min_age = 16
+	prisoner = no
+
+	trigger = {
+		trait = hedge_witch
+		is_ruler = no
+		NOT = { culture = wilderness }
+		OR = {
+			liege = { has_character_modifier = witch_hunts }
+			top_liege = { has_character_modifier = witch_hunts }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 120
+	}
+
+	immediate = {
+		if = {
+			limit = { liege = { has_character_modifier = witch_hunts } }
+			liege = { save_event_target_as = witch_hunter }
+		}
+		else = {
+			top_liege = { save_event_target_as = witch_hunter }
+		}
+		random_list = {
+			50 = { # Flees
+				modifier = { factor = 1.5 intrigue = 10 }
+				random_independent_ruler = {
+					limit = {
+						NOT = { has_character_modifier = witch_hunts }
+						NOT = { culture = wilderness }
+						NOT = { religion = eternal_fire }
+						is_landed = yes
+					}
+					reverse_banish = ROOT
+				}
+			}
+			50 = { # Caught
+				imprison = event_target:witch_hunter
+				event_target:witch_hunter = { character_event = { id = witch.41 } }
+			}
+		}
+	}
+}
+
+# Witch hunter - a witch was caught. FROM is the witch
+character_event = {
+	id = witch.41
+	desc = EVTDESCwitch.41
+	picture = GFX_evt_witch_burning
+
+	is_triggered_only = yes
+
+	option = { # Burn her
+		name = EVTOPTAwitch.41
+		piety = 30
+		custom_tooltip = { text = witch_burn_tt }
+		FROM = {
+			death = {
+				death_reason = death_execution_burning
+				killer = ROOT
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = { factor = 2 trait = zealous }
+			modifier = { factor = 2 trait = cruel }
+			modifier = { factor = 0.2 trait = kind }
+		}
+	}
+	option = { # Keep her locked up
+		name = EVTOPTBwitch.41
+		ai_chance = { factor = 30 }
+	}
+	option = { # Let her go
+		name = EVTOPTCwitch.41
+		piety = -20
+		FROM = { banish = yes }
+		ai_chance = {
+			factor = 20
+			modifier = { factor = 3 trait = kind }
+			modifier = { factor = 0 trait = zealous }
+		}
+	}
+}

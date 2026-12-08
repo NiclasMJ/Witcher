@@ -1,0 +1,401 @@
+decisions = {
+	# Verden: restore the kingdom - only while it does not exist
+	restore_kingdom_verden = {
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			NOT = { culture = wilderness }
+			k_verden = { has_holder = no }
+			has_landed_title = c_nastrog
+		}
+		allow = {
+			k_verden = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			OR = {
+				independent = yes
+				liege = { tier = EMPEROR }
+			}
+			completely_controls = d_jaruga
+			prestige = 750
+		}
+		effect = {
+			k_verden = {
+				grant_title = ROOT
+			}
+			if = {
+				limit = { NOT = { higher_tier_than = DUKE } }
+				k_verden = { make_primary_title = yes }
+			}
+			prestige = 200
+			add_character_modifier = { name = restored_verden duration = 7300 }
+			custom_tooltip = { text = restore_kingdom_verden_dejure_tt }
+			hidden_tooltip = {
+				d_jaruga = { de_jure_liege = k_verden }
+				d_hamm = { de_jure_liege = k_verden }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# Cidaris: restore the kingdom - only while it does not exist
+	restore_kingdom_cidaris = {
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			NOT = { culture = wilderness }
+			k_cidaris = { has_holder = no }
+			has_landed_title = c_cidaris
+		}
+		allow = {
+			k_cidaris = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			OR = {
+				independent = yes
+				liege = { tier = EMPEROR }
+			}
+			completely_controls = d_cidaris
+			prestige = 750
+		}
+		effect = {
+			k_cidaris = {
+				grant_title = ROOT
+			}
+			if = {
+				limit = { NOT = { higher_tier_than = DUKE } }
+				k_cidaris = { make_primary_title = yes }
+			}
+			prestige = 200
+			add_character_modifier = { name = restored_cidaris duration = 7300 }
+			custom_tooltip = { text = restore_kingdom_cidaris_dejure_tt }
+			hidden_tooltip = {
+				d_cidaris = { de_jure_liege = k_cidaris }
+				d_bremervoord = { de_jure_liege = k_cidaris }
+				d_roggeveen = { de_jure_liege = k_cidaris }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# Kerack: restore the kingdom - only while it does not exist
+	restore_kingdom_kerack = {
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			NOT = { culture = wilderness }
+			k_kerack = { has_holder = no }
+			has_landed_title = c_kerack
+		}
+		allow = {
+			k_kerack = { has_holder = no }
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			OR = {
+				independent = yes
+				liege = { tier = EMPEROR }
+			}
+			completely_controls = d_kerack
+			prestige = 750
+		}
+		effect = {
+			k_kerack = {
+				grant_title = ROOT
+			}
+			if = {
+				limit = { NOT = { higher_tier_than = DUKE } }
+				k_kerack = { make_primary_title = yes }
+			}
+			prestige = 200
+			add_character_modifier = { name = restored_kerack duration = 7300 }
+			custom_tooltip = { text = restore_kingdom_kerack_dejure_tt }
+			hidden_tooltip = {
+				d_kerack = { de_jure_liege = k_kerack }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# An elven ruler of Dol Blathanna is crowned Queen or King of the Valley of Flowers
+	create_kingdom_dol_blathanna = {
+		is_high_prio = yes
+		ai_check_interval = 60
+
+		potential = {
+			has_landed_title = d_dol_blathanna
+			k_dol_blathanna = { has_holder = no }
+			NOT = { higher_tier_than = DUKE }
+			OR = {
+				culture_group = elven_group
+				trait = elf_race
+				trait = halfelf_race
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			war = no
+			NOT = { trait = incapable }
+			OR = {
+				independent = yes
+				liege = { tier = EMPEROR }
+			}
+			completely_controls = d_dol_blathanna
+			prestige = 500
+		}
+		effect = {
+			k_dol_blathanna = {
+				grant_title = ROOT
+				make_primary_title = yes
+			}
+			prestige = 200
+			add_character_modifier = { name = sovereign_of_the_valley duration = -1 }
+			custom_tooltip = { text = create_kingdom_dol_blathanna_tt }
+			hidden_tooltip = {
+				any_playable_ruler = {
+					limit = {
+						NOT = { character = ROOT }
+						OR = {
+							culture_group = elven_group
+							trait = elf_race
+						}
+					}
+					opinion = { modifier = opinion_restored_the_valley who = ROOT }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	# A bearer of the Elder Blood tries to awaken it
+	awaken_the_elder_blood = {
+		ai_check_interval = 120
+
+		potential = {
+			any_owned_bloodline = { has_bloodline_flag = elder_blood }
+			NOT = { has_character_flag = elder_blood_awakened }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			OR = {
+				learning = 10
+				trait = magic_talent
+				trait = adept
+				trait = sorcerer
+				trait = source
+			}
+			custom_tooltip = {
+				text = elder_blood_not_tried_recently_tt
+				OR = {
+					NOT = { has_character_flag = elder_blood_tried }
+					had_character_flag = { flag = elder_blood_tried days = 1825 }
+				}
+			}
+		}
+		effect = {
+			clr_character_flag = elder_blood_tried
+			set_character_flag = elder_blood_tried
+			custom_tooltip = { text = awaken_the_elder_blood_tt }
+			hidden_tooltip = { character_event = { id = elder_blood.1 days = 30 } }
+		}
+		ai_will_do = {
+			factor = 0.1
+		}
+	}
+
+	# A great ruler sends agents to find the Child of the Elder Blood
+	seek_the_child_of_destiny = {
+		only_independent = yes
+		ai_check_interval = 120
+
+		potential = {
+			higher_tier_than = DUKE
+			NOT = { culture = wilderness }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			prestige = 500
+			wealth = 100
+			custom_tooltip = {
+				text = elder_blood_not_sought_recently_tt
+				OR = {
+					NOT = { has_character_flag = sought_child_of_destiny }
+					had_character_flag = { flag = sought_child_of_destiny days = 1825 }
+				}
+			}
+		}
+		effect = {
+			wealth = -100
+			clr_character_flag = sought_child_of_destiny
+			set_character_flag = sought_child_of_destiny
+			custom_tooltip = { text = seek_the_child_of_destiny_tt }
+			hidden_tooltip = { character_event = { id = elder_blood.30 days = 60 random = 30 } }
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 4 tier = EMPEROR }
+		}
+	}
+
+	# Ithlinne's prophecy: an Empress (or Emperor) of the Elder Blood rules Nilfgaard and the North
+	proclaim_empire_of_the_elder_blood = {
+		is_high_prio = yes
+		only_independent = yes
+		ai_check_interval = 60
+
+		potential = {
+			has_landed_title = e_nilfgaard
+			NOT = { has_global_flag = elder_blood_prophecy_fulfilled }
+			OR = {
+				any_owned_bloodline = { has_bloodline_flag = elder_blood }
+				any_spouse = { any_owned_bloodline = { has_bloodline_flag = elder_blood } }
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			war = no
+			prestige = 3000
+			OR = {
+				has_landed_title = e_the_north
+				e_the_north = { has_holder = no }
+			}
+			custom_tooltip = {
+				text = elder_blood_three_northern_crowns_tt
+				any_realm_title = {
+					count = 3
+					tier = KING
+					location = { region = world_the_north }
+					NOT = { de_jure_liege = e_nilfgaard }
+				}
+			}
+		}
+		effect = {
+			set_global_flag = elder_blood_prophecy_fulfilled
+			if = {
+				limit = { NOT = { has_landed_title = e_the_north } }
+				e_the_north = { grant_title = ROOT }
+			}
+			prestige = 1000
+			add_character_modifier = { name = empire_of_the_elder_blood duration = -1 }
+			custom_tooltip = { text = proclaim_empire_of_the_elder_blood_tt }
+			hidden_tooltip = {
+				any_spouse = {
+					limit = { any_owned_bloodline = { has_bloodline_flag = elder_blood } }
+					prestige = 500
+					add_character_modifier = { name = empire_of_the_elder_blood duration = -1 }
+				}
+				any_playable_ruler = {
+					limit = { ai = no NOT = { character = ROOT } }
+					character_event = { id = elder_blood.50 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}
+
+title_decisions = {
+	# The Emperor turns a conquered northern kingdom into an imperial province
+	nilfgaard_make_imperial_province = {
+		only_playable = yes
+		filter = realm_owned
+		ai_target_filter = realm_owned
+		ai_check_interval = 60
+
+		from_potential = {
+			has_landed_title = e_nilfgaard
+		}
+		potential = {
+			tier = KING
+			NOT = { title = k_nilfgaard }
+			NOT = { de_jure_liege = e_nilfgaard }
+			location = { region = world_the_north } # Northern kingdoms have no de jure empire
+			NOT = { has_title_flag = nilfgaard_province }
+			holder_scope = {
+				OR = {
+					character = FROM
+					is_vassal_or_below = FROM
+				}
+			}
+		}
+		allow = {
+			FROM = {
+				war = no
+				prestige = 500
+			}
+		}
+		effect = {
+			set_title_flag = nilfgaard_province
+			de_jure_liege = e_nilfgaard
+			custom_tooltip = { text = nilfgaard_make_imperial_province_tt }
+			hidden_tooltip = {
+				any_de_jure_vassal_title = {
+					limit = { tier = COUNT }
+					location = { add_province_modifier = { name = nilfgaard_imperial_administration duration = 3650 } }
+				}
+				if = {
+					limit = { holder_scope = { NOT = { character = FROM } } }
+					holder_scope = { opinion = { modifier = opinion_crown_made_a_province who = FROM } }
+				}
+			}
+			FROM = { prestige = 100 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	# A northern king takes back his crown from the Empire
+	restore_northern_crown = {
+		only_playable = yes
+		filter = owned
+		ai_target_filter = owned
+		ai_check_interval = 60
+
+		from_potential = {
+			NOT = { has_landed_title = e_nilfgaard }
+		}
+		potential = {
+			tier = KING
+			has_title_flag = nilfgaard_province
+			holder_scope = { character = FROM }
+		}
+		allow = {
+			FROM = {
+				independent = yes
+				war = no
+				prestige = 300
+			}
+		}
+		effect = {
+			clr_title_flag = nilfgaard_province
+			de_jure_liege = e_the_north
+			FROM = {
+				prestige = 200
+				add_character_modifier = { name = restored_northern_crown duration = 3650 }
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

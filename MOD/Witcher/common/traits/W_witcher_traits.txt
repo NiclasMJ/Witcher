@@ -1,0 +1,95 @@
+################################################
+# Witcher schools and training
+# See W_witcher_school_events.txt
+################################################
+
+# A child taken to be trained as a witcher. Survives the Trial of the Grasses around age 10,
+# then graduates as a witcher at adulthood (witcher trait is immortal, so it can't be given to a child).
+witcher_trainee = {
+	cannot_inherit = yes
+	cannot_marry = yes
+	customizer = no
+	random = no
+
+	opposites = { witcher }
+
+	combat_rating = 5
+	fertility = -0.5
+}
+
+# Schools. Each witcher belongs to exactly one.
+witcher_school_wolf = { # Kaer Morhen - the balanced school
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_cat witcher_school_griffin witcher_school_bear witcher_school_viper witcher_school_manticore }
+
+	same_opinion = 10
+	opposite_opinion = -5
+
+	combat_rating = 5
+	martial = 1
+}
+witcher_school_cat = { # Stygga - killers for hire
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_wolf witcher_school_griffin witcher_school_bear witcher_school_viper witcher_school_manticore }
+
+	same_opinion = 10
+	opposite_opinion = -10
+	general_opinion = -5
+
+	combat_rating = 8
+	intrigue = 2
+}
+witcher_school_griffin = { # Kaer Seren - Signs and a knightly code
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_wolf witcher_school_cat witcher_school_bear witcher_school_viper witcher_school_manticore }
+
+	same_opinion = 10
+	opposite_opinion = -5
+
+	combat_rating = 3
+	diplomacy = 1
+	learning = 1
+}
+witcher_school_bear = { # Haern Caduch - heavy armour, brute strength
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_wolf witcher_school_cat witcher_school_griffin witcher_school_viper witcher_school_manticore }
+
+	same_opinion = 10
+	opposite_opinion = -5
+
+	combat_rating = 10
+	health = 0.5
+	diplomacy = -1
+}
+witcher_school_viper = { # Gorthur Gvaed - poisons, and ties to Nilfgaard
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_wolf witcher_school_cat witcher_school_griffin witcher_school_bear witcher_school_manticore }
+
+	same_opinion = 10
+	opposite_opinion = -5
+
+	combat_rating = 6
+	intrigue = 2
+}
+witcher_school_manticore = { # Alchemists of the east
+	cached = yes
+	customizer = no
+	random = no
+	opposites = { witcher_school_wolf witcher_school_cat witcher_school_griffin witcher_school_bear witcher_school_viper }
+
+	same_opinion = 10
+	opposite_opinion = -5
+
+	combat_rating = 3
+	learning = 2
+}

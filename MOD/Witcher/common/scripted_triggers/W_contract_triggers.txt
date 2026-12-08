@@ -1,0 +1,40 @@
+# Province scope triggers describing monster infestations.
+# Tiers set the danger of the monster and thus the bounty and the witcher's odds:
+#   minor  - 15 gold, medium - 30 gold, major - 60 gold
+
+monster_tier_minor_trigger = {
+	OR = {
+		has_province_modifier = drowners
+		has_province_modifier = nekkers
+		has_province_modifier = rotfiends
+		has_province_modifier = endregas
+		has_province_modifier = ghouls
+	}
+}
+
+monster_tier_medium_trigger = {
+	OR = {
+		has_province_modifier = kikimoras
+		has_province_modifier = hellhounds
+		has_province_modifier = griffins
+		has_province_modifier = leshens
+		has_province_modifier = basilisks
+		has_province_modifier = noonwraiths
+		has_province_modifier = strigas
+	}
+}
+
+monster_tier_major_trigger = {
+	OR = {
+		has_province_modifier = vampires
+		has_province_modifier = werewolves
+	}
+}
+
+has_monster_infestation_trigger = {
+	OR = {
+		monster_tier_minor_trigger = yes
+		monster_tier_medium_trigger = yes
+		monster_tier_major_trigger = yes
+	}
+}

@@ -1,0 +1,14 @@
+# W_vampire_events
+mysterious_deaths = {
+	icon = 31
+	local_revolt_risk = 0.02
+}
+harbours_a_vampire = {
+	icon = 31
+	church_opinion = -10
+}
+vampire_ally = {
+	icon = 14
+	intrigue = 2
+	defensive_plot_power_modifier = 0.3
+}

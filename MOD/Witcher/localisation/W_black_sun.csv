@@ -1,0 +1,62 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+black_sun_child;Born under the Black Sun;;;;;;;;;;;;;x
+black_sun_child_desc;This character was born in the year of the Black Sun. The sorcerers say such girls carry the curse of Lilit - and hunt them.;;;;;;;;;;;;;x
+EVTDESCblack_sun.3;At noon, the sun went black. For long minutes the birds fell silent, the dogs howled, and the sky turned the colour of old blood. Then the light returned. In the temples, the priests are already preaching about omens - and in the towers, the sorcerers are reading their old books.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.3;An omen. But of what?;;;;;;;;;;;;;x
+black_sun_window_tt;For the next nine months, noble girls born under the Black Sun may be marked by it;;;;;;;;;;;;;x
+EVTDESCblack_sun.4;The sorcerers have spoken. Eltibald's prophecy, they say, is coming true: the girls born under the Black Sun carry the curse of Lilit. They will grow into monsters, and drown the world in blood. They must be found - and 'dealt with'. The Brotherhood asks every ruler for help.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.4;The sorcerers know best. They will have my help.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.4;This is murder of children, dressed up as prophecy. I will have no part of it.;;;;;;;;;;;;;x
+EVTOPTCblack_sun.4;Say nothing.;;;;;;;;;;;;;x
+EVTDESCblack_sun.11;[From.GetFirstName] was born at the time of the Black Sun. The midwife made the sign against evil when she thought no one was looking. If the sorcerers are right, your daughter carries the curse of Lilit. If they are wrong, they will hunt her all the same.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.11;She is my daughter, whatever they say.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.11;No one must know when she was born.;;;;;;;;;;;;;x
+black_sun_hidden_tt;The sorcerers will take much longer to find her;;;;;;;;;;;;;x
+EVTDESCblack_sun.21;[bs_hunter.GetTitledFirstName] of the Brotherhood of Sorcerers has come to your court, and [bs_hunter.GetSheHe] does not waste words. '[From.GetFirstName] was born under the Black Sun. She carries the curse of Lilit, whether she knows it or not. Give her to me. It will be quick, and it will be for the best - for her, and for the world.';;;;;;;;;;;;;x
+EVTOPTAblack_sun.21;Take her. May the gods forgive us both.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.21;Get out of my castle.;;;;;;;;;;;;;x
+EVTOPTCblack_sun.21;My own sorcerer will examine her first.;;;;;;;;;;;;;x
+EVTOPTDblack_sun.21;Send her away in secret, far from here.;;;;;;;;;;;;;x
+EVTOPTEblack_sun.21;Then I will deal with it myself.;;;;;;;;;;;;;x
+black_sun_hand_over_tt;The sorcerer will take her away. Some of the girls are never seen again; the others are locked in a tower;;;;;;;;;;;;;x
+black_sun_refuse_tt;The sorcerer will not forget this - and may not take no for an answer;;;;;;;;;;;;;x
+black_sun_examine_tt;Find out whether there is anything to the prophecy;;;;;;;;;;;;;x
+black_sun_send_away_tt;She will grow up at a court far away - and she will remember who hunted her;;;;;;;;;;;;;x
+EVTDESCblack_sun.22_cleared;The examination took a whole day: crystals, mirrors, a drop of blood on silver. At the end of it, your sorcerer laughs. 'She is a perfectly ordinary little girl. If the Black Sun marked anyone, it marked the fools who believe in prophecies.';;;;;;;;;;;;;x
+EVTDESCblack_sun.22_true;The examination took a whole day. At the end of it, your sorcerer is pale. 'There is something,' the sorcerer says quietly. 'I cannot tell you what. Not a monster - not yet. But she is not like other children.';;;;;;;;;;;;;x
+EVTOPTAblack_sun.22;You heard my sorcerer. Leave.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.22;She stays. But she will be watched.;;;;;;;;;;;;;x
+EVTOPTCblack_sun.22;Then the sorcerer may take her.;;;;;;;;;;;;;x
+black_sun_watched_tt;She will be watched over closely as she grows up;;;;;;;;;;;;;x
+EVTDESCblack_sun.25_won;The sorcerer did not take no for an answer. Assassins came in the night, and in the morning, [bs_girl.GetFirstName] was dead in her bed. No one saw anything. Everyone knows who sent them.;;;;;;;;;;;;;x
+EVTDESCblack_sun.25_failed;The sorcerer did not take no for an answer. Assassins came in the night - but your guards were awake, and [bs_girl.GetFirstName] lives. She saw the knife, though. She will not forget it.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.25;[bs_hunter.GetFirstName] will pay for this.;;;;;;;;;;;;;x
+EVTDESCblack_sun.31_true_source;[From.GetFirstName], born under the Black Sun, has come of age - and with it, her power. Candles flare when she is angry, and the court sorcerer says she is a Source. Perhaps the prophecy was right. Perhaps it was only half right.;;;;;;;;;;;;;x
+EVTDESCblack_sun.31_true_dark;[From.GetFirstName], born under the Black Sun, has come of age - and something has woken in her. She talks to things no one else can see, and the servants are afraid of her. Perhaps the sorcerers were right after all.;;;;;;;;;;;;;x
+EVTDESCblack_sun.31_shrike;[From.GetFirstName], born under the Black Sun, has come of age. She was hunted as a child, and she has not forgotten. She is cold, hard and quick with a blade - and she is looking for a certain sorcerer.;;;;;;;;;;;;;x
+EVTDESCblack_sun.31_ordinary;[From.GetFirstName], born under the Black Sun, has come of age - and she is an ordinary young woman. No monster, no curse of Lilit. Only the whispers follow her.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.31;So that is who she has become.;;;;;;;;;;;;;x
+EVTDESCblack_sun.41;She has found you. [From.GetFirstName], whom you hunted as a child - grown, armed, and at the head of a band of cutthroats. She has taken the town below your tower, and sent you a message: come out, or she will kill everyone in the market, one by one.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.41;Hire the witcher. Let [From.GetHerHim] choose the lesser evil.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.41;I am not coming out.;;;;;;;;;;;;;x
+EVTOPTCblack_sun.41;Then I will face her myself.;;;;;;;;;;;;;x
+black_sun_lesser_evil_tt;The witcher will most likely kill her - if the witcher agrees to the job at all;;;;;;;;;;;;;x
+black_sun_hide_tt;She will leave a massacre behind her - and come back another day;;;;;;;;;;;;;x
+EVTDESCblack_sun.42;You have found him at last: [bs_hunter.GetTitledFirstName], the sorcerer who hunted you as a child. Your band is ready, the town below his tower is yours. One word, and it begins.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.42;Now.;;;;;;;;;;;;;x
+EVTOPTBblack_sun.42;No. Let him live with what he did. I am done with him.;;;;;;;;;;;;;x
+EVTDESCblack_sun.43_she_dies;It is over. [From.GetFirstName] lies dead in the market square, her band scattered. She was born under the Black Sun - and whether she was a monster or became one, no one will ever know.;;;;;;;;;;;;;x
+EVTDESCblack_sun.43_you_die;It did not go as planned. She was quicker than you thought - much quicker.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.43;It is over.;;;;;;;;;;;;;x
+EVTDESCblack_sun.44_hunter_dies;It is done. [bs_hunter.GetTitledFirstName] is dead, in the ruins of his tower. You thought it would feel like more.;;;;;;;;;;;;;x
+EVTDESCblack_sun.44_she_fails;The sorcerer's tower held, and his spells were stronger than you thought. You barely got away - wounded, and with half your band dead.;;;;;;;;;;;;;x
+EVTDESCblack_sun.44_she_dies;There was a witcher in the market square. You knew it the moment you saw the white hair. The lesser evil, they call it.;;;;;;;;;;;;;x
+EVTOPTAblack_sun.44;So be it.;;;;;;;;;;;;;x
+black_sun_tower;Locked in a Tower;;;;;;;;;;;;;x
+black_sun_tower_desc;Kept in a sorcerer's tower, because of the hour of her birth.;;;;;;;;;;;;;x
+black_sun_let_go;Let Go of the Past;;;;;;;;;;;;;x
+black_sun_let_go_desc;Had her revenge in her hand - and let it go.;;;;;;;;;;;;;x
+opinion_black_sun_quarry;Born under the Black Sun;;;;;;;;;;;;;x
+opinion_hid_black_sun_girl;Hid a Child of the Black Sun;;;;;;;;;;;;;x
+opinion_gave_me_away;Gave Me to the Sorcerers;;;;;;;;;;;;;x
+opinion_denounced_the_hunt;Denounced the Black Sun Hunt;;;;;;;;;;;;;x

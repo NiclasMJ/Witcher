@@ -1,0 +1,32 @@
+# W_witcher_school_events - [From.GetWitcherSchool] gives e.g. 'School of the Wolf'
+defined_text = {
+	name = GetWitcherSchool
+
+	text = {
+		localisation_key = witcher_school_wolf
+		trigger = { trait = witcher_school_wolf }
+	}
+	text = {
+		localisation_key = witcher_school_cat
+		trigger = { trait = witcher_school_cat }
+	}
+	text = {
+		localisation_key = witcher_school_griffin
+		trigger = { trait = witcher_school_griffin }
+	}
+	text = {
+		localisation_key = witcher_school_bear
+		trigger = { trait = witcher_school_bear }
+	}
+	text = {
+		localisation_key = witcher_school_viper
+		trigger = { trait = witcher_school_viper }
+	}
+	text = {
+		localisation_key = witcher_school_manticore
+		trigger = { trait = witcher_school_manticore }
+	}
+	fallback_text = {
+		localisation_key = witcher_school_none
+	}
+}

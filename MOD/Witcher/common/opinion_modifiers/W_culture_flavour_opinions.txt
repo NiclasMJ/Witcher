@@ -1,0 +1,9 @@
+# W_culture_flavour_events
+opinion_honoured_tradition = {
+	opinion = 15
+	months = 36
+}
+opinion_scorned_tradition = {
+	opinion = -15
+	months = 36
+}

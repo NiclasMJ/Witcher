@@ -1,0 +1,49 @@
+# Character scope: can work in a laboratory
+is_alchemy_brewer_trigger = {
+	is_adult = yes
+	prisoner = no
+	NOT = { trait = incapable }
+	OR = {
+		trait = alchemist
+		trait = witcher
+		trait = sorcerer
+	}
+}
+
+# Ruler scope: someone (self or courtier) can brew witcher potions. Witchers brew their own, alchemists can learn the recipes.
+can_brew_witcher_potions_trigger = {
+	OR = {
+		is_alchemy_brewer_trigger = yes
+		any_courtier = { is_alchemy_brewer_trigger = yes }
+	}
+}
+
+# Ruler scope: someone can brew alchemical preparations. Only alchemists, and Manticore witchers.
+can_brew_preparations_trigger = {
+	OR = {
+		AND = {
+			is_alchemy_brewer_trigger = yes
+			OR = {
+				trait = alchemist
+				trait = witcher_school_manticore
+				trait = sorcerer
+			}
+		}
+		any_courtier = {
+			is_alchemy_brewer_trigger = yes
+			OR = {
+				trait = alchemist
+				trait = witcher_school_manticore
+				trait = sorcerer
+			}
+		}
+	}
+}
+
+can_be_healed_by_alchemy_trigger = {
+	OR = {
+		is_ill = yes
+		trait = wounded
+		trait = lovers_pox
+	}
+}

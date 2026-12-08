@@ -1,0 +1,54 @@
+spriteTypes = {
+	# brotherhood_of_sorcerers
+	spriteType = {
+		name = "GFX_society_main_background_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/society_bg_hermetics.dds"
+	}
+	spriteType = {
+		name = "GFX_society_expansion_background_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/society_exp_bg_hermetics.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_small_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/symbol_small_hermetics.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_society_influence_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/society_influence_hermetics.dds"
+	}
+	spriteType = {
+		name = "GFX_society_portrait_ring_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/portrait_ring_hermetics.dds"
+	}
+	spriteType = {
+		name = "GFX_society_portrait_ring_small_brotherhood_of_sorcerers"
+		texturefile = "gfx/interface/societies/portrait_ring_small_hermetics.dds"
+	}
+	# lodge_of_sorceresses
+	spriteType = {
+		name = "GFX_society_main_background_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/society_bg_secret_society.dds"
+	}
+	spriteType = {
+		name = "GFX_society_expansion_background_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/society_exp_bg_secret_society.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_small_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/symbol_small_secret_society.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_society_influence_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/society_influence_secret_society.dds"
+	}
+	spriteType = {
+		name = "GFX_society_portrait_ring_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/portrait_ring_secret_society.dds"
+	}
+	spriteType = {
+		name = "GFX_society_portrait_ring_small_lodge_of_sorceresses"
+		texturefile = "gfx/interface/societies/portrait_ring_small_secret_society.dds"
+	}
+}

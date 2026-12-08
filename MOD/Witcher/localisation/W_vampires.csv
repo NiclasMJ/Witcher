@@ -1,0 +1,45 @@
+#CODE;ENGLISH;FRENCH;GERMAN;;SPANISH;;;;;;;;;x
+higher_vampire;Higher Vampire;;;;;;;;;;;;;x
+higher_vampire_desc;An old being from beyond the Conjunction of the Spheres who blends in with humans easily. Higher vampires drink blood because they want to, not because they need to.;;;;;;;;;;;;;x
+unseen_kin;The Unseen Kin;;;;;;;;;;;;;x
+unseen_kin_desc;Higher vampires who live among humans without getting caught. They don't care much for each other—and even less for monster hunters.;;;;;;;;;;;;;x
+unseen_kin_rank_1_male;Higher Vampire;;;;;;;;;;;;;x
+unseen_kin_rank_2_male;Ancient;;;;;;;;;;;;;x
+unseen_kin_rank_3_male;Elder;;;;;;;;;;;;;x
+unseen_kin_rank_4_male;Unseen Elder;;;;;;;;;;;;;x
+unseen_kin_rank_1_female;Higher Vampire;;;;;;;;;;;;;x
+unseen_kin_rank_2_female;Ancient;;;;;;;;;;;;;x
+unseen_kin_rank_3_female;Elder;;;;;;;;;;;;;x
+unseen_kin_rank_4_female;Unseen Elder;;;;;;;;;;;;;x
+currency_name_unseen_kin;Blood;;;;;;;;;;;;;x
+EVTDESCvampire.10;[vampire_victim.GetFullName] was found dead in [vampire_victim.GetHerHis] room, pale as wax with no blood left. Servants whisper about vampires. Doctors just shrug.;;;;;;;;;;;;;x
+EVTOPTAvampire.10;Find out who—or what—did this.;;;;;;;;;;;;;x
+EVTOPTBvampire.10;Wild animals. Bury the body.;;;;;;;;;;;;;x
+vampire_investigate_tt;Your spymaster, a witcher, or a court sorcerer makes it more likely to find who did it.;;;;;;;;;;;;;x
+EVTDESCvampire.11;The truth is out. [From.GetFullName], who lived at your court like one of your own, is a higher vampire—one of the old beings that arrived with the Conjunction of the Spheres. [From.GetSheHe] doesn't deny it.;;;;;;;;;;;;;x
+EVTDESCvampire.11_healer;The truth is out. [From.GetFullName], the quiet barber-surgeon who treated your sick, is a higher vampire. [From.GetSheHe] doesn't deny it—and politely notes that [From.GetSheHe] hasn't tasted human blood in decades.;;;;;;;;;;;;;x
+EVTOPTAvampire.11;Leave my lands, monster, and don't come back.;;;;;;;;;;;;;x
+EVTOPTBvampire.11;Stay—and remember who spared you.;;;;;;;;;;;;;x
+EVTOPTCvampire.11;Kill it!;;;;;;;;;;;;;x
+vampire_destroy_tt;Higher vampires are hard to kill. Witchers—especially seasoned ones—sorcerers, and a mutagen decoction in your treasury raise your odds. If it fails, people die and the vampire gets away.;;;;;;;;;;;;;x
+EVTDESCvampire.12;Screams ring out in the hall. Guards burst in and find [From.GetFullName] standing over dead courtiers, looking nothing like a human. Then the thing turns into mist and slips out the window.;;;;;;;;;;;;;x
+EVTOPTAvampire.12;After it!;;;;;;;;;;;;;x
+EVTOPTBvampire.12;Let it go. Just don't let it come back.;;;;;;;;;;;;;x
+EVTDESCvampire.13;Your people asked every question they could and found nothing. Whatever killed your courtier left no trace—and might still be walking around.;;;;;;;;;;;;;x
+EVTOPTAvampire.13;Double the guards.;;;;;;;;;;;;;x
+EVTDESCvampire.20;[vampire_sensing_witcher.GetFullName] pulls you aside. [vampire_sensing_witcher.GetHerHis] medallion has shaken all week, mostly when [sensed_vampire.GetFullName] is in the room. 'A higher vampire,' the witcher says. 'Old, dangerous, and good at blending in.';;;;;;;;;;;;;x
+EVTOPTAvampire.20;Confront it.;;;;;;;;;;;;;x
+EVTOPTBvampire.20;Say nothing—for now.;;;;;;;;;;;;;x
+mysterious_deaths;Mysterious Deaths;;;;;;;;;;;;;x
+mysterious_deaths_desc;People turned up dead with their blood drained.;;;;;;;;;;;;;x
+harbours_a_vampire;Harbors a Vampire;;;;;;;;;;;;;x
+harbours_a_vampire_desc;Keeps a higher vampire at court on purpose.;;;;;;;;;;;;;x
+vampire_ally;Vampire Ally;;;;;;;;;;;;;x
+vampire_ally_desc;A higher vampire owes this ruler its life and watches their back.;;;;;;;;;;;;;x
+opinion_spared_vampire;Spared Me;;;;;;;;;;;;;x
+opinion_drove_out_vampire;Drove Me Out;;;;;;;;;;;;;x
+opinion_knows_my_secret;Knows My Secret;;;;;;;;;;;;;x
+consult_the_barber_surgeon;Consult the Barber-Surgeon;;;;;;;;;;;;;x
+consult_the_barber_surgeon_desc;Your court barber-surgeon knows an unusual amount about herbs, wounds, and sickness—almost like they studied them for hundreds of years.;;;;;;;;;;;;;x
+consult_the_barber_surgeon_self;Consult the Barber-Surgeon;;;;;;;;;;;;;x
+consult_the_barber_surgeon_self_desc;Your court barber-surgeon knows an unusual amount about herbs, wounds, and sickness—almost like they studied them for hundreds of years.;;;;;;;;;;;;;x

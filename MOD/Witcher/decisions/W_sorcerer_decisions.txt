@@ -1,0 +1,70 @@
+decisions = {
+	proclaim_witch_hunt = {
+		only_playable = yes
+
+		potential = {
+			is_playable = yes
+			higher_tier_than = COUNT
+			NOT = { culture = wilderness }
+			is_sorcerer_trigger = no
+			NOT = { has_character_modifier = witch_hunts }
+			OR = {
+				religion = eternal_fire
+				trait = zealous
+				trait = racist
+			}
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			NOT = { trait = incapable }
+			piety = 50
+		}
+		effect = {
+			add_character_modifier = { name = witch_hunts duration = -1 }
+			set_character_flag = proclaimed_witch_hunt
+			piety = 50
+			if = {
+				limit = { job_mage = { is_sorcerer_trigger = yes } }
+				dismiss_sorcerer_court_mage_effect = yes
+			}
+			custom_tooltip = { text = proclaim_witch_hunt_tt }
+			hidden_tooltip = { brotherhood_witch_hunter_effect = yes }
+		}
+		ai_will_do = {
+			factor = 0.02
+			modifier = { factor = 5 religion = eternal_fire trait = zealous }
+			modifier = { factor = 3 trait = racist }
+			modifier = { factor = 0 any_courtier = { is_sorcerer_trigger = yes is_close_relative = ROOT } }
+			modifier = { factor = 0 trait = tolerant }
+		}
+	}
+
+	end_witch_hunt = {
+		only_playable = yes
+
+		potential = {
+			has_character_modifier = witch_hunts
+		}
+		allow = {
+			custom_tooltip = {
+				text = witch_hunt_one_year_tt
+				had_character_flag = { flag = proclaimed_witch_hunt days = 365 }
+			}
+		}
+		effect = {
+			remove_character_modifier = witch_hunts
+			clr_character_flag = proclaimed_witch_hunt
+			clr_character_flag = burned_a_sorcerer
+			if = {
+				limit = { religion = eternal_fire }
+				piety = -50
+			}
+		}
+		ai_will_do = {
+			factor = 0.01
+			modifier = { factor = 0 trait = zealous }
+			modifier = { factor = 20 has_character_modifier = chapter_sanctions trait = craven }
+		}
+	}
+}

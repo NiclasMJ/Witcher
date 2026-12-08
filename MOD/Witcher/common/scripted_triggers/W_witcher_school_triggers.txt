@@ -1,0 +1,29 @@
+# Character scope
+
+has_witcher_school_trigger = {
+	OR = {
+		trait = witcher_school_wolf
+		trait = witcher_school_cat
+		trait = witcher_school_griffin
+		trait = witcher_school_bear
+		trait = witcher_school_viper
+		trait = witcher_school_manticore
+	}
+}
+
+# A child who may be taken to be trained as a witcher. Lore: only boys undergo the Trial of the Grasses.
+can_become_witcher_trainee_trigger = {
+	is_female = no
+	age = 4
+	NOT = { age = 10 }
+	is_ruler = no
+	prisoner = no
+	NOT = { trait = witcher_trainee }
+	NOT = { trait = witcher }
+	NOT = { trait = incapable }
+	NOT = { trait = magic_talent }
+	NOT = { trait = adept }
+	NOT = { trait = sorcerer }
+	trait = human_race # Mutagens only work on humans
+	NOT = { culture = wilderness }
+}

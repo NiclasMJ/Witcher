@@ -1,0 +1,886 @@
+namespace = witcher_path
+
+##########################################################################
+# Playing a witcher: the School Master of Kaer Morhen (witcher_school_government)
+#
+# 1     : on_death - the school passes to the best witcher at the keep
+# 10-15 : taking a contract on the Path
+# 20    : winter at the keep
+# 40    : a mob at the gates
+# 50-51 : the witcher code - no wars of conquest
+##########################################################################
+
+##########################################################################
+# Succession (on_death)
+##########################################################################
+character_event = {
+	id = witcher_path.1
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		government = witcher_school_government
+		any_courtier = { witcher_school_successor_trigger = yes }
+	}
+
+	option = {
+		name = OK
+		random_courtier = {
+			limit = { witcher_school_successor_trigger = yes }
+			preferred_limit = { society_rank == 3 }
+			ROOT = { abdicate_to = PREV }
+		}
+	}
+}
+
+##########################################################################
+# On the Path - taking a contract
+##########################################################################
+# Hidden - Find a contract (from the decision)
+character_event = {
+	id = witcher_path.10
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	option = {
+		name = OK
+		# A posted contract, preferably in the North
+		random_playable_ruler = {
+			limit = {
+				any_demesne_province = {
+					has_province_modifier = contract_posted
+					has_monster_infestation_trigger = yes
+				}
+			}
+			preferred_limit = { capital_scope = { region = world_the_north } }
+			save_event_target_as = contract_giver
+			random_demesne_province = {
+				limit = {
+					has_province_modifier = contract_posted
+					has_monster_infestation_trigger = yes
+				}
+				save_event_target_as = contract_province
+			}
+		}
+		# Otherwise any monster-ridden land; the villagers will pay what they can
+		if = {
+			limit = { NOT = { event_target:contract_province = { always = yes } } }
+			set_character_flag = witcher_path_no_contract
+			random_playable_ruler = {
+				limit = {
+					any_demesne_province = { has_monster_infestation_trigger = yes }
+				}
+				preferred_limit = { capital_scope = { region = world_the_north } }
+				random_demesne_province = {
+					limit = { has_monster_infestation_trigger = yes }
+					save_event_target_as = contract_province
+				}
+			}
+		}
+		if = {
+			limit = { event_target:contract_province = { always = yes } }
+			character_event = { id = witcher_path.11 days = 10 random = 10 }
+		}
+		else = {
+			character_event = { id = witcher_path.15 }
+		}
+	}
+}
+# Arrival and investigation
+character_event = {
+	id = witcher_path.11
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = vampires } }
+		text = EVTDESCwitcher_path.11_vampires
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = werewolves } }
+		text = EVTDESCwitcher_path.11_werewolves
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = kikimoras } }
+		text = EVTDESCwitcher_path.11_kikimoras
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = hellhounds } }
+		text = EVTDESCwitcher_path.11_hellhounds
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = rotfiends } }
+		text = EVTDESCwitcher_path.11_rotfiends
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = drowners } }
+		text = EVTDESCwitcher_path.11_drowners
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = nekkers } }
+		text = EVTDESCwitcher_path.11_nekkers
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = griffins } }
+		text = EVTDESCwitcher_path.11_griffins
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = leshens } }
+		text = EVTDESCwitcher_path.11_leshens
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = endregas } }
+		text = EVTDESCwitcher_path.11_endregas
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = strigas } }
+		text = EVTDESCwitcher_path.11_strigas
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = ghouls } }
+		text = EVTDESCwitcher_path.11_ghouls
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = basilisks } }
+		text = EVTDESCwitcher_path.11_basilisks
+	}
+	desc = {
+		trigger = { event_target:contract_province = { has_province_modifier = noonwraiths } }
+		text = EVTDESCwitcher_path.11_noonwraiths
+	}
+	picture = GFX_evt_mysterious_forest
+
+	is_triggered_only = yes
+
+	option = { # Question the villagers
+		name = EVTOPTAwitcher_path.11
+		random = {
+			chance = 50
+			modifier = { factor = 1.5 diplomacy = 10 }
+			set_character_flag = witcher_path_prepared
+		}
+		custom_tooltip = { text = witcher_path_prepare_tt }
+		character_event = { id = witcher_path.12 days = 3 }
+	}
+	option = { # Examine the tracks and the victims
+		name = EVTOPTBwitcher_path.11
+		random = {
+			chance = 50
+			modifier = { factor = 1.5 learning = 10 }
+			modifier = { factor = 1.3 intrigue = 10 }
+			set_character_flag = witcher_path_prepared
+		}
+		custom_tooltip = { text = witcher_path_prepare_tt }
+		character_event = { id = witcher_path.12 days = 3 }
+	}
+	option = { # Consult the bestiary
+		name = EVTOPTCwitcher_path.11
+		trigger = {
+			OR = {
+				any_realm_wonder = { has_wonder_upgrade = upgrade_witcher_bestiary }
+				learning = 14
+			}
+		}
+		set_character_flag = witcher_path_prepared
+		character_event = { id = witcher_path.12 days = 3 }
+	}
+	option = { # No time to waste
+		name = EVTOPTDwitcher_path.11
+		character_event = { id = witcher_path.12 days = 1 }
+		ai_chance = { factor = 10 }
+	}
+}
+# Preparation
+character_event = {
+	id = witcher_path.12
+	desc = EVTDESCwitcher_path.12
+	picture = GFX_evt_shadow
+
+	is_triggered_only = yes
+
+	option = { # Drink potions and coat the blade
+		name = EVTOPTAwitcher_path.12
+		trigger = {
+			OR = {
+				has_artifact = potion_swallow
+				has_artifact = potion_thunderbolt
+				has_artifact = witcher_blade_oil
+				has_artifact = witcher_decoction
+			}
+		}
+		custom_tooltip = { text = witcher_path_potions_tt }
+		hidden_tooltip = { witcher_self_prepare_effect = yes }
+		character_event = { id = witcher_path.13 days = 1 }
+	}
+	option = { # Steel and silver will do
+		name = EVTOPTBwitcher_path.12
+		character_event = { id = witcher_path.13 days = 1 }
+	}
+}
+# The fight
+character_event = {
+	id = witcher_path.13
+	desc = {
+		trigger = { has_character_flag = witcher_path_success }
+		text = EVTDESCwitcher_path.13_success
+	}
+	desc = {
+		trigger = { has_character_flag = witcher_path_wounded }
+		text = EVTDESCwitcher_path.13_wounded
+	}
+	desc = {
+		trigger = { has_character_flag = witcher_path_maimed }
+		text = EVTDESCwitcher_path.13_maimed
+	}
+	desc = {
+		trigger = { has_character_flag = witcher_path_killed }
+		text = EVTDESCwitcher_path.13_killed
+	}
+	picture = GFX_evt_bloody_man
+
+	is_triggered_only = yes
+
+	immediate = {
+			if = {
+				limit = { event_target:contract_province = { monster_tier_minor_trigger = yes } }
+				random_list = {
+					80 = {
+						modifier = { factor = 1.3 ROOT = { has_character_flag = witcher_path_prepared } }
+						modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+						modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 60 } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 90 } }
+						modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+						modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+						modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+						modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+						modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+						modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+						modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+					modifier = { factor = 1.15 ROOT = { trait = witcher_school_cat } }
+						modifier = { factor = 0.6 ROOT = { trait = wounded } }
+						modifier = { factor = 0.5 ROOT = { is_maimed_trigger = yes } }
+						ROOT = { set_character_flag = witcher_path_success }
+					}
+					15 = {
+						modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_wounded }
+					}
+					4 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_maimed }
+					}
+					1 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						modifier = { factor = 0 ROOT = { has_character_modifier = protection_spell } }
+						ROOT = { set_character_flag = witcher_path_killed }
+					}
+				}
+			}
+			if = {
+				limit = { event_target:contract_province = { monster_tier_medium_trigger = yes } }
+				random_list = {
+					65 = {
+						modifier = { factor = 1.3 ROOT = { has_character_flag = witcher_path_prepared } }
+						modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+						modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 60 } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 90 } }
+						modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+						modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+						modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+						modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+						modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+						modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+						modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+					modifier = { factor = 1.15 ROOT = { trait = witcher_school_griffin } }
+					modifier = { factor = 1.15 ROOT = { trait = witcher_school_manticore } }
+						modifier = { factor = 0.6 ROOT = { trait = wounded } }
+						modifier = { factor = 0.5 ROOT = { is_maimed_trigger = yes } }
+						ROOT = { set_character_flag = witcher_path_success }
+					}
+					22 = {
+						modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_wounded }
+					}
+					8 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_maimed }
+					}
+					5 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						modifier = { factor = 0 ROOT = { has_character_modifier = protection_spell } }
+						ROOT = { set_character_flag = witcher_path_killed }
+					}
+				}
+			}
+			if = {
+				limit = { event_target:contract_province = { monster_tier_major_trigger = yes } }
+				random_list = {
+					45 = {
+						modifier = { factor = 1.3 ROOT = { has_character_flag = witcher_path_prepared } }
+						modifier = { factor = 1.15 ROOT = { trait = skilled_warrior } }
+						modifier = { factor = 1.25 ROOT = { trait = master_warrior } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 60 } }
+						modifier = { factor = 1.1 ROOT = { combat_rating = 90 } }
+						modifier = { factor = 1.1 ROOT = { society_rank == 2 } }
+						modifier = { factor = 1.25 ROOT = { society_rank == 3 } }
+						modifier = { factor = 1.4 ROOT = { society_rank == 4 } }
+						modifier = { factor = 1.25 ROOT = { has_character_modifier = potion_thunderbolt_drunk } }
+						modifier = { factor = 1.2 ROOT = { has_character_modifier = witcher_blade_oil_applied } }
+						modifier = { factor = 1.5 ROOT = { has_character_modifier = witcher_decoction_drunk } }
+						modifier = { factor = 1.1 ROOT = { trait = witcher_school_wolf } }
+					modifier = { factor = 1.2 ROOT = { trait = witcher_school_bear } }
+					modifier = { factor = 1.15 ROOT = { trait = witcher_school_viper } }
+						modifier = { factor = 0.6 ROOT = { trait = wounded } }
+						modifier = { factor = 0.5 ROOT = { is_maimed_trigger = yes } }
+						ROOT = { set_character_flag = witcher_path_success }
+					}
+					30 = {
+						modifier = { factor = 0.7 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_wounded }
+					}
+					15 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						ROOT = { set_character_flag = witcher_path_maimed }
+					}
+					10 = {
+						modifier = { factor = 0.5 ROOT = { has_character_modifier = potion_swallow_drunk } }
+						modifier = { factor = 0 ROOT = { has_character_modifier = protection_spell } }
+						ROOT = { set_character_flag = witcher_path_killed }
+					}
+				}
+			}
+	}
+
+	option = {
+		name = EVTOPTAwitcher_path.13
+		if = {
+			limit = { has_character_flag = witcher_path_success }
+			# Remember the tier for the fee: the monster is removed when the pay is discussed
+			if = {
+				limit = { event_target:contract_province = { monster_tier_minor_trigger = yes } }
+				set_character_flag = witcher_path_tier_minor
+			}
+			if = {
+				limit = { event_target:contract_province = { monster_tier_medium_trigger = yes } }
+				set_character_flag = witcher_path_tier_medium
+			}
+			if = {
+				limit = { event_target:contract_province = { monster_tier_major_trigger = yes } }
+				set_character_flag = witcher_path_tier_major
+			}
+			prestige = 20
+			add_blood_splatter_effect = yes
+			add_society_currency_minor_effect = yes
+			if = {
+				limit = {
+					event_target:contract_province = {
+						OR = {
+							monster_tier_medium_trigger = yes
+							monster_tier_major_trigger = yes
+						}
+					}
+				}
+				random = {
+					chance = 50
+					add_artifact = monster_mutagen
+				}
+			}
+			if = {
+				limit = { event_target:contract_province = { monster_tier_major_trigger = yes } }
+				prestige = 30
+				add_society_currency_medium_effect = yes
+			}
+			character_event = { id = witcher_path.14 days = 3 }
+		}
+		if = {
+			limit = { has_character_flag = witcher_path_wounded }
+			add_trait = wounded
+			witcher_path_end_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = witcher_path_maimed }
+			add_maimed_trait_effect = yes
+			witcher_path_end_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = witcher_path_killed }
+			witcher_path_end_effect = yes
+			death = { death_reason = death_monsters }
+		}
+	}
+}
+# The pay
+character_event = {
+	id = witcher_path.14
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witcher_path_no_contract }
+			NOT = { event_target:contract_giver = { character = ROOT } }
+		}
+		text = EVTDESCwitcher_path.14_contract
+	}
+	desc = {
+		trigger = {
+			OR = {
+				has_character_flag = witcher_path_no_contract
+				event_target:contract_giver = { character = ROOT }
+			}
+		}
+		text = EVTDESCwitcher_path.14_villagers
+	}
+	picture = GFX_evt_market
+
+	is_triggered_only = yes
+
+	immediate = {
+		event_target:contract_province = {
+			remove_monster_infestation_effect = yes
+			remove_province_modifier = contract_posted
+			add_province_modifier = { name = monster_purge duration = 365 hidden = yes }
+		}
+	}
+
+	option = { # Take the agreed fee
+		name = EVTOPTAwitcher_path.14
+		trigger = {
+			NOT = { has_character_flag = witcher_path_no_contract }
+			NOT = { event_target:contract_giver = { character = ROOT } }
+		}
+		custom_tooltip = { text = witcher_path_fee_tt }
+		hidden_tooltip = { witcher_path_fee_effect = yes }
+		witcher_path_end_effect = yes
+	}
+	option = { # Haggle
+		name = EVTOPTBwitcher_path.14
+		trigger = {
+			NOT = { has_character_flag = witcher_path_no_contract }
+			NOT = { event_target:contract_giver = { character = ROOT } }
+		}
+		custom_tooltip = { text = witcher_path_haggle_tt }
+		hidden_tooltip = {
+			witcher_path_fee_effect = yes
+			random_list = {
+				50 = {
+					modifier = { factor = 1.5 diplomacy = 12 }
+					modifier = { factor = 1.3 intrigue = 12 }
+					witcher_path_fee_effect = yes # The price has gone up: paid twice
+				}
+				50 = {
+					event_target:contract_giver = { opinion = { modifier = opinion_contract_haggled who = ROOT } }
+				}
+			}
+		}
+		witcher_path_end_effect = yes
+		ai_chance = { factor = 30 modifier = { factor = 2 trait = greedy } }
+	}
+	option = { # Waive the fee
+		name = EVTOPTCwitcher_path.14
+		prestige = 25
+		hidden_tooltip = {
+			event_target:contract_giver = { opinion = { modifier = opinion_contract_paid_well who = ROOT } }
+		}
+		custom_tooltip = { text = witcher_path_waive_tt }
+		witcher_path_end_effect = yes
+		ai_chance = { factor = 10 modifier = { factor = 3 trait = charitable } }
+	}
+	option = { # Villagers pay what they can
+		name = EVTOPTDwitcher_path.14
+		trigger = {
+			OR = {
+				has_character_flag = witcher_path_no_contract
+				event_target:contract_giver = { character = ROOT }
+			}
+		}
+		wealth = 10
+		witcher_path_end_effect = yes
+	}
+}
+# No monster to be found
+character_event = {
+	id = witcher_path.15
+	desc = EVTDESCwitcher_path.15
+	picture = GFX_evt_mysterious_forest
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAwitcher_path.15
+		witcher_path_end_effect = yes
+	}
+}
+
+##########################################################################
+# The witchers' year:
+# - spring (witcher_path.25): the master sends the witchers out on the Path
+# - autumn (witcher_path.26): they come back, each with his own tale - and the school's share
+# - winter (witcher_path.20): the witchers winter at the keep
+# A witcher on the Path has the flag school_witcher_on_path.
+##########################################################################
+# Spring - send the witchers out
+character_event = {
+	id = witcher_path.25
+	desc = EVTDESCwitcher_path.25
+	picture = GFX_evt_mountaintop_castle_hf
+
+	min_age = 16
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = witcher_school_government
+		NOT = { has_character_flag = witcher_season_events_hidden } # See witcher_toggle_season_events
+		month = 2 # March to May
+		NOT = { month = 5 }
+		any_courtier = { school_witcher_can_go_out_trigger = yes }
+		OR = {
+			NOT = { has_character_flag = witcher_spring }
+			had_character_flag = { flag = witcher_spring days = 300 }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	immediate = {
+		clr_character_flag = witcher_spring
+		set_character_flag = witcher_spring
+	}
+
+	option = { # Everyone out on the Path
+		name = EVTOPTAwitcher_path.25
+		custom_tooltip = { text = witcher_spring_all_tt }
+		hidden_tooltip = {
+			any_courtier = {
+				limit = { school_witcher_can_go_out_trigger = yes }
+				school_witcher_go_out_effect = yes
+			}
+		}
+		ai_chance = { factor = 70 }
+	}
+	option = { # Keep one witcher at the keep to train the trainees
+		name = EVTOPTBwitcher_path.25
+		trigger = {
+			any_courtier = { count = 2 school_witcher_can_go_out_trigger = yes }
+		}
+		custom_tooltip = { text = witcher_spring_one_stays_tt }
+		hidden_tooltip = {
+			random_courtier = {
+				limit = { school_witcher_can_go_out_trigger = yes }
+				preferred_limit = { trait = master_warrior }
+				set_character_flag = school_witcher_stays_home
+			}
+			any_courtier = {
+				limit = {
+					school_witcher_can_go_out_trigger = yes
+					NOT = { has_character_flag = school_witcher_stays_home }
+				}
+				school_witcher_go_out_effect = yes
+			}
+			any_courtier = {
+				limit = { has_character_flag = school_witcher_stays_home }
+				clr_character_flag = school_witcher_stays_home
+			}
+		}
+		any_courtier = {
+			limit = { trait = witcher_trainee }
+			add_character_modifier = { name = witcher_winter_training duration = 365 }
+		}
+		ai_chance = {
+			factor = 30
+			modifier = { factor = 0 NOT = { any_courtier = { trait = witcher_trainee } } }
+		}
+	}
+	option = { # Nobody goes this year
+		name = EVTOPTCwitcher_path.25
+		ai_chance = { factor = 5 }
+	}
+}
+
+# Autumn - the witchers come back from the Path
+character_event = {
+	id = witcher_path.26
+	desc = {
+		trigger = { has_character_flag = witcher_season_loss }
+		text = EVTDESCwitcher_path.26_loss
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witcher_season_loss }
+			has_character_flag = witcher_season_child
+		}
+		text = EVTDESCwitcher_path.26_child
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witcher_season_loss }
+			NOT = { has_character_flag = witcher_season_child }
+			has_character_flag = witcher_season_mutagen
+		}
+		text = EVTDESCwitcher_path.26_mutagen
+	}
+	desc = {
+		trigger = {
+			NOT = { has_character_flag = witcher_season_loss }
+			NOT = { has_character_flag = witcher_season_child }
+			NOT = { has_character_flag = witcher_season_mutagen }
+		}
+		text = EVTDESCwitcher_path.26
+	}
+	picture = GFX_evt_mountaintop_castle_hf
+
+	min_age = 16
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = witcher_school_government
+		NOT = { has_character_flag = witcher_season_events_hidden } # See witcher_toggle_season_events
+		month = 8 # From September
+		any_courtier = { has_character_flag = school_witcher_on_path }
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	immediate = {
+		any_courtier = {
+			limit = { has_character_flag = school_witcher_on_path }
+			school_witcher_return_effect = yes
+		}
+	}
+
+	option = {
+		name = EVTOPTAwitcher_path.26
+		clr_character_flag = witcher_season_loss
+		clr_character_flag = witcher_season_child
+		clr_character_flag = witcher_season_mutagen
+	}
+}
+
+# Spring, silently - when the master does not want to be told (witcher_toggle_season_events): everyone goes out
+character_event = {
+	id = witcher_path.27
+
+	hide_window = yes
+
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		government = witcher_school_government
+		has_character_flag = witcher_season_events_hidden
+		month = 2
+		NOT = { month = 5 }
+		any_courtier = { school_witcher_can_go_out_trigger = yes }
+		OR = {
+			NOT = { has_character_flag = witcher_spring }
+			had_character_flag = { flag = witcher_spring days = 300 }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	option = {
+		name = OK
+		clr_character_flag = witcher_spring
+		set_character_flag = witcher_spring
+		any_courtier = {
+			limit = { school_witcher_can_go_out_trigger = yes }
+			school_witcher_go_out_effect = yes
+		}
+	}
+}
+
+# Autumn, silently - the witchers come back without a report
+character_event = {
+	id = witcher_path.28
+
+	hide_window = yes
+
+	only_rulers = yes
+	prisoner = no
+
+	trigger = {
+		government = witcher_school_government
+		has_character_flag = witcher_season_events_hidden
+		month = 8
+		any_courtier = { has_character_flag = school_witcher_on_path }
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	option = {
+		name = OK
+		any_courtier = {
+			limit = { has_character_flag = school_witcher_on_path }
+			school_witcher_return_effect = yes
+		}
+		clr_character_flag = witcher_season_loss
+		clr_character_flag = witcher_season_child
+		clr_character_flag = witcher_season_mutagen
+	}
+}
+
+# Winter at the keep
+character_event = {
+	id = witcher_path.20
+	desc = EVTDESCwitcher_path.20
+	picture = GFX_evt_mountaintop_castle_hf
+
+	min_age = 16
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = witcher_school_government
+		any_courtier = { trait = witcher }
+		NOT = { any_courtier = { has_character_flag = school_witcher_on_path } }
+		month = 10 # November and December
+		OR = {
+			NOT = { has_character_flag = witcher_winter }
+			had_character_flag = { flag = witcher_winter days = 330 }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 20
+	}
+
+	immediate = {
+		clr_character_flag = witcher_winter
+		set_character_flag = witcher_winter
+	}
+
+	option = { # Training
+		name = EVTOPTAwitcher_path.20
+		add_character_modifier = { name = witcher_winter_training duration = 365 }
+		any_courtier = {
+			limit = { trait = witcher_trainee }
+			add_character_modifier = { name = witcher_winter_training duration = 365 }
+		}
+	}
+	option = { # Rest and mend
+		name = EVTOPTBwitcher_path.20
+		remove_trait = wounded
+		any_courtier = {
+			limit = { trait = witcher }
+			remove_trait = wounded
+		}
+	}
+	option = { # Drink and tell stories
+		name = EVTOPTCwitcher_path.20
+		prestige = 20
+		any_courtier = {
+			limit = { trait = witcher }
+			opinion = { modifier = opinion_witcher_winter_stories who = ROOT }
+		}
+	}
+}
+
+##########################################################################
+# A mob at the gates
+##########################################################################
+character_event = {
+	id = witcher_path.40
+	desc = EVTDESCwitcher_path.40
+	picture = GFX_evt_burning_castle_hf
+
+	min_age = 16
+	prisoner = no
+	only_rulers = yes
+
+	trigger = {
+		government = witcher_school_government
+		NOT = { has_character_modifier = witcher_keep_mob_timer }
+	}
+
+	mean_time_to_happen = {
+		months = 240
+		modifier = { factor = 0.5 capital_scope = { any_neighbor_province = { owner = { has_character_modifier = witch_hunts } } } }
+		modifier = { factor = 0.5 top_liege = { has_character_modifier = witch_hunts } }
+	}
+
+	immediate = {
+		add_character_modifier = { name = witcher_keep_mob_timer duration = 3650 hidden = yes }
+	}
+
+	option = { # Defend the keep
+		name = EVTOPTAwitcher_path.40
+		random_list = {
+			60 = {
+				modifier = { factor = 1.5 any_courtier = { count = 2 trait = witcher NOT = { has_character_flag = school_witcher_on_path } } }
+				modifier = { factor = 0.6 NOT = { any_courtier = { trait = witcher NOT = { has_character_flag = school_witcher_on_path } } } }
+				modifier = { factor = 1.3 trait = master_warrior }
+				prestige = 40
+			}
+			40 = {
+				capital_scope = { add_province_modifier = { name = witcher_keep_sacked duration = 1825 } }
+				random_courtier = {
+					limit = { trait = witcher }
+					death = { death_reason = death_battle }
+				}
+			}
+		}
+	}
+	option = { # Pay them to go home
+		name = EVTOPTBwitcher_path.40
+		trigger = { wealth = 50 }
+		wealth = -50
+		prestige = -20
+	}
+	option = { # Talk them down
+		name = EVTOPTCwitcher_path.40
+		trigger = { diplomacy = 12 }
+		prestige = 10
+	}
+}
+
+##########################################################################
+# The witcher code: witchers do not wage wars of conquest
+##########################################################################
+# on_war_started - ROOT is the defender, FROM the attacker
+character_event = {
+	id = witcher_path.50
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		FROM = { government = witcher_school_government }
+	}
+
+	option = {
+		name = OK
+		FROM = {
+			prestige = -100
+			add_character_modifier = { name = broke_the_witcher_code duration = 1825 }
+			if = {
+				limit = { society_member_of = witcher_order }
+				change_society_currency = -300
+			}
+			if = {
+				limit = { ai = no }
+				character_event = { id = witcher_path.51 }
+			}
+		}
+	}
+}
+# Notification
+character_event = {
+	id = witcher_path.51
+	desc = EVTDESCwitcher_path.51
+	picture = GFX_evt_council_quarrelling
+
+	is_triggered_only = yes
+
+	option = {
+		name = EVTOPTAwitcher_path.51
+	}
+}

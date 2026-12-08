@@ -1,0 +1,111 @@
+decisions = {
+	# Find the witch who lives in the woods
+	seek_the_witch_in_the_woods = {
+		only_rulers = yes
+		potential = {
+			NOT = { culture = wilderness }
+			NOT = { any_courtier = { trait = hedge_witch } }
+			NOT = { has_trait = zealous}
+			NOT = { has_trait = content }
+		}
+		allow = {
+			is_adult = yes
+			prisoner = no
+			custom_tooltip = {
+				text = witch_sought_recently_tt
+				OR = {
+					NOT = { has_character_flag = sought_the_witch }
+					had_character_flag = { flag = sought_the_witch days = 730 }
+				}
+			}
+		}
+		effect = {
+			clr_character_flag = sought_the_witch
+			set_character_flag = sought_the_witch
+			custom_tooltip = { text = seek_the_witch_tt }
+			hidden_tooltip = { character_event = { id = witch.1 days = 7 random = 14 } }
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	# Ask the witch at your court
+	consult_the_court_witch = {
+		only_rulers = yes
+		potential = {
+			any_courtier = { trait = hedge_witch }
+		}
+		allow = {
+			prisoner = no
+			any_courtier = {
+				trait = hedge_witch
+				is_adult = yes
+				prisoner = no
+			}
+			custom_tooltip = {
+				text = witch_consulted_recently_tt
+				OR = {
+					NOT = { has_character_flag = consulted_court_witch }
+					had_character_flag = { flag = consulted_court_witch days = 365 }
+				}
+			}
+		}
+		effect = {
+			clr_character_flag = consulted_court_witch
+			set_character_flag = consulted_court_witch
+			clr_character_flag = witch_ladies
+			set_character_flag = witch_at_court
+			random_courtier = {
+				limit = {
+					trait = hedge_witch
+					is_adult = yes
+					prisoner = no
+				}
+				save_event_target_as = the_witch
+			}
+			hidden_tooltip = { character_event = { id = witch.2 } }
+		}
+		ai_will_do = {
+			factor = 0.05
+			modifier = { factor = 5 has_curse_trigger = yes }
+			modifier = { factor = 3 any_courtier = { has_curse_trigger = yes is_close_relative = ROOT } }
+		}
+	}
+}
+
+targetted_decisions = {
+	# Burn the witch
+	burn_the_witch = {
+		filter = court
+		ai_target_filter = court
+		diplomacy_icon = GFX_magic_decision
+
+		from_potential = {
+			is_ruler = yes
+		}
+		potential = {
+			trait = hedge_witch
+			is_ruler = no
+			NOT = { character = FROM }
+		}
+		allow = {
+			FROM = { NOT = { trait = kind } }
+		}
+		effect = {
+			FROM = {
+				piety = 30
+				custom_tooltip = { text = witch_burn_tt }
+			}
+			death = {
+				death_reason = death_execution_burning
+				killer = FROM
+			}
+		}
+		ai_will_do = {
+			factor = 0.01
+			modifier = { factor = 10 FROM = { trait = zealous } }
+			modifier = { factor = 5 FROM = { has_character_modifier = witch_hunts } }
+			modifier = { factor = 0 FROM = { NOT = { trait = zealous } NOT = { has_character_modifier = witch_hunts } } }
+		}
+	}
+}

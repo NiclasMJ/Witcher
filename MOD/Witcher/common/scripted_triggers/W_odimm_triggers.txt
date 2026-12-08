@@ -1,0 +1,39 @@
+# Character scope: points won in the contest with Gaunter O'Dimm
+odimm_two_points_trigger = {
+	OR = {
+		AND = {
+			has_character_flag = odimm_point_1
+			has_character_flag = odimm_point_2
+			NOT = { has_character_flag = odimm_point_3 }
+		}
+		AND = {
+			has_character_flag = odimm_point_1
+			NOT = { has_character_flag = odimm_point_2 }
+			has_character_flag = odimm_point_3
+		}
+		AND = {
+			NOT = { has_character_flag = odimm_point_1 }
+			has_character_flag = odimm_point_2
+			has_character_flag = odimm_point_3
+		}
+	}
+}
+odimm_one_point_trigger = {
+	OR = {
+		AND = {
+			has_character_flag = odimm_point_1
+			NOT = { has_character_flag = odimm_point_2 }
+			NOT = { has_character_flag = odimm_point_3 }
+		}
+		AND = {
+			NOT = { has_character_flag = odimm_point_1 }
+			has_character_flag = odimm_point_2
+			NOT = { has_character_flag = odimm_point_3 }
+		}
+		AND = {
+			NOT = { has_character_flag = odimm_point_1 }
+			NOT = { has_character_flag = odimm_point_2 }
+			has_character_flag = odimm_point_3
+		}
+	}
+}

@@ -1,0 +1,73 @@
+# The Unseen Kin: the higher vampires living among humans. Secret.
+unseen_kin = {
+	primary_attribute = intrigue
+	is_secret = yes
+	opinion_to_other_members = +20
+	opinion_to_pretenders = -20
+	opinion_to_perceived_members = -40
+	opinion_per_rank_above = +10
+	society_ranks_gfx = generic_ranks
+	society_influence = no
+
+	indestructible = yes
+
+	startup_populate = {
+		trigger = {
+			trait = higher_vampire
+		}
+	}
+
+	show_society = {
+		OR = {
+			society_member_of = unseen_kin
+			has_character_flag = knows_of_the_unseen_kin
+		}
+	}
+
+	can_join_society = {
+		trait = higher_vampire
+	}
+
+	potential = {
+		trait = higher_vampire
+	}
+
+	society_rank = { # Higher vampire
+		level = 1
+		limit = 30
+		startup_limit = 30
+	}
+	society_rank = { # Ancient
+		level = 2
+		limit = 10
+		startup_limit = 2
+	}
+	society_rank = { # Elder
+		level = 3
+		limit = 3
+		startup_limit = 1
+	}
+	society_rank = { # Unseen Elder
+		level = 4
+		limit = 1
+		startup_limit = 1
+	}
+
+	monthly_currency_gain = {
+		name = currency_name_unseen_kin
+		per_attribute = {
+			name = intrigue
+			value = 0.5
+		}
+	}
+
+	member_score_per_attribute = 3
+	member_score_per_rank = 100
+
+	member_score = {
+		value = 10
+		modifier = { factor = 5 character = 155500 } # Regis
+		modifier = { factor = 3 character = 155502 } # Orianna
+		modifier = { factor = 1.5 intrigue = 15 }
+	}
+}

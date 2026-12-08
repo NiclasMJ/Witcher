@@ -1,0 +1,138 @@
+# Character scope (any member of the dynasty): the curse falls on the living members of the house
+fcurse_land_effect = {
+	if = {
+		limit = { has_dynasty_flag = fcurse_barren }
+		any_dynasty_member = {
+			limit = { is_alive = yes }
+			add_character_modifier = { name = fcurse_barren_blood duration = -1 }
+		}
+	}
+	if = {
+		limit = { has_dynasty_flag = fcurse_wolf }
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				NOT = { age = 16 }
+			}
+			random = {
+				chance = 30
+				set_character_flag = fcurse_wolf_carrier
+			}
+		}
+		random_dynasty_member = {
+			limit = {
+				is_alive = yes
+				age = 16
+				NOT = { age = 40 }
+				NOT = { trait = curse_lycanthropy }
+			}
+			set_character_flag = fcurse_wolf_carrier
+		}
+	}
+	if = {
+		limit = { has_dynasty_flag = fcurse_madness }
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				NOT = { age = 25 }
+			}
+			random = {
+				chance = 25
+				set_character_flag = fcurse_mad_carrier
+			}
+		}
+	}
+	if = {
+		limit = { has_dynasty_flag = fcurse_misfortune }
+		any_dynasty_member = {
+			limit = {
+				is_alive = yes
+				NOT = { age = 16 }
+				NOT = { trait = cursed }
+				NOT = { trait = lucky }
+			}
+			random = {
+				chance = 30
+				add_trait = cursed
+			}
+		}
+	}
+}
+
+# Character scope: a random family curse falls on the character's dynasty
+fcurse_random_type_effect = {
+	set_dynasty_flag = fcurse_any
+	random_list = {
+		15 = { set_dynasty_flag = fcurse_wolf }
+		25 = { set_dynasty_flag = fcurse_misfortune }
+		20 = { set_dynasty_flag = fcurse_barren }
+		20 = { set_dynasty_flag = fcurse_madness }
+		20 = { set_dynasty_flag = fcurse_withering }
+	}
+	fcurse_land_effect = yes
+}
+
+# Character scope: the curse chosen by event_target:fcurse_commissioner falls on the character's dynasty
+fcurse_apply_chosen_effect = {
+	set_dynasty_flag = fcurse_any
+	set_dynasty_flag = fcurse_origin_commissioned
+	if = {
+		limit = { event_target:fcurse_commissioner = { has_character_flag = fcurse_choice_wolf } }
+		set_dynasty_flag = fcurse_wolf
+	}
+	if = {
+		limit = { event_target:fcurse_commissioner = { has_character_flag = fcurse_choice_misfortune } }
+		set_dynasty_flag = fcurse_misfortune
+	}
+	if = {
+		limit = { event_target:fcurse_commissioner = { has_character_flag = fcurse_choice_barren } }
+		set_dynasty_flag = fcurse_barren
+	}
+	if = {
+		limit = { event_target:fcurse_commissioner = { has_character_flag = fcurse_choice_madness } }
+		set_dynasty_flag = fcurse_madness
+	}
+	if = {
+		limit = { event_target:fcurse_commissioner = { has_character_flag = fcurse_choice_withering } }
+		set_dynasty_flag = fcurse_withering
+	}
+	fcurse_land_effect = yes
+}
+
+fcurse_clear_choice_effect = {
+	clr_character_flag = fcurse_choice_wolf
+	clr_character_flag = fcurse_choice_misfortune
+	clr_character_flag = fcurse_choice_barren
+	clr_character_flag = fcurse_choice_madness
+	clr_character_flag = fcurse_choice_withering
+}
+
+# Character scope (any member): the family curse is broken. Curses already on someone stay, and must be cured one by one
+fcurse_lift_effect = {
+	clr_dynasty_flag = fcurse_any
+	clr_dynasty_flag = fcurse_wolf
+	clr_dynasty_flag = fcurse_misfortune
+	clr_dynasty_flag = fcurse_barren
+	clr_dynasty_flag = fcurse_madness
+	clr_dynasty_flag = fcurse_withering
+	clr_dynasty_flag = fcurse_origin_commissioned
+	clr_dynasty_flag = fcurse_origin_dying
+	clr_dynasty_flag = fcurse_origin_ancient
+	clr_dynasty_flag = fcurse_origin_known
+	clr_dynasty_flag = fcurse_key_ritual
+	clr_dynasty_flag = fcurse_key_atonement
+	clr_dynasty_flag = fcurse_key_witcher
+	any_dynasty_member = {
+		remove_character_modifier = fcurse_barren_blood
+		clr_character_flag = fcurse_wolf_carrier
+		clr_character_flag = fcurse_mad_carrier
+	}
+}
+
+# Character scope (the afflicted, as ROOT of a hidden event): tell the players of the house
+fcurse_notify_effect = {
+	any_dynasty_member = {
+		limit = { ai = no }
+		character_event = { id = family_curse.25 }
+	}
+}

@@ -1,0 +1,40 @@
+# Character scope: holds one of the mage towers
+holds_mage_tower_trigger = {
+	OR = {
+		has_landed_title = c_tor_corsydd
+		has_landed_title = c_tor_irion
+		has_landed_title = c_tor_cigfrain
+		has_landed_title = c_tor_istredd
+		has_landed_title = c_tor_tango
+		has_landed_title = c_tor_maen
+		has_landed_title = c_ty_yennefer
+		has_landed_title = c_tor_siriol
+		has_landed_title = c_tor_melyn
+		has_landed_title = c_tor_byd
+		has_landed_title = c_tor_lledrith
+		has_landed_title = c_tor_zireael
+		has_landed_title = c_tor_llew
+		has_landed_title = c_tor_xarthisius
+		has_landed_title = c_tor_gvalchca
+		has_landed_title = c_tor_aenye
+	}
+}
+
+# Game rule: mage towers are played as a magocracy (feudal group, playable)
+playable_mage_towers_trigger = {
+	NOT = { has_game_rule = { name = playable_mage_towers value = no } }
+}
+
+# Character scope: a courtier who can take over the tower when the magocrat dies
+magocracy_successor_candidate_trigger = {
+	is_ruler = no
+	prisoner = no
+	is_adult = yes
+	NOT = { culture = wilderness }
+	NOT = { trait = incapable }
+	OR = {
+		trait = sorcerer
+		trait = source
+		trait = adept
+	}
+}
